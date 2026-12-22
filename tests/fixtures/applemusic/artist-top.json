@@ -1,0 +1,118 @@
+{
+ "data": [
+  {
+   "id": "1624945512",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1624945512",
+   "attributes": {
+    "albumName": "Whenever You Need Somebody (2022 Remaster)",
+    "artistName": "Rick Astley",
+    "artwork": {
+     "bgColor": "211d1c",
+     "height": 4000,
+     "textColor1": "f6ebee",
+     "textColor2": "dacde5",
+     "textColor3": "ccc2c4",
+     "textColor4": "b5aabd",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/de/eb/63/deeb63c1-7bc0-9153-cfa3-fd9e4929aacf/4050538826562.jpg/{w}x{h}bb.jpg",
+     "width": 4000
+    },
+    "composerName": "Mike Stock, Matt Aitken & Pete Waterman",
+    "discNumber": 1,
+    "durationInMillis": 213560,
+    "genreNames": [
+     "Pop",
+     "Music"
+    ],
+    "hasLyrics": true,
+    "isAppleDigitalMaster": false,
+    "isrc": "GB5KW2202504",
+    "name": "Never Gonna Give You Up (2022 Remaster)",
+    "previews": [
+     {
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/df/d0/f4dfd0bf-357f-558c-07b3-7b59400fff62/mzaf_11202855818963280395.plus.aac.p.m4a"
+     }
+    ],
+    "releaseDate": "1987-01-01",
+    "trackNumber": 1,
+    "url": "https://music.apple.com/us/album/never-gonna-give-you-up-2022-remaster/1624945511?i=1624945512"
+   }
+  },
+  {
+   "id": "1559885423",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1559885423",
+   "attributes": {
+    "albumName": "Whenever You Need Somebody",
+    "artistName": "Rick Astley",
+    "artwork": {
+     "bgColor": "1e1a1a",
+     "height": 1500,
+     "textColor1": "f1e4d0",
+     "textColor2": "d3d9db",
+     "textColor3": "c7bbac",
+     "textColor4": "aeb3b5",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ce/6d/5b/ce6d5b48-8c36-b990-3b9c-81862fadb459/0859381157694.jpg/{w}x{h}bb.jpg",
+     "width": 1500
+    },
+    "composerName": "Mike Stock, Matt Aitken & Pete Waterman",
+    "discNumber": 1,
+    "durationInMillis": 205533,
+    "genreNames": [
+     "Pop",
+     "Music"
+    ],
+    "hasLyrics": true,
+    "isAppleDigitalMaster": false,
+    "isrc": "GBARL9300136",
+    "name": "Together Forever",
+    "previews": [
+     {
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/92/52/bc9252ae-e831-7a9a-2f5a-07690de3179e/mzaf_16233335869278828955.plus.aac.p.m4a"
+     }
+    ],
+    "releaseDate": "1987-11-13",
+    "trackNumber": 3,
+    "url": "https://music.apple.com/us/album/together-forever/1559885420?i=1559885423"
+   }
+  },
+  {
+   "id": "1751880108",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1751880108",
+   "attributes": {
+    "albumName": "Free (2024 Remaster)",
+    "artistName": "Rick Astley",
+    "artwork": {
+     "bgColor": "110f0b",
+     "height": 4000,
+     "textColor1": "e5c881",
+     "textColor2": "dabe7b",
+     "textColor3": "bba369",
+     "textColor4": "b29b64",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f1/f5/09/f1f50912-582b-7f8d-e95d-57f99007fa6e/4099964041835.jpg/{w}x{h}bb.jpg",
+     "width": 4000
+    },
+    "composerName": "Rick Astley & Rob Fisher",
+    "discNumber": 1,
+    "durationInMillis": 293560,
+    "genreNames": [
+     "Pop",
+     "Music"
+    ],
+    "hasLyrics": true,
+    "isAppleDigitalMaster": false,
+    "isrc": "GB5KW2400414",
+    "name": "Cry for Help (2024 Remaster)",
+    "previews": [
+     {
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/63/4e/87/634e87be-9fd3-0496-fccf-93c6ae43b2c8/mzaf_13892899922671704050.plus.aac.p.m4a"
+     }
+    ],
+    "releaseDate": "1991-01-20",
+    "trackNumber": 2,
+    "url": "https://music.apple.com/us/album/cry-for-help-2024-remaster/1751880098?i=1751880108"
+   }
+  }
+ ]
+}

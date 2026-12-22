@@ -1,0 +1,262 @@
+{
+ "data": {
+  "playlistV2": {
+   "__typename": "Playlist",
+   "content": {
+    "__typename": "PlaylistItemsPage",
+    "items": [
+     {
+      "itemV2": {
+       "__typename": "TrackResponseWrapper",
+       "data": {
+        "__typename": "Track",
+        "albumOfTrack": {
+         "artists": {
+          "items": [
+           {
+            "profile": {
+             "name": "Ashe"
+            },
+            "uri": "spotify:artist:6P5NO5hzJbuOqSdyPB7SJM"
+           }
+          ]
+         },
+         "coverArt": {
+          "sources": [
+           {
+            "height": 300,
+            "url": "https://i.scdn.co/image/ab67616d00001e020893a0c33fd4b8497b0ef2f6",
+            "width": 300
+           },
+           {
+            "height": 64,
+            "url": "https://i.scdn.co/image/ab67616d000048510893a0c33fd4b8497b0ef2f6",
+            "width": 64
+           },
+           {
+            "height": 640,
+            "url": "https://i.scdn.co/image/ab67616d0000b2730893a0c33fd4b8497b0ef2f6",
+            "width": 640
+           }
+          ]
+         },
+         "name": "Stop The Wedding!",
+         "uri": "spotify:album:4dem9qxmFf4RD6fqoCH6wc"
+        },
+        "artists": {
+         "items": [
+          {
+           "profile": {
+            "name": "Ashe"
+           },
+           "uri": "spotify:artist:6P5NO5hzJbuOqSdyPB7SJM"
+          }
+         ]
+        },
+        "discNumber": 1,
+        "trackDuration": {
+         "totalMilliseconds": 198840
+        },
+        "mediaType": "AUDIO",
+        "name": "Stop The Wedding!",
+        "playability": {
+         "playable": true,
+         "reason": "PLAYABLE"
+        },
+        "trackNumber": 1,
+        "uri": "spotify:track:3zOYmiNOuyDL0ClxJcEJ0T"
+       }
+      },
+      "uid": "654e44597543482f767755"
+     },
+     {
+      "itemV2": {
+       "__typename": "TrackResponseWrapper",
+       "data": {
+        "__typename": "Track",
+        "albumOfTrack": {
+         "artists": {
+          "items": [
+           {
+            "profile": {
+             "name": "Tate McRae"
+            },
+            "uri": "spotify:artist:45dkTj5sMRSjrmBSBeiHym"
+           }
+          ]
+         },
+         "coverArt": {
+          "sources": [
+           {
+            "height": 300,
+            "url": "https://i.scdn.co/image/ab67616d00001e02f2d3185e46b03c243f60ce53",
+            "width": 300
+           },
+           {
+            "height": 64,
+            "url": "https://i.scdn.co/image/ab67616d00004851f2d3185e46b03c243f60ce53",
+            "width": 64
+           },
+           {
+            "height": 640,
+            "url": "https://i.scdn.co/image/ab67616d0000b273f2d3185e46b03c243f60ce53",
+            "width": 640
+           }
+          ]
+         },
+         "name": "Housewife",
+         "uri": "spotify:album:6JvmSyocXef7RZDZFaymNl"
+        },
+        "artists": {
+         "items": [
+          {
+           "profile": {
+            "name": "Tate McRae"
+           },
+           "uri": "spotify:artist:45dkTj5sMRSjrmBSBeiHym"
+          }
+         ]
+        },
+        "discNumber": 1,
+        "trackDuration": {
+         "totalMilliseconds": 208810
+        },
+        "mediaType": "AUDIO",
+        "name": "Housewife",
+        "playability": {
+         "playable": true,
+         "reason": "PLAYABLE"
+        },
+        "trackNumber": 1,
+        "uri": "spotify:track:2sFepQNyl1WjpROruP8bJ0"
+       }
+      },
+      "uid": "33345a6b58796e51557934"
+     },
+     {
+      "itemV2": {
+       "__typename": "TrackResponseWrapper",
+       "data": {
+        "__typename": "Track",
+        "albumOfTrack": {
+         "artists": {
+          "items": [
+           {
+            "profile": {
+             "name": "KAROL G"
+            },
+            "uri": "spotify:artist:790FomKkXshlbRYZFtlgla"
+           }
+          ]
+         },
+         "coverArt": {
+          "sources": [
+           {
+            "height": 300,
+            "url": "https://i.scdn.co/image/ab67616d00001e0221deb742375f88edfb2e7368",
+            "width": 300
+           },
+           {
+            "height": 64,
+            "url": "https://i.scdn.co/image/ab67616d0000485121deb742375f88edfb2e7368",
+            "width": 64
+           },
+           {
+            "height": 640,
+            "url": "https://i.scdn.co/image/ab67616d0000b27321deb742375f88edfb2e7368",
+            "width": 640
+           }
+          ]
+         },
+         "name": "NO ME ARREPIENTO DE SENTIR TANTO",
+         "uri": "spotify:album:7a0lnWtCz0eW15WsWu3dHQ"
+        },
+        "artists": {
+         "items": [
+          {
+           "profile": {
+            "name": "KAROL G"
+           },
+           "uri": "spotify:artist:790FomKkXshlbRYZFtlgla"
+          },
+          {
+           "profile": {
+            "name": "Judeline"
+           },
+           "uri": "spotify:artist:1H6X7yhnXZg73f9bssaj1Q"
+          },
+          {
+           "profile": {
+            "name": "rusowsky"
+           },
+           "uri": "spotify:artist:1XEVu7gdRFfzEFqsPrancH"
+          }
+         ]
+        },
+        "discNumber": 1,
+        "trackDuration": {
+         "totalMilliseconds": 225834
+        },
+        "mediaType": "AUDIO",
+        "name": "BbY WOW",
+        "playability": {
+         "playable": true,
+         "reason": "PLAYABLE"
+        },
+        "trackNumber": 11,
+        "uri": "spotify:track:3h5T5JypYU7huFiVYhv1dr"
+       }
+      },
+      "uid": "526e6338483751544d4338"
+     }
+    ],
+    "pagingInfo": {
+     "limit": 100,
+     "offset": 0
+    },
+    "totalCount": 5
+   },
+   "description": "The hottest 50. Cover: ASHE",
+   "following": false,
+   "format": "format-shows-shuffle",
+   "images": {
+    "items": [
+     {
+      "sources": [
+       {
+        "height": null,
+        "url": "https://i.scdn.co/image/ab67706f00000002cfa356453951f3504f0e4f41",
+        "width": null
+       }
+      ]
+     }
+    ]
+   },
+   "name": "Today’s Top Hits",
+   "ownerV2": {
+    "data": {
+     "__typename": "User",
+     "avatar": {
+      "sources": [
+       {
+        "height": 64,
+        "url": "https://i.scdn.co/image/ab67757000003b8255c25988a6ac314394d3fbf5",
+        "width": 64
+       },
+       {
+        "height": 300,
+        "url": "https://i.scdn.co/image/ab6775700000ee8555c25988a6ac314394d3fbf5",
+        "width": 300
+       }
+      ]
+     },
+     "name": "Spotify",
+     "uri": "spotify:user:spotify",
+     "username": "spotify"
+    }
+   },
+   "revisionId": "AAAAAGaqdIr8LyDEaqdZ/SbEMGIgdLpM",
+   "uri": "spotify:playlist:37i9dQZF1DXcBWIGoYBM5M"
+  }
+ }
+}

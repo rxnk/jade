@@ -1,0 +1,231 @@
+{
+ "artwork_url": null,
+ "duration": 1543056,
+ "id": 2324013129,
+ "kind": "playlist",
+ "permalink_url": "https://soundcloud.com/persiandior/sets/romantic-chill-vibe-deep-house",
+ "title": "Romantic Chill vibe Deep House Organic House Lofi Hip Hop",
+ "set_type": "",
+ "is_album": false,
+ "user": {
+  "id": 677679614,
+  "username": "Persian Dior",
+  "permalink_url": "https://soundcloud.com/persiandior"
+ },
+ "track_count": 6,
+ "tracks": [
+  {
+   "artwork_url": "https://i1.sndcdn.com/artworks-UToojLjAkxT32fJZ-yyQBOg-large.jpg",
+   "duration": 110171,
+   "full_duration": 110124,
+   "id": 2428702299,
+   "kind": "track",
+   "permalink_url": "https://soundcloud.com/persiandior/welcome-to-washington-dc",
+   "publisher_metadata": {
+    "artist": "Yung Cosby",
+    "isrc": "QZS652606149"
+   },
+   "streamable": true,
+   "title": "Welcome to Washington DC",
+   "urn": "soundcloud:tracks:2428702299",
+   "media": {
+    "transcodings": [
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428702299/fb664bfa-1fd8-406c-88e0-bb76604b26f6/stream/hls",
+      "preset": "aac_160k",
+      "duration": 110171,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428702299/84d14c73-ebeb-4ace-8942-d3f906a10746/stream/hls",
+      "preset": "aac_96k",
+      "duration": 110171,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "lq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428702299/599e0ec2-e7ff-44d8-a0fa-8f85462a8c4f/stream/hls",
+      "preset": "abr_sq",
+      "duration": 110171,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mpegurl"
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     }
+    ]
+   },
+   "track_authorization": "x",
+   "monetization_model": "AD_SUPPORTED",
+   "policy": "MONETIZE",
+   "user": {
+    "id": 677679614,
+    "username": "Persian Dior",
+    "permalink": "persiandior",
+    "permalink_url": "https://soundcloud.com/persiandior",
+    "avatar_url": "https://i1.sndcdn.com/avatars-HSecZhnu58Lv4u93-R1XDZg-large.jpg"
+   }
+  },
+  {
+   "artwork_url": "https://i1.sndcdn.com/artworks-dWtyGT2EiBHQ7Gly-AY45Jw-large.jpg",
+   "duration": 114301,
+   "full_duration": 114254,
+   "id": 2428696134,
+   "kind": "track",
+   "permalink_url": "https://soundcloud.com/persiandior/tulum-ambient-deep-house",
+   "publisher_metadata": {
+    "artist": "Dr. Yuck Yuck",
+    "isrc": "QZS652619479"
+   },
+   "streamable": true,
+   "title": "Tulum Ambient Deep House",
+   "urn": "soundcloud:tracks:2428696134",
+   "media": {
+    "transcodings": [
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428696134/792fc89d-eb56-4a57-a96d-63891d79c5e5/stream/hls",
+      "preset": "aac_160k",
+      "duration": 114301,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428696134/947a2848-11de-4a00-98e9-5e43dc06205b/stream/hls",
+      "preset": "aac_96k",
+      "duration": 114301,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "lq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428696134/1717f791-08da-445f-9866-500dccd45c76/stream/hls",
+      "preset": "abr_sq",
+      "duration": 114301,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mpegurl"
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     }
+    ]
+   },
+   "track_authorization": "x",
+   "monetization_model": "AD_SUPPORTED",
+   "policy": "MONETIZE",
+   "user": {
+    "id": 677679614,
+    "username": "Persian Dior",
+    "permalink": "persiandior",
+    "permalink_url": "https://soundcloud.com/persiandior",
+    "avatar_url": "https://i1.sndcdn.com/avatars-HSecZhnu58Lv4u93-R1XDZg-large.jpg"
+   }
+  },
+  {
+   "artwork_url": "https://i1.sndcdn.com/artworks-bB3GuZRLxMb6Hwzj-UcKyfA-large.jpg",
+   "duration": 118709,
+   "full_duration": 118663,
+   "id": 2428689285,
+   "kind": "track",
+   "permalink_url": "https://soundcloud.com/persiandior/stay-for-love",
+   "publisher_metadata": {
+    "artist": "Yung Cosby",
+    "isrc": "QZS642682954"
+   },
+   "streamable": true,
+   "title": "Stay for Love",
+   "urn": "soundcloud:tracks:2428689285",
+   "media": {
+    "transcodings": [
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428689285/3c143e3e-a81a-40b2-9540-7c10a2624512/stream/hls",
+      "preset": "aac_160k",
+      "duration": 118709,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428689285/70b459a0-21e6-471e-952d-a6976c89686d/stream/hls",
+      "preset": "aac_96k",
+      "duration": 118709,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "lq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428689285/e438a873-1679-442a-a21e-d2bed32d4db3/stream/hls",
+      "preset": "abr_sq",
+      "duration": 118709,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mpegurl"
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     }
+    ]
+   },
+   "track_authorization": "x",
+   "monetization_model": "AD_SUPPORTED",
+   "policy": "MONETIZE",
+   "user": {
+    "id": 677679614,
+    "username": "Persian Dior",
+    "permalink": "persiandior",
+    "permalink_url": "https://soundcloud.com/persiandior",
+    "avatar_url": "https://i1.sndcdn.com/avatars-HSecZhnu58Lv4u93-R1XDZg-large.jpg"
+   }
+  },
+  {
+   "id": 2428655025,
+   "kind": "track",
+   "monetization_model": "AD_SUPPORTED",
+   "policy": "MONETIZE"
+  },
+  {
+   "id": 2428145610,
+   "kind": "track",
+   "monetization_model": "AD_SUPPORTED",
+   "policy": "MONETIZE"
+  },
+  {
+   "id": 2428144032,
+   "kind": "track",
+   "monetization_model": "AD_SUPPORTED",
+   "policy": "MONETIZE"
+  }
+ ]
+}

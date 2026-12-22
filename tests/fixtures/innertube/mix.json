@@ -1,0 +1,866 @@
+{
+ "contents": {
+  "singleColumnWatchNextResults": {
+   "playlist": {
+    "playlist": {
+     "title": "Mix - Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
+     "playlistId": "RDdQw4w9WgXcQ",
+     "currentIndex": 0,
+     "isInfinite": true,
+     "contents": [
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "dQw4w9WgXcQ",
+        "title": {
+         "runs": [
+          {
+           "text": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Rick Astley"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Rick Astley"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "3:34"
+          }
+         ]
+        },
+        "selected": true
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "znDgBy2mHbc",
+        "title": {
+         "runs": [
+          {
+           "text": "Tears For Fears - Everybody Wants To Rule The World (Alternative Version)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Tears For Fears"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Tears For Fears"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:12"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "djV11Xbc914",
+        "title": {
+         "runs": [
+          {
+           "text": "a-ha - Take On Me (Official Video) [4K]"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "a-ha"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "a-ha"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:04"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "qeMFqkcPYcg",
+        "title": {
+         "runs": [
+          {
+           "text": "Eurythmics, Annie Lennox, Dave Stewart - Sweet Dreams (Are Made Of This) (Official Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Eurythmics"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Eurythmics"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "3:35"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "yPYZpwSpKmA",
+        "title": {
+         "runs": [
+          {
+           "text": "Rick Astley - Together Forever (Official Video) [4K Remaster]"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Rick Astley"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Rick Astley"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "3:24"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "uxX2gA18grk",
+        "title": {
+         "runs": [
+          {
+           "text": "Billy Ocean - Caribbean Queen (No More Love on the Run) (Official HD Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Billy Ocean"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Billy Ocean"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "3:41"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "fNFzfwLM72c",
+        "title": {
+         "runs": [
+          {
+           "text": "Bee Gees - Stayin' Alive (Official Music Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "beegees"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "beegees"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:10"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "PIb6AZdTr-A",
+        "title": {
+         "runs": [
+          {
+           "text": "Cyndi Lauper - Girls Just Want To Have Fun (Official Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Cyndi Lauper"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Cyndi Lauper"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:27"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "HEXWRTEbj1I",
+        "title": {
+         "runs": [
+          {
+           "text": "Haddaway - What Is Love (Official 4K Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "DECADR"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "DECADR"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:01"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "4fndeDfaWCg",
+        "title": {
+         "runs": [
+          {
+           "text": "Backstreet Boys - I Want It That Way (Official HD Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Backstreet Boys"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Backstreet Boys"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "3:40"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "FTQbiNvZqaY",
+        "title": {
+         "runs": [
+          {
+           "text": "Toto - Africa (Official HD Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "TOTO"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "TOTO"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:32"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "6dOwHzCHfgA",
+        "title": {
+         "runs": [
+          {
+           "text": "Cutting Crew - (I Just) Died In Your Arms (Official Music Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Cutting Crew"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Cutting Crew"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:32"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "lDK9QqIzhwk",
+        "title": {
+         "runs": [
+          {
+           "text": "Bon Jovi - Livin' On A Prayer"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Bon Jovi"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Bon Jovi"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:09"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "1k8craCGpgs",
+        "title": {
+         "runs": [
+          {
+           "text": "Journey - Don't Stop Believin' (Official Audio)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "journey"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "journey"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:11"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "btPJPFnesV4",
+        "title": {
+         "runs": [
+          {
+           "text": "Survivor - Eye Of The Tiger (Official HD Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Survivor Band"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Survivor Band"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:05"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "XfR9iY5y94s",
+        "title": {
+         "runs": [
+          {
+           "text": "Men At Work - Down Under (Official HD Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Men At Work"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Men At Work"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "3:41"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "3wxyN3z9PL4",
+        "title": {
+         "runs": [
+          {
+           "text": "Starship - Nothing's Gonna Stop Us Now (Official Music Video) [HD]"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "RHINO and Starship"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "RHINO and Starship"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:28"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "Bx51eegLTY8",
+        "title": {
+         "runs": [
+          {
+           "text": "Berlin - Take My Breath Away (Official Video - Top Gun)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Berlin"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Berlin"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:12"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "OMOGaugKpzs",
+        "title": {
+         "runs": [
+          {
+           "text": "The Police - Every Breath You Take (Official Music Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "The Police"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "The Police"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "3:49"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "4N1iwQxiHrs",
+        "title": {
+         "runs": [
+          {
+           "text": "The Outfield - Your Love (Official HD Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "TheOutfieldVEVO"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "TheOutfieldVEVO"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:13"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "5X-Mrc2l1d0",
+        "title": {
+         "runs": [
+          {
+           "text": "Michael Jackson - Rock With You (Official Video - Upscaled)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Michael Jackson"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Michael Jackson"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "3:22"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "Zi_XLOBDo_Y",
+        "title": {
+         "runs": [
+          {
+           "text": "Michael Jackson - Billie Jean (Official Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Michael Jackson"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Michael Jackson"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:56"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "u-XqzY5y8uA",
+        "title": {
+         "runs": [
+          {
+           "text": "Lipps Inc. - Funkytown (4K Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Lipps Inc."
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Lipps Inc."
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "3:57"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "Gs069dndIYk",
+        "title": {
+         "runs": [
+          {
+           "text": "Earth, Wind & Fire - September (Official HD Video)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Earth Wind & Fire"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Earth Wind & Fire"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "3:36"
+          }
+         ]
+        },
+        "selected": false
+       }
+      },
+      {
+       "playlistPanelVideoRenderer": {
+        "videoId": "yURRmWtbTbo",
+        "title": {
+         "runs": [
+          {
+           "text": "Michael Jackson - Don't Stop 'Til You Get Enough (Official Video - Upscaled)"
+          }
+         ]
+        },
+        "longBylineText": {
+         "runs": [
+          {
+           "text": "Michael Jackson"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "Michael Jackson"
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "4:14"
+          }
+         ]
+        },
+        "selected": false
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

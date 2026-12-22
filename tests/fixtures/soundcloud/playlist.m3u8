@@ -1,0 +1,15 @@
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-TARGETDURATION:10
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-PLAYLIST-TYPE:VOD
+#EXT-X-MAP:URI="https://playback.media-streaming.soundcloud.cloud/5hQzsktGzNxs/aac_160k/5a9daacc-e2c6-4a79-9f10-a60b07b71c01/init.mp4?sig=x"
+#EXTINF:10.007800,
+https://playback.media-streaming.soundcloud.cloud/5hQzsktGzNxs/aac_160k/5a9daacc-e2c6-4a79-9f10-a60b07b71c01/data000.m4s?sig=x
+#EXTINF:10.007800,
+https://playback.media-streaming.soundcloud.cloud/5hQzsktGzNxs/aac_160k/5a9daacc-e2c6-4a79-9f10-a60b07b71c01/data001.m4s?sig=x
+#EXTINF:9.984580,
+https://playback.media-streaming.soundcloud.cloud/5hQzsktGzNxs/aac_160k/5a9daacc-e2c6-4a79-9f10-a60b07b71c01/data002.m4s?sig=x
+#EXTINF:10.007800,
+https://playback.media-streaming.soundcloud.cloud/5hQzsktGzNxs/aac_160k/5a9daacc-e2c6-4a79-9f10-a60b07b71c01/data003.m4s?sig=x
+#EXT-X-ENDLIST

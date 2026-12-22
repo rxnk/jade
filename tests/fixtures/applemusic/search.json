@@ -1,0 +1,127 @@
+{
+ "results": {
+  "songs": {
+   "href": "/v1/catalog/us/search?limit=25&term=never+gonna+give+you+up&types=songs",
+   "next": "/v1/catalog/us/search?offset=25&term=never+gonna+give+you+up&types=songs",
+   "data": [
+    {
+     "id": "1559885421",
+     "type": "songs",
+     "href": "/v1/catalog/us/songs/1559885421",
+     "attributes": {
+      "albumName": "Whenever You Need Somebody",
+      "artistName": "Rick Astley",
+      "artistUrl": "https://music.apple.com/us/artist/rick-astley/669771",
+      "artwork": {
+       "bgColor": "1e1a1a",
+       "height": 1500,
+       "textColor1": "f1e4d0",
+       "textColor2": "d3d9db",
+       "textColor3": "c7bbac",
+       "textColor4": "aeb3b5",
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ce/6d/5b/ce6d5b48-8c36-b990-3b9c-81862fadb459/0859381157694.jpg/{w}x{h}bb.jpg",
+       "width": 1500
+      },
+      "composerName": "Mike Stock, Matt Aitken & Pete Waterman",
+      "discNumber": 1,
+      "durationInMillis": 213573,
+      "genreNames": [
+       "Pop",
+       "Music"
+      ],
+      "hasLyrics": true,
+      "isAppleDigitalMaster": false,
+      "isrc": "GBARL9300135",
+      "name": "Never Gonna Give You Up",
+      "previews": [
+       {
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/ff/3a/62ff3abe-bc6d-a7d0-31b0-71cbec9aaa24/mzaf_13802296211720217737.plus.aac.p.m4a"
+       }
+      ],
+      "releaseDate": "1987-07-27",
+      "trackNumber": 1,
+      "url": "https://music.apple.com/us/album/never-gonna-give-you-up/1559885420?i=1559885421"
+     }
+    },
+    {
+     "id": "1612648434",
+     "type": "songs",
+     "href": "/v1/catalog/us/songs/1612648434",
+     "attributes": {
+      "albumName": "Whenever You Need Somebody (Deluxe Edition - 2022 Remaster)",
+      "artistName": "Rick Astley",
+      "artistUrl": "https://music.apple.com/us/artist/rick-astley/669771",
+      "artwork": {
+       "bgColor": "282628",
+       "height": 4000,
+       "textColor1": "f4e9e9",
+       "textColor2": "99a3d9",
+       "textColor3": "cbc2c2",
+       "textColor4": "828ab5",
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b3/21/d3/b321d3e4-edfe-124b-d0cd-a64ad1df3290/4050538793840.jpg/{w}x{h}bb.jpg",
+       "width": 4000
+      },
+      "composerName": "Mike Stock, Matt Aitken & Pete Waterman",
+      "discNumber": 1,
+      "durationInMillis": 347427,
+      "genreNames": [
+       "Pop",
+       "Music"
+      ],
+      "hasLyrics": true,
+      "isAppleDigitalMaster": false,
+      "isrc": "GBARL8700068",
+      "name": "Never Gonna Give You Up (Cake Mix)",
+      "previews": [
+       {
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e9/51/96/e95196e5-cbff-af8c-a917-b37bcd7c5615/mzaf_14534024636107340551.plus.aac.p.m4a"
+       }
+      ],
+      "releaseDate": "1987-01-01",
+      "trackNumber": 24,
+      "url": "https://music.apple.com/us/album/never-gonna-give-you-up-cake-mix/1612648318?i=1612648434"
+     }
+    },
+    {
+     "id": "1626385106",
+     "type": "songs",
+     "href": "/v1/catalog/us/songs/1626385106",
+     "attributes": {
+      "albumName": "Never Gonna Give You Up - Single",
+      "artistName": "Smash Mouth",
+      "artistUrl": "https://music.apple.com/us/artist/smash-mouth/105658",
+      "artwork": {
+       "bgColor": "333331",
+       "height": 3000,
+       "textColor1": "e5f6fd",
+       "textColor2": "c0cdd5",
+       "textColor3": "c2cfd4",
+       "textColor4": "a4aeb4",
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a3/90/f1/a390f1f7-b318-0ec6-51c0-07c1c377a35d/22UMGIM53586.rgb.jpg/{w}x{h}bb.jpg",
+       "width": 3000
+      },
+      "composerName": "Matt Aitken, Mike Stock & Peter Waterman",
+      "discNumber": 1,
+      "durationInMillis": 178176,
+      "genreNames": [
+       "Alternative",
+       "Music"
+      ],
+      "hasLyrics": true,
+      "isAppleDigitalMaster": false,
+      "isrc": "USUM72209314",
+      "name": "Never Gonna Give You Up",
+      "previews": [
+       {
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/85/b3/63/85b36346-ec3c-e16a-9b84-5591c6a82d34/mzaf_7781891484019171462.plus.aac.p.m4a"
+       }
+      ],
+      "releaseDate": "2022-06-10",
+      "trackNumber": 1,
+      "url": "https://music.apple.com/us/album/never-gonna-give-you-up/1626385105?i=1626385106"
+     }
+    }
+   ]
+  }
+ }
+}

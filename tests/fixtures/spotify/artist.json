@@ -1,0 +1,309 @@
+{
+ "data": {
+  "artistUnion": {
+   "__typename": "Artist",
+   "id": "0gxyHStUsqpMadRV0Di1Qt",
+   "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt",
+   "profile": {
+    "name": "Rick Astley",
+    "verified": true,
+    "pinnedItem": {
+     "comment": "",
+     "type": "TRACK",
+     "backgroundImage": {
+      "sources": [
+       {
+        "url": ""
+       }
+      ]
+     },
+     "itemV2": {},
+     "item": {
+      "uri": "spotify:track:0ERg5xaThxXPbdurWF1x2o",
+      "name": "Love This Christmas",
+      "albumOfTrack": {
+       "coverArt": {
+        "sources": [
+         {
+          "url": "https://i.scdn.co/image/ab67616d00001e022dc9546963b964bb140fd332",
+          "width": 300,
+          "height": 300
+         },
+         {
+          "url": "https://i.scdn.co/image/ab67616d000048512dc9546963b964bb140fd332",
+          "width": 64,
+          "height": 64
+         },
+         {
+          "url": "https://i.scdn.co/image/ab67616d0000b2732dc9546963b964bb140fd332",
+          "width": 640,
+          "height": 640
+         }
+        ]
+       }
+      }
+     }
+    },
+    "biography": {
+     "type": "AUTOBIOGRAPHY",
+     "text": "It’s one of contemporary music’s most unlikely tales. At the age of 21, Rick Astley emerged from the shadows of the Stock, Aitken and Waterman production house as their former tea boy became one of the biggest stars on the planet. His era-defining classic ‘Never Gonna Give You Up’ topped charts the world over and catapulted the young Lancastrian on a journey that would encompass 8 consecutive UK Top 10 hits and 40 million sales. \n\nIn 2016, Rick celebrated his half-century by releasing ‘50’ - an album title that put a cheeky, middle-aged twist on Adele’s ‘19’, ‘21’ and ‘25’. Having written and produced the album  as well as playing all of the instruments himself, suddenly it was like he’d never been away. It raced to the top of the charts and began a seven-week run in the Top 10. In the months that followed, he sold 400,000 albums and 100,000 tickets to his headline shows. \n\nHe cemented that comeback with 2018’s ‘Beautiful Life’. It was an emotionally-charged collection with songs that celebrated his love for his wife, his daughter and music as a whole. His commitment was rewarded with a #6 chart position - his fifth Top 10 album.\n\nNow Rick celebrates his extraordinary story with the release of the new career-spanning compilation ‘The Best of Me’. It charts that initial run of hits alongside recent fan favourites such as ‘Keep Singing’, ‘Angels On My Side’ and ‘Beautiful Life’. It also digs into some deep cuts too, such as ‘Lights Out’ from 2010."
+    },
+    "externalLinks": {
+     "items": [
+      {
+       "name": "FACEBOOK",
+       "url": "https://facebook.com/RickAstley"
+      },
+      {
+       "name": "INSTAGRAM",
+       "url": "https://instagram.com/officialrickastley"
+      },
+      {
+       "name": "TIKTOK",
+       "url": "https://tiktok.com/@rickastleyofficial"
+      }
+     ]
+    },
+    "playlistsV2": {
+     "totalCount": 5,
+     "items": [
+      {
+       "data": {
+        "__typename": "Playlist",
+        "uri": "spotify:playlist:2rgXjEciA1zacD1IjVg5nV",
+        "name": "50 Tour Set List",
+        "description": "In celebration of the 10th anniversary of Rick Astley's album '50', relive the 50 Tour here.",
+        "ownerV2": {
+         "data": {
+          "__typename": "User",
+          "name": "Rick Astley"
+         }
+        },
+        "images": {
+         "items": [
+          {
+           "sources": [
+            {
+             "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84b5852cc9d3dc2ce4c05d514f",
+             "width": null,
+             "height": null
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "data": {
+        "__typename": "Playlist",
+        "uri": "spotify:playlist:0U4ikWN8A81eO5u81hh7PD",
+        "name": "Reflection Tour Set List",
+        "description": "",
+        "ownerV2": {
+         "data": {
+          "__typename": "User",
+          "name": "Rick Astley"
+         }
+        },
+        "images": {
+         "items": [
+          {
+           "sources": [
+            {
+             "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8489eac8da6a1ffa9dabe46c2a",
+             "width": null,
+             "height": null
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "data": {
+        "__typename": "Playlist",
+        "uri": "spotify:playlist:32O0SSXDNWDrMievPkV0Im",
+        "name": "Rick Astley: The Hits Playlist",
+        "description": "The ultimate Rick Astley playlist, featuring classics Never Gonna Give You Up, Together Forever, Whenever You Need Somebody and new music from his Best Of. Follow Rick on Spotify to stay updated with the latest music. ",
+        "ownerV2": {
+         "data": {
+          "__typename": "User",
+          "name": "Rick Astley"
+         }
+        },
+        "images": {
+         "items": [
+          {
+           "sources": [
+            {
+             "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84a42bc62fa953475d64de9d44",
+             "width": null,
+             "height": null
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   },
+   "visuals": {
+    "avatarImage": {
+     "sources": [
+      {
+       "url": "https://i.scdn.co/image/ab6761610000e5eb854861dff9a24a1ed3dfdc7d",
+       "width": 640,
+       "height": 640
+      },
+      {
+       "url": "https://i.scdn.co/image/ab6761610000f178854861dff9a24a1ed3dfdc7d",
+       "width": 160,
+       "height": 160
+      },
+      {
+       "url": "https://i.scdn.co/image/ab67616100005174854861dff9a24a1ed3dfdc7d",
+       "width": 320,
+       "height": 320
+      }
+     ]
+    }
+   },
+   "discography": {
+    "topTracks": {
+     "items": [
+      {
+       "uid": "79af528f2397d5bdb023",
+       "track": {
+        "id": "0yNttAVwMr39qyODHNIkrY",
+        "uri": "spotify:track:0yNttAVwMr39qyODHNIkrY",
+        "name": "Never Gonna Give You Up - 2022 Remaster",
+        "discNumber": 1,
+        "duration": {
+         "totalMilliseconds": 213560
+        },
+        "playability": {
+         "playable": true,
+         "reason": "PLAYABLE"
+        },
+        "artists": {
+         "items": [
+          {
+           "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt",
+           "profile": {
+            "name": "Rick Astley"
+           }
+          }
+         ]
+        },
+        "albumOfTrack": {
+         "uri": "spotify:album:4C4LvbYS0pxXLW5sGD9EK5",
+         "coverArt": {
+          "sources": [
+           {
+            "url": "https://i.scdn.co/image/ab67616d00001e023a67639779ccabd632e1a80e"
+           },
+           {
+            "url": "https://i.scdn.co/image/ab67616d000048513a67639779ccabd632e1a80e"
+           },
+           {
+            "url": "https://i.scdn.co/image/ab67616d0000b2733a67639779ccabd632e1a80e"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "uid": "14354210bc158b7eecd9",
+       "track": {
+        "id": "0txA8cFKpWRm9qjuetgH3O",
+        "uri": "spotify:track:0txA8cFKpWRm9qjuetgH3O",
+        "name": "Together Forever - 2022 Remaster",
+        "discNumber": 1,
+        "duration": {
+         "totalMilliseconds": 205573
+        },
+        "playability": {
+         "playable": true,
+         "reason": "PLAYABLE"
+        },
+        "artists": {
+         "items": [
+          {
+           "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt",
+           "profile": {
+            "name": "Rick Astley"
+           }
+          }
+         ]
+        },
+        "albumOfTrack": {
+         "uri": "spotify:album:4C4LvbYS0pxXLW5sGD9EK5",
+         "coverArt": {
+          "sources": [
+           {
+            "url": "https://i.scdn.co/image/ab67616d00001e023a67639779ccabd632e1a80e"
+           },
+           {
+            "url": "https://i.scdn.co/image/ab67616d000048513a67639779ccabd632e1a80e"
+           },
+           {
+            "url": "https://i.scdn.co/image/ab67616d0000b2733a67639779ccabd632e1a80e"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "uid": "d7d51549fb8af3931cbb",
+       "track": {
+        "id": "10Erj6FHQ5uhAcbxg3gFiO",
+        "uri": "spotify:track:10Erj6FHQ5uhAcbxg3gFiO",
+        "name": "Cry for Help - 2024 Remaster",
+        "discNumber": 1,
+        "duration": {
+         "totalMilliseconds": 293560
+        },
+        "playability": {
+         "playable": true,
+         "reason": "PLAYABLE"
+        },
+        "artists": {
+         "items": [
+          {
+           "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt",
+           "profile": {
+            "name": "Rick Astley"
+           }
+          }
+         ]
+        },
+        "albumOfTrack": {
+         "uri": "spotify:album:5vIhE61ppC6YyGaM5S4yJD",
+         "coverArt": {
+          "sources": [
+           {
+            "url": "https://i.scdn.co/image/ab67616d00001e020c713d7a1f4c90fd1a29681e"
+           },
+           {
+            "url": "https://i.scdn.co/image/ab67616d000048510c713d7a1f4c90fd1a29681e"
+           },
+           {
+            "url": "https://i.scdn.co/image/ab67616d0000b2730c713d7a1f4c90fd1a29681e"
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

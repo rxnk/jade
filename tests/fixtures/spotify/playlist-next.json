@@ -1,0 +1,222 @@
+{
+ "data": {
+  "playlistV2": {
+   "__typename": "Playlist",
+   "content": {
+    "__typename": "PlaylistItemsPage",
+    "items": [
+     {
+      "itemV2": {
+       "__typename": "TrackResponseWrapper",
+       "data": {
+        "__typename": "Track",
+        "albumOfTrack": {
+         "artists": {
+          "items": [
+           {
+            "profile": {
+             "name": "Don Toliver"
+            },
+            "uri": "spotify:artist:4Gso3d4CscCijv0lmajZWs"
+           }
+          ]
+         },
+         "coverArt": {
+          "sources": [
+           {
+            "height": 300,
+            "url": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
+            "width": 300
+           },
+           {
+            "height": 64,
+            "url": "https://i.scdn.co/image/ab67616d000048517daa0908e25a26eb577f6f26",
+            "width": 64
+           },
+           {
+            "height": 640,
+            "url": "https://i.scdn.co/image/ab67616d0000b2737daa0908e25a26eb577f6f26",
+            "width": 640
+           }
+          ]
+         },
+         "name": "NITROUS",
+         "uri": "spotify:album:7x7rZk8fM299wJZSD7yy3n"
+        },
+        "artists": {
+         "items": [
+          {
+           "profile": {
+            "name": "Don Toliver"
+           },
+           "uri": "spotify:artist:4Gso3d4CscCijv0lmajZWs"
+          },
+          {
+           "profile": {
+            "name": "Tame Impala"
+           },
+           "uri": "spotify:artist:5INjqkS1o8h1imAzPqGZBb"
+          },
+          {
+           "profile": {
+            "name": "FKA twigs"
+           },
+           "uri": "spotify:artist:6nB0iY1cjSY1KyhYyuIIKH"
+          }
+         ]
+        },
+        "discNumber": 1,
+        "trackDuration": {
+         "totalMilliseconds": 187906
+        },
+        "mediaType": "AUDIO",
+        "name": "VOGUE (feat. Tame Impala & FKA Twigs)",
+        "playability": {
+         "playable": true,
+         "reason": "PLAYABLE"
+        },
+        "trackNumber": 2,
+        "uri": "spotify:track:0KZi2EIPlUGzm75Mcp9MGo"
+       }
+      },
+      "uid": "482f535a7535316c6f5a67"
+     },
+     {
+      "itemV2": {
+       "__typename": "TrackResponseWrapper",
+       "data": {
+        "__typename": "Track",
+        "albumOfTrack": {
+         "artists": {
+          "items": [
+           {
+            "profile": {
+             "name": "Justice"
+            },
+            "uri": "spotify:artist:1gR0gsQYfi6joyO1dlp76N"
+           },
+           {
+            "profile": {
+             "name": "Tame Impala"
+            },
+            "uri": "spotify:artist:5INjqkS1o8h1imAzPqGZBb"
+           },
+           {
+            "profile": {
+             "name": "SZA"
+            },
+            "uri": "spotify:artist:7tYKF4w9nC0nq9CsPZTHyP"
+           }
+          ]
+         },
+         "coverArt": {
+          "sources": [
+           {
+            "height": 300,
+            "url": "https://i.scdn.co/image/ab67616d00001e024c4af9f49f2c276dca687ced",
+            "width": 300
+           },
+           {
+            "height": 64,
+            "url": "https://i.scdn.co/image/ab67616d000048514c4af9f49f2c276dca687ced",
+            "width": 64
+           },
+           {
+            "height": 640,
+            "url": "https://i.scdn.co/image/ab67616d0000b2734c4af9f49f2c276dca687ced",
+            "width": 640
+           }
+          ]
+         },
+         "name": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+         "uri": "spotify:album:1V8Qu6CwkBfYucnCWxynq8"
+        },
+        "artists": {
+         "items": [
+          {
+           "profile": {
+            "name": "Justice"
+           },
+           "uri": "spotify:artist:1gR0gsQYfi6joyO1dlp76N"
+          },
+          {
+           "profile": {
+            "name": "Tame Impala"
+           },
+           "uri": "spotify:artist:5INjqkS1o8h1imAzPqGZBb"
+          },
+          {
+           "profile": {
+            "name": "SZA"
+           },
+           "uri": "spotify:artist:7tYKF4w9nC0nq9CsPZTHyP"
+          }
+         ]
+        },
+        "discNumber": 1,
+        "trackDuration": {
+         "totalMilliseconds": 224877
+        },
+        "mediaType": "AUDIO",
+        "name": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+        "playability": {
+         "playable": true,
+         "reason": "PLAYABLE"
+        },
+        "trackNumber": 1,
+        "uri": "spotify:track:4HCOHRCSQelz2GPX8iTamO"
+       }
+      },
+      "uid": "486d6155384a53395a2f73"
+     }
+    ],
+    "pagingInfo": {
+     "limit": 100,
+     "offset": 0
+    },
+    "totalCount": 5
+   },
+   "description": "The hottest 50. Cover: ASHE",
+   "following": false,
+   "format": "format-shows-shuffle",
+   "images": {
+    "items": [
+     {
+      "sources": [
+       {
+        "height": null,
+        "url": "https://i.scdn.co/image/ab67706f00000002cfa356453951f3504f0e4f41",
+        "width": null
+       }
+      ]
+     }
+    ]
+   },
+   "name": "Today’s Top Hits",
+   "ownerV2": {
+    "data": {
+     "__typename": "User",
+     "avatar": {
+      "sources": [
+       {
+        "height": 64,
+        "url": "https://i.scdn.co/image/ab67757000003b8255c25988a6ac314394d3fbf5",
+        "width": 64
+       },
+       {
+        "height": 300,
+        "url": "https://i.scdn.co/image/ab6775700000ee8555c25988a6ac314394d3fbf5",
+        "width": 300
+       }
+      ]
+     },
+     "name": "Spotify",
+     "uri": "spotify:user:spotify",
+     "username": "spotify"
+    }
+   },
+   "revisionId": "AAAAAGaqdIr8LyDEaqdZ/SbEMGIgdLpM",
+   "uri": "spotify:playlist:37i9dQZF1DXcBWIGoYBM5M"
+  }
+ }
+}

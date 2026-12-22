@@ -1,0 +1,27 @@
+{
+ "data": [
+  {
+   "id": "pl.f4d106fed2bd41149aaacabb233eb5eb",
+   "type": "playlists",
+   "href": "/v1/catalog/us/playlists/pl.f4d106fed2bd41149aaacabb233eb5eb",
+   "attributes": {
+    "artwork": {
+     "bgColor": "070707",
+     "height": 1080,
+     "textColor1": "ffffff",
+     "textColor2": "ffffff",
+     "textColor3": "9d9a97",
+     "textColor4": "a39b68",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/29/dc/25/29dc2517-59b5-99b7-05e3-0042cc77efe7/f63e275b-4994-4d88-bac8-460856189bb7.png/{w}x{h}SC.DN02.jpg?l=en-US",
+     "width": 1080
+    },
+    "curatorName": "Apple Music Hits",
+    "isChart": false,
+    "lastModifiedDate": "2026-12-18T20:25:43Z",
+    "name": "Today’s Hits",
+    "playlistType": "editorial",
+    "url": "https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb"
+   }
+  }
+ ]
+}

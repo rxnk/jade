@@ -1,0 +1,285 @@
+{
+ "collection": [
+  {
+   "artwork_url": "https://i1.sndcdn.com/artworks-000321524016-jw118f-large.jpg",
+   "duration": 7200255,
+   "full_duration": 7200936,
+   "id": 417474360,
+   "kind": "track",
+   "permalink_url": "https://soundcloud.com/nigeldelviero/chill-study-beats-lofi-hip-hop-mix-2018",
+   "publisher_metadata": {},
+   "streamable": true,
+   "title": "Chill Study Beats - Lofi Hip Hop Mix [2018]",
+   "urn": "soundcloud:tracks:417474360",
+   "media": {
+    "transcodings": [
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:417474360/5a9daacc-e2c6-4a79-9f10-a60b07b71c01/stream/hls",
+      "preset": "aac_160k",
+      "duration": 7200255,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:417474360/c43a86ac-09d6-4660-9342-e0cfdf942ed0/stream/hls",
+      "preset": "aac_96k",
+      "duration": 7200255,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "lq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:417474360/7e77a009-4049-4e52-8d69-ca2701211378/stream/hls",
+      "preset": "abr_sq",
+      "duration": 7200255,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mpegurl"
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     }
+    ]
+   },
+   "track_authorization": "x",
+   "monetization_model": "BLACKBOX",
+   "policy": "MONETIZE",
+   "user": {
+    "id": 154582242,
+    "username": "nigeldelviero",
+    "permalink": "nigeldelviero",
+    "permalink_url": "https://soundcloud.com/nigeldelviero",
+    "avatar_url": "https://i1.sndcdn.com/avatars-000147016127-8ejmej-large.jpg"
+   }
+  },
+  {
+   "artwork_url": "https://i1.sndcdn.com/artworks-LC4Adh8aincZPoRy-ZjIIdw-large.jpg",
+   "duration": 355776,
+   "full_duration": 355762,
+   "id": 1250206453,
+   "kind": "track",
+   "permalink_url": "https://soundcloud.com/lofi-beats-1/tu-hi-haqeeqat-slowedreverb-javed-ali-emraan-hashmi-lofibeats",
+   "publisher_metadata": {},
+   "streamable": true,
+   "title": "Tu Hi Haqeeqat (Slowed+Reverb) Javed Ali | Emraan Hashmi | IndianLofiBeats",
+   "urn": "soundcloud:tracks:1250206453",
+   "media": {
+    "transcodings": [
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:1250206453/2d269b9f-3c74-41d3-b148-13a1fb08cfa6/stream/hls",
+      "preset": "aac_96k",
+      "duration": 355776,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "lq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:1250206453/c401264c-35bc-4575-883d-7af41ecabc5f/stream/hls",
+      "preset": "abr_sq",
+      "duration": 355776,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mpegurl"
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     }
+    ]
+   },
+   "track_authorization": "x",
+   "monetization_model": "BLACKBOX",
+   "policy": "MONETIZE",
+   "user": {
+    "id": 1106684101,
+    "username": "Indian Lofi Beats",
+    "permalink": "lofi-beats-1",
+    "permalink_url": "https://soundcloud.com/lofi-beats-1",
+    "avatar_url": "https://i1.sndcdn.com/avatars-DLJWx41Vzf4SzB4K-ZyFdfw-large.jpg"
+   }
+  },
+  {
+   "artwork_url": "https://i1.sndcdn.com/artworks-nSwUWA8y6YfA58RZ-jhdP8Q-large.jpg",
+   "duration": 169152,
+   "full_duration": 169106,
+   "id": 2415177435,
+   "kind": "track",
+   "permalink_url": "https://soundcloud.com/bloomedm/cookie-beats-love-story-lofi",
+   "publisher_metadata": {
+    "artist": "Cookie Beats",
+    "isrc": "QT6Y22676396"
+   },
+   "streamable": true,
+   "title": "Cookie Beats - Love Story [Lofi Pet Records]",
+   "urn": "soundcloud:tracks:2415177435",
+   "media": {
+    "transcodings": [
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2415177435/ef4dffd0-7d64-44b4-894a-4bff64b1b2a8/stream/hls",
+      "preset": "aac_160k",
+      "duration": 169152,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2415177435/5d1fc7ab-44a8-469e-b5cf-97cfa2c8197d/stream/hls",
+      "preset": "aac_96k",
+      "duration": 169152,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "lq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2415177435/b5257e92-dd9e-4e8b-98d2-0e0f4d00cb1c/stream/hls",
+      "preset": "abr_sq",
+      "duration": 169152,
+      "snipped": false,
+      "format": {
+       "protocol": "hls",
+       "mime_type": "audio/mpegurl"
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     }
+    ]
+   },
+   "track_authorization": "x",
+   "monetization_model": "AD_SUPPORTED",
+   "policy": "MONETIZE",
+   "user": {
+    "id": 302121482,
+    "username": "Lofi Pet Records",
+    "permalink": "bloomedm",
+    "permalink_url": "https://soundcloud.com/bloomedm",
+    "avatar_url": "https://i1.sndcdn.com/avatars-IELnC2zlQYtoo68k-8NaKlg-large.jpg"
+   }
+  },
+  {
+   "artwork_url": "https://i1.sndcdn.com/artworks-pnfVrTUIjiIt-0-large.jpg",
+   "duration": 201619,
+   "full_duration": 201613,
+   "id": 718846078,
+   "kind": "track",
+   "permalink_url": "https://soundcloud.com/theweeknd/blinding-lights",
+   "publisher_metadata": {
+    "artist": "The Weeknd",
+    "album_title": "Blinding Lights",
+    "isrc": "USUG11904206"
+   },
+   "streamable": true,
+   "title": "Blinding Lights",
+   "urn": "soundcloud:tracks:718846078",
+   "media": {
+    "transcodings": [
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:718846078/777a39ee-d864-4733-b439-d50d33f436a8/stream/cbc-encrypted-hls",
+      "preset": "aac_160k",
+      "duration": 201619,
+      "snipped": false,
+      "format": {
+       "protocol": "cbc-encrypted-hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:718846078/777a39ee-d864-4733-b439-d50d33f436a8/stream/ctr-encrypted-hls",
+      "preset": "aac_160k",
+      "duration": 201619,
+      "snipped": false,
+      "format": {
+       "protocol": "ctr-encrypted-hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:718846078/59b270fb-7f53-411c-a803-371f2fe8bcd3/stream/cbc-encrypted-hls",
+      "preset": "aac_96k",
+      "duration": 201619,
+      "snipped": false,
+      "format": {
+       "protocol": "cbc-encrypted-hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "lq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:718846078/59b270fb-7f53-411c-a803-371f2fe8bcd3/stream/ctr-encrypted-hls",
+      "preset": "aac_96k",
+      "duration": 201619,
+      "snipped": false,
+      "format": {
+       "protocol": "ctr-encrypted-hls",
+       "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+      },
+      "quality": "lq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:718846078/26ddc487-6625-4716-acb7-a3d5428cb829/stream/cbc-encrypted-hls",
+      "preset": "abr_sq",
+      "duration": 201619,
+      "snipped": false,
+      "format": {
+       "protocol": "cbc-encrypted-hls",
+       "mime_type": "audio/mpegurl"
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     },
+     {
+      "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:718846078/26ddc487-6625-4716-acb7-a3d5428cb829/stream/ctr-encrypted-hls",
+      "preset": "abr_sq",
+      "duration": 201619,
+      "snipped": false,
+      "format": {
+       "protocol": "ctr-encrypted-hls",
+       "mime_type": "audio/mpegurl"
+      },
+      "quality": "sq",
+      "is_legacy_transcoding": false
+     }
+    ]
+   },
+   "track_authorization": "x",
+   "monetization_model": "AD_SUPPORTED",
+   "policy": "MONETIZE",
+   "user": {
+    "id": 3274725,
+    "username": "The Weeknd",
+    "permalink": "theweeknd",
+    "permalink_url": "https://soundcloud.com/theweeknd",
+    "avatar_url": "https://i1.sndcdn.com/avatars-hlvKdkpTrNN7RIgm-Pkvv0g-large.jpg"
+   }
+  }
+ ],
+ "total_results": 4,
+ "next_href": null
+}

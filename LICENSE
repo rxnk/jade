@@ -1,0 +1,57 @@
+jade Contributor License
+Version 1.0
+
+Copyright (c) 2026 rxnk. All rights reserved.
+
+"The software" is the source code, documentation and other files in this
+repository, and anything built from them. "The project" is the official jade
+repository at https://github.com/rxnk/jade. "The owner" is the copyright holder
+named above.
+
+1. Everyone
+
+   You may read the software, and copy, modify, build and run it for the
+   purpose of evaluating it or preparing a contribution to the project. You may
+   keep a public fork for that purpose.
+
+2. Contributors
+
+   You are a contributor once a change you wrote has been merged into the
+   project. A contributor may also run the software, modified or not, as part of
+   their own projects, for as long as they follow this license. This permission
+   is personal: it does not pass to other people or organizations.
+
+3. Not permitted
+
+   Without written permission from the owner, you may not:
+
+   a. use the software in or for your own project, product or service, whether
+      or not it makes money, unless you are a contributor;
+   b. sell, sublicense or redistribute the software, other than in a fork
+      allowed by section 1;
+   c. offer the software to others as a hosted service;
+   d. remove or change this license or its copyright notice.
+
+4. Contributions
+
+   You keep the copyright in what you contribute. By submitting a contribution
+   you confirm that you have the right to do so, and you grant the owner a
+   perpetual, worldwide, irrevocable, royalty-free right to use, modify,
+   distribute and relicense it as part of the project.
+
+5. Third-party components
+
+   Dependencies and other third-party material remain under their own licenses.
+   Nothing here limits rights you have under those licenses or under the terms
+   of the platform that hosts this repository.
+
+6. Termination
+
+   Your permissions end if you break this license. They are restored if you
+   stop and correct the breach within 30 days of learning of it.
+
+7. No warranty
+
+   The software is provided "as is", without warranty of any kind, express or
+   implied. To the extent the law allows, the owner is not liable for any claim,
+   damages or other liability arising from the software or its use.

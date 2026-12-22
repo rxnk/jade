@@ -1,0 +1,197 @@
+[
+ {
+  "artwork_url": "https://i1.sndcdn.com/artworks-93RHm6BU3WnM2QoZ-aalKwQ-large.jpg",
+  "duration": 120023,
+  "full_duration": 119956,
+  "id": 2428144032,
+  "kind": "track",
+  "permalink_url": "https://soundcloud.com/persiandior/memories-of-midnight-drive",
+  "publisher_metadata": {
+   "artist": "Jacques St. Cloud",
+   "isrc": "QZMHM2617489"
+  },
+  "streamable": true,
+  "title": "Memories of Midnight Drive",
+  "urn": "soundcloud:tracks:2428144032",
+  "media": {
+   "transcodings": [
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428144032/1aa0402c-8d4e-4a2c-9cfd-a75af79c765a/stream/hls",
+     "preset": "aac_160k",
+     "duration": 120023,
+     "snipped": false,
+     "format": {
+      "protocol": "hls",
+      "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+     },
+     "quality": "sq",
+     "is_legacy_transcoding": false
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428144032/d91d4bed-ad06-46d4-a332-d62622d0a03f/stream/hls",
+     "preset": "aac_96k",
+     "duration": 120023,
+     "snipped": false,
+     "format": {
+      "protocol": "hls",
+      "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+     },
+     "quality": "lq",
+     "is_legacy_transcoding": false
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428144032/cafbaca1-d022-49b4-b6b0-ad4a11735a5e/stream/hls",
+     "preset": "abr_sq",
+     "duration": 120023,
+     "snipped": false,
+     "format": {
+      "protocol": "hls",
+      "mime_type": "audio/mpegurl"
+     },
+     "quality": "sq",
+     "is_legacy_transcoding": false
+    }
+   ]
+  },
+  "track_authorization": "x",
+  "monetization_model": "AD_SUPPORTED",
+  "policy": "MONETIZE",
+  "user": {
+   "id": 677679614,
+   "username": "Persian Dior",
+   "permalink": "persiandior",
+   "permalink_url": "https://soundcloud.com/persiandior",
+   "avatar_url": "https://i1.sndcdn.com/avatars-HSecZhnu58Lv4u93-R1XDZg-large.jpg"
+  }
+ },
+ {
+  "artwork_url": "https://i1.sndcdn.com/artworks-mPjWzkuoPa5zkU4F-of2cKA-large.jpg",
+  "duration": 136320,
+  "full_duration": 136274,
+  "id": 2428145610,
+  "kind": "track",
+  "permalink_url": "https://soundcloud.com/persiandior/move-a-little-closer",
+  "publisher_metadata": {
+   "artist": "Jacques St. Cloud",
+   "isrc": "QT6Y22616601"
+  },
+  "streamable": true,
+  "title": "Move A Little Closer",
+  "urn": "soundcloud:tracks:2428145610",
+  "media": {
+   "transcodings": [
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428145610/6bc5ceb6-fe32-4597-a180-96394c5d10aa/stream/hls",
+     "preset": "aac_160k",
+     "duration": 136320,
+     "snipped": false,
+     "format": {
+      "protocol": "hls",
+      "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+     },
+     "quality": "sq",
+     "is_legacy_transcoding": false
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428145610/d6eae84a-70cf-4753-9a6e-a2908a464002/stream/hls",
+     "preset": "aac_96k",
+     "duration": 136320,
+     "snipped": false,
+     "format": {
+      "protocol": "hls",
+      "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+     },
+     "quality": "lq",
+     "is_legacy_transcoding": false
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428145610/eb030f4e-d3f5-4a0b-97ae-1eac78b6fe4f/stream/hls",
+     "preset": "abr_sq",
+     "duration": 136320,
+     "snipped": false,
+     "format": {
+      "protocol": "hls",
+      "mime_type": "audio/mpegurl"
+     },
+     "quality": "sq",
+     "is_legacy_transcoding": false
+    }
+   ]
+  },
+  "track_authorization": "x",
+  "monetization_model": "AD_SUPPORTED",
+  "policy": "MONETIZE",
+  "user": {
+   "id": 677679614,
+   "username": "Persian Dior",
+   "permalink": "persiandior",
+   "permalink_url": "https://soundcloud.com/persiandior",
+   "avatar_url": "https://i1.sndcdn.com/avatars-HSecZhnu58Lv4u93-R1XDZg-large.jpg"
+  }
+ },
+ {
+  "artwork_url": "https://i1.sndcdn.com/artworks-M37hUoRvKTCDYqR3-P8Bk8w-large.jpg",
+  "duration": 109507,
+  "full_duration": 109461,
+  "id": 2428655025,
+  "kind": "track",
+  "permalink_url": "https://soundcloud.com/persiandior/my-body-isnt-ready",
+  "publisher_metadata": {
+   "artist": "Dr. Yuck Yuck",
+   "isrc": "QZS672650769"
+  },
+  "streamable": true,
+  "title": "My Body Isn't Ready",
+  "urn": "soundcloud:tracks:2428655025",
+  "media": {
+   "transcodings": [
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428655025/5b3883dd-06ba-47f7-81d2-88f9859b6d22/stream/hls",
+     "preset": "aac_160k",
+     "duration": 109507,
+     "snipped": false,
+     "format": {
+      "protocol": "hls",
+      "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+     },
+     "quality": "sq",
+     "is_legacy_transcoding": false
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428655025/852ebc89-a00c-4300-9875-cf81996eb7cd/stream/hls",
+     "preset": "aac_96k",
+     "duration": 109507,
+     "snipped": false,
+     "format": {
+      "protocol": "hls",
+      "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+     },
+     "quality": "lq",
+     "is_legacy_transcoding": false
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2428655025/a5cd0188-26cd-496a-98e8-ed17419bcddb/stream/hls",
+     "preset": "abr_sq",
+     "duration": 109507,
+     "snipped": false,
+     "format": {
+      "protocol": "hls",
+      "mime_type": "audio/mpegurl"
+     },
+     "quality": "sq",
+     "is_legacy_transcoding": false
+    }
+   ]
+  },
+  "track_authorization": "x",
+  "monetization_model": "AD_SUPPORTED",
+  "policy": "MONETIZE",
+  "user": {
+   "id": 677679614,
+   "username": "Persian Dior",
+   "permalink": "persiandior",
+   "permalink_url": "https://soundcloud.com/persiandior",
+   "avatar_url": "https://i1.sndcdn.com/avatars-HSecZhnu58Lv4u93-R1XDZg-large.jpg"
+  }
+ }
+]

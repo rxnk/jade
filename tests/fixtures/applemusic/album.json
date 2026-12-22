@@ -1,0 +1,39 @@
+{
+ "data": [
+  {
+   "id": "1559885420",
+   "type": "albums",
+   "href": "/v1/catalog/us/albums/1559885420",
+   "attributes": {
+    "artistName": "Rick Astley",
+    "artistUrl": "https://music.apple.com/us/artist/rick-astley/669771",
+    "artwork": {
+     "bgColor": "1e1a1a",
+     "height": 1500,
+     "textColor1": "f1e4d0",
+     "textColor2": "d3d9db",
+     "textColor3": "c7bbac",
+     "textColor4": "aeb3b5",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ce/6d/5b/ce6d5b48-8c36-b990-3b9c-81862fadb459/0859381157694.jpg/{w}x{h}bb.jpg",
+     "width": 1500
+    },
+    "copyright": "℗ 1987 BMG Rights Management (UK) Limited",
+    "genreNames": [
+     "Pop",
+     "Music",
+     "Electronic"
+    ],
+    "isCompilation": false,
+    "isComplete": true,
+    "isMasteredForItunes": false,
+    "isSingle": false,
+    "name": "Whenever You Need Somebody",
+    "recordLabel": "BMG Rights Management (UK) Ltd.",
+    "releaseDate": "1987-11-12",
+    "trackCount": 10,
+    "upc": "0859381157694",
+    "url": "https://music.apple.com/us/album/whenever-you-need-somebody/1559885420"
+   }
+  }
+ ]
+}

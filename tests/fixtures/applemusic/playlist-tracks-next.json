@@ -1,0 +1,83 @@
+{
+ "data": [
+  {
+   "id": "1852536738",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1852536738",
+   "attributes": {
+    "albumName": "White Keys - Single",
+    "artistName": "Dominic Fike",
+    "artistUrl": "https://music.apple.com/us/artist/dominic-fike/1104179033",
+    "artwork": {
+     "bgColor": "1a191a",
+     "height": 3000,
+     "textColor1": "eae5dc",
+     "textColor2": "e5c8aa",
+     "textColor3": "c0bcb5",
+     "textColor4": "bca58d",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/5a/ef/0c5aef1c-6929-76c8-d9cb-9c8e9c5537fa/196873758947.jpg/{w}x{h}bb.jpg",
+     "width": 3000
+    },
+    "composerName": "Dominic Fike & John Cunningham",
+    "discNumber": 1,
+    "durationInMillis": 144101,
+    "genreNames": [
+     "Alternative",
+     "Music"
+    ],
+    "hasLyrics": true,
+    "isAppleDigitalMaster": false,
+    "isrc": "USQX92506204",
+    "name": "White Keys",
+    "previews": [
+     {
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/15/22/ad1522fa-5ba1-45c4-acb3-5e20ef714438/mzaf_17770726328188897726.plus.aac.p.m4a"
+     }
+    ],
+    "releaseDate": "2025-11-14",
+    "trackNumber": 1,
+    "url": "https://music.apple.com/us/album/white-keys/1852536368?i=1852536738"
+   }
+  },
+  {
+   "id": "6818209989",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/6818209989",
+   "attributes": {
+    "albumName": "HABIBTI (FOMO)",
+    "artistName": "Drake & Don Toliver",
+    "artistUrl": "https://music.apple.com/WebObjects/MZStore.woa/wa/viewCollaboration?cc=us&ids=271256-1237012992",
+    "artwork": {
+     "bgColor": "d2bfa7",
+     "height": 4500,
+     "textColor1": "272120",
+     "textColor2": "322c2a",
+     "textColor3": "49413b",
+     "textColor4": "524a43",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/45/62/bb4562a3-45a2-539c-b557-a18ea060a476/26UMGIM63616.rgb.jpg/{w}x{h}bb.jpg",
+     "width": 4500
+    },
+    "composerName": "Aubrey Drake Graham, E. Langley, J.E. Taylor, L. Dick, M. Lambert, C. Toliver, Noel Cadastre, C. Butler, S. Carter, B. Freeman, J. Jenkins, J. McVey & L. Williams Jr",
+    "contentRating": "explicit",
+    "discNumber": 1,
+    "durationInMillis": 218389,
+    "genreNames": [
+     "R&B/Soul",
+     "Music"
+    ],
+    "hasLyrics": true,
+    "isAppleDigitalMaster": true,
+    "isrc": "USUG12604795",
+    "name": "Solar Eclipse",
+    "previews": [
+     {
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1e/b2/bc/1eb2bc0d-28e0-cc09-e24f-85b47358a773/mzaf_13880485937262246167.plus.aac.p.m4a"
+     }
+    ],
+    "releaseDate": "2026-10-02",
+    "trackNumber": 12,
+    "url": "https://music.apple.com/us/album/solar-eclipse/6818209777?i=6818209989"
+   }
+  }
+ ]
+}

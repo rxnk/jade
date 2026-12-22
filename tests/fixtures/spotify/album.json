@@ -1,0 +1,151 @@
+{
+ "data": {
+  "albumUnion": {
+   "__typename": "Album",
+   "isPreRelease": false,
+   "name": "Whenever You Need Somebody",
+   "playability": {
+    "playable": true,
+    "reason": "PLAYABLE"
+   },
+   "preReleaseEndDateTime": null,
+   "tracksV2": {
+    "items": [
+     {
+      "track": {
+       "artists": {
+        "items": [
+         {
+          "profile": {
+           "name": "Rick Astley"
+          },
+          "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt"
+         }
+        ]
+       },
+       "discNumber": 1,
+       "duration": {
+        "totalMilliseconds": 213573
+       },
+       "name": "Never Gonna Give You Up",
+       "playability": {
+        "playable": true
+       },
+       "relinkingInformation": null,
+       "trackNumber": 1,
+       "uri": "spotify:track:4PTG3Z6ehGkBFwjybzWkR8"
+      },
+      "uid": "c20d5b537f76644036e8"
+     },
+     {
+      "track": {
+       "artists": {
+        "items": [
+         {
+          "profile": {
+           "name": "Rick Astley"
+          },
+          "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt"
+         }
+        ]
+       },
+       "discNumber": 1,
+       "duration": {
+        "totalMilliseconds": 233666
+       },
+       "name": "Whenever You Need Somebody",
+       "playability": {
+        "playable": true
+       },
+       "relinkingInformation": null,
+       "trackNumber": 2,
+       "uri": "spotify:track:3X4r1d2VDYjgPYjAEjbEM7"
+      },
+      "uid": "4455e32339f013edc1e6"
+     },
+     {
+      "track": {
+       "artists": {
+        "items": [
+         {
+          "profile": {
+           "name": "Rick Astley"
+          },
+          "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt"
+         }
+        ]
+       },
+       "discNumber": 1,
+       "duration": {
+        "totalMilliseconds": 205533
+       },
+       "name": "Together Forever",
+       "playability": {
+        "playable": true
+       },
+       "relinkingInformation": null,
+       "trackNumber": 3,
+       "uri": "spotify:track:00isIFJWVpXIQ8HkGICSQp"
+      },
+      "uid": "3894e1344c388f33db92"
+     }
+    ],
+    "totalCount": 3
+   },
+   "type": "SINGLE",
+   "uri": "spotify:album:6eUW0wxWtzkFdaEFsTJto6",
+   "artists": {
+    "items": [
+     {
+      "id": "0gxyHStUsqpMadRV0Di1Qt",
+      "profile": {
+       "name": "Rick Astley"
+      },
+      "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt",
+      "visuals": {
+       "avatarImage": {
+        "sources": [
+         {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb854861dff9a24a1ed3dfdc7d",
+          "width": 640
+         },
+         {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178854861dff9a24a1ed3dfdc7d",
+          "width": 160
+         },
+         {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174854861dff9a24a1ed3dfdc7d",
+          "width": 320
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "totalCount": 1
+   },
+   "coverArt": {
+    "sources": [
+     {
+      "height": 300,
+      "url": "https://i.scdn.co/image/ab67616d00001e0215ebbedaacef61af244262a8",
+      "width": 300
+     },
+     {
+      "height": 64,
+      "url": "https://i.scdn.co/image/ab67616d0000485115ebbedaacef61af244262a8",
+      "width": 64
+     },
+     {
+      "height": 640,
+      "url": "https://i.scdn.co/image/ab67616d0000b27315ebbedaacef61af244262a8",
+      "width": 640
+     }
+    ]
+   }
+  }
+ }
+}

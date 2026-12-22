@@ -1,0 +1,26 @@
+{
+ "data": [
+  {
+   "id": "669771",
+   "type": "artists",
+   "href": "/v1/catalog/us/artists/669771",
+   "attributes": {
+    "artwork": {
+     "bgColor": "140d0c",
+     "height": 666,
+     "textColor1": "ffffff",
+     "textColor2": "e2a287",
+     "textColor3": "cfcece",
+     "textColor4": "b8846e",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/65/1b/a2/651ba224-f3aa-d3bb-36df-65bc4a1c0a6d/ami_U003aidentity_U003a8b8a04c9a5c0e533dd02906e82f07c0f-2026-09-22T09-30-09.249Z_cropped.png/{w}x{h}bb.jpg",
+     "width": 666
+    },
+    "genreNames": [
+     "Pop"
+    ],
+    "name": "Rick Astley",
+    "url": "https://music.apple.com/us/artist/rick-astley/669771"
+   }
+  }
+ ]
+}

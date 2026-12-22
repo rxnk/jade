@@ -1,0 +1,41 @@
+[package]
+name = "jade"
+version = "0.1.0"
+edition = "2024"
+description = "A Lavalink v4 compatible audio node for Discord bots"
+license-file = "LICENSE"
+repository = "https://github.com/rxnk/jade"
+publish = false
+
+[dependencies]
+async-trait = "0.1"
+axum = { version = "0.8.9", features = ["ws"] }
+base64 = "0.23.1"
+cesu8 = "1.1.0"
+futures-util = "0.3.34"
+rand = "0.10.5"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "http2", "stream"] }
+rubato = "0.16"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+opus2 = "0.4"
+songbird = { version = "0.6", default-features = false, features = ["driver", "rustls", "tungstenite"] }
+subtle = "2.6.1"
+symphonia = { version = "0.5", default-features = false, features = ["aac", "flac", "isomp4", "mkv", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "net", "signal", "time", "sync", "process"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+tokio = { version = "1.55.0", features = ["test-util"] }
+tokio-tungstenite = "0.30.0"
+tower = { version = "0.5.3", features = ["util"] }
+
+# songbird 0.6.1 plus `Config::ws_ping`, because upstream has no way to read the voice ping.
+# Search for "jade:" and `ping` in vendor/songbird/src when updating.
+[patch.crates-io]
+songbird = { path = "vendor/songbird" }

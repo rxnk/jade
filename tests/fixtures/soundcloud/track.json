@@ -1,0 +1,62 @@
+{
+ "artwork_url": "https://i1.sndcdn.com/artworks-000321524016-jw118f-large.jpg",
+ "duration": 7200255,
+ "full_duration": 7200936,
+ "id": 417474360,
+ "kind": "track",
+ "permalink_url": "https://soundcloud.com/nigeldelviero/chill-study-beats-lofi-hip-hop-mix-2018",
+ "publisher_metadata": {},
+ "streamable": true,
+ "title": "Chill Study Beats - Lofi Hip Hop Mix [2018]",
+ "urn": "soundcloud:tracks:417474360",
+ "media": {
+  "transcodings": [
+   {
+    "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:417474360/5a9daacc-e2c6-4a79-9f10-a60b07b71c01/stream/hls",
+    "preset": "aac_160k",
+    "duration": 7200255,
+    "snipped": false,
+    "format": {
+     "protocol": "hls",
+     "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+    },
+    "quality": "sq",
+    "is_legacy_transcoding": false
+   },
+   {
+    "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:417474360/c43a86ac-09d6-4660-9342-e0cfdf942ed0/stream/hls",
+    "preset": "aac_96k",
+    "duration": 7200255,
+    "snipped": false,
+    "format": {
+     "protocol": "hls",
+     "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+    },
+    "quality": "lq",
+    "is_legacy_transcoding": false
+   },
+   {
+    "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:417474360/7e77a009-4049-4e52-8d69-ca2701211378/stream/hls",
+    "preset": "abr_sq",
+    "duration": 7200255,
+    "snipped": false,
+    "format": {
+     "protocol": "hls",
+     "mime_type": "audio/mpegurl"
+    },
+    "quality": "sq",
+    "is_legacy_transcoding": false
+   }
+  ]
+ },
+ "track_authorization": "x",
+ "monetization_model": "BLACKBOX",
+ "policy": "MONETIZE",
+ "user": {
+  "id": 154582242,
+  "username": "nigeldelviero",
+  "permalink": "nigeldelviero",
+  "permalink_url": "https://soundcloud.com/nigeldelviero",
+  "avatar_url": "https://i1.sndcdn.com/avatars-000147016127-8ejmej-large.jpg"
+ }
+}
