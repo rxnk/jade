@@ -26,9 +26,16 @@ pub(crate) fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
-#[tokio::main]
-async fn main() {
+fn main() {
     memory::set_up();
+    if std::env::args().nth(1).as_deref() == Some(audio::worker::ARGUMENT) {
+        audio::worker::main();
+    }
+    serve();
+}
+
+#[tokio::main]
+async fn serve() {
     let config = match Config::from_env(|key| std::env::var(key).ok()) {
         Ok(config) => config,
         Err(message) => {
@@ -92,8 +99,8 @@ async fn main() {
     let state = Arc::new(api::AppState::with_sources(config, sources));
     metrics::watch(state.clone(), stats_interval);
     memory::watch(state.clone());
-    let app = api::router(state);
-    if let Err(error) = axum::serve(listener, app).with_graceful_shutdown(shutdown()).await {
+    let app = api::router(state).into_make_service_with_connect_info::<api::guard::Login>();
+    if let Err(error) = axum::serve(api::guard::Guarded::new(listener), app).with_graceful_shutdown(shutdown()).await {
         tracing::error!(%error, "server stopped");
     }
 }

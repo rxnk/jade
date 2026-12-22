@@ -29,6 +29,10 @@ pub fn set_path(path: PathBuf) {
     let _ = PATH.set(path);
 }
 
+pub fn path() -> PathBuf {
+    PATH.get().cloned().unwrap_or_else(|| "ffmpeg".into())
+}
+
 /// Formats we hand over. No playlists, those would let ffmpeg fetch URLs on its own.
 pub fn may_read(container: &str) -> bool {
     matches!(container, "mp4" | "matroska/webm")
@@ -79,8 +83,18 @@ impl Relay {
     }
 
     fn ffmpeg(&self, start_ms: u64) -> Command {
-        let mut command = Command::new(PATH.get().map_or("ffmpeg".as_ref(), |path| path.as_os_str()));
-        command.args(["-nostdin", "-hide_banner", "-protocol_whitelist", "http,tcp", "-format_whitelist", FORMATS]);
+        let mut command = Command::new(path());
+        // few threads, because it shares the worker's memory limit
+        command.args([
+            "-nostdin",
+            "-hide_banner",
+            "-threads",
+            "2",
+            "-protocol_whitelist",
+            "http,tcp",
+            "-format_whitelist",
+            FORMATS,
+        ]);
         if start_ms > 0 {
             command.args(["-ss", &format!("{:.3}", start_ms as f64 / 1000.0)]);
         }

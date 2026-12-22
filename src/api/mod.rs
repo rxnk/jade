@@ -1,5 +1,6 @@
 //! Router, auth and Lavalink's error body.
 
+pub mod guard;
 pub mod model;
 mod rest;
 mod ws;
@@ -11,7 +12,7 @@ use std::{
 
 use axum::{
     Json, Router,
-    extract::{Request, State},
+    extract::{ConnectInfo, Request, State},
     http::{
         HeaderValue, StatusCode,
         header::{AUTHORIZATION, CONTENT_TYPE},
@@ -20,6 +21,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{get, patch, post},
 };
+use guard::Login;
 use subtle::ConstantTimeEq;
 
 use crate::{config::Config, metrics::Metrics, session::Sessions, source::Sources};
@@ -97,9 +99,15 @@ async fn access(request: Request, next: Next) -> Response {
 }
 
 async fn auth(State(state): State<Arc<AppState>>, request: Request, next: Next) -> Response {
+    let login = request.extensions().get::<ConnectInfo<Login>>().cloned();
     let given = request.headers().get(AUTHORIZATION).map(|v| v.as_bytes().to_vec());
     let mut response = match given {
-        Some(given) if bool::from(given.ct_eq(state.config.password.as_bytes())) => next.run(request).await,
+        Some(given) if bool::from(given.ct_eq(state.config.password.as_bytes())) => {
+            if let Some(ConnectInfo(login)) = login {
+                login.done();
+            }
+            next.run(request).await
+        }
         // Same as Lavalink: 403 for a wrong password, 401 for a missing one
         Some(_) => StatusCode::FORBIDDEN.into_response(),
         None => StatusCode::UNAUTHORIZED.into_response(),

@@ -7,6 +7,7 @@ pub mod filters;
 pub mod hls;
 pub mod mix;
 pub mod ranged;
+pub mod worker;
 
 pub const SAMPLE_RATE: u32 = 48_000;
 /// 960 samples for two channels, interleaved.

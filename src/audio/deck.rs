@@ -4,6 +4,7 @@
 
 use std::{
     io::ErrorKind,
+    ops::RangeInclusive,
     sync::{
         Arc, OnceLock,
         atomic::{AtomicU64, Ordering::Relaxed},
@@ -13,6 +14,7 @@ use std::{
 
 use reqwest::header::{HeaderMap, HeaderName, HeaderValue};
 use rubato::{FftFixedIn, Resampler};
+use serde::{Deserialize, Serialize};
 use songbird::input::{
     AudioStream, Input, LiveInput, Parsed,
     codecs::{get_codec_registry, get_probe},
@@ -33,15 +35,18 @@ use super::{
     filters::{Chain, Filters},
     hls,
     ranged::Ranged,
+    worker,
 };
 use crate::source::{Failure, NOT_PUBLIC, Severity, Stream, client_for};
 
-const OPEN_TIMEOUT: Duration = Duration::from_secs(15);
+pub const OPEN_TIMEOUT: Duration = Duration::from_secs(15);
 /// Decoded and thrown away before a seek target, since a cold decoder sounds wrong at first. Opus
 /// wants 80 ms.
 const RUN_UP_MS: u64 = 80;
 /// Filter changes blend over 100 ms.
 const BLEND_FRAMES: u8 = 5;
+/// Anything else is a broken file, and resampling it could take gigabytes.
+const SAMPLE_RATES: RangeInclusive<u32> = 4_000..=768_000;
 
 // almost always a frame and handed over once, so boxing it would be a waste
 #[allow(clippy::large_enum_variant)]
@@ -83,9 +88,9 @@ pub struct DeckStats {
     pub channels: AtomicU64,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct Opened {
-    pub codec: &'static str,
+    pub codec: String,
     /// Before resampling.
     pub sample_rate: u32,
     /// From the request to knowing the format.
@@ -104,27 +109,13 @@ impl Deck {
         let (sender, frames) = mpsc::channel(buffer_frames.max(1));
         let stats = Arc::new(DeckStats::default());
         let found = stats.clone();
-        tokio::spawn(async move {
-            let started = Instant::now();
-            let (parsed, served_from) = match open_input(stream, start_ms).await {
-                Ok(opened) => opened,
-                Err(failure) => return drop(sender.send(Err(failure)).await),
-            };
-            let params = parsed.decoder.codec_params();
-            let _ = found.opened.set(Opened {
-                codec: get_codec_registry().get_codec(params.codec).map_or("unknown", |codec| codec.short_name),
-                sample_rate: params.sample_rate.unwrap_or(0),
-                open_ms: started.elapsed().as_millis() as u64,
-            });
-            // symphonia blocks for as long as the track plays, so it gets its own thread and not one of
-            // tokio's blocking ones
-            let failed = sender.clone();
-            let work = move || decode(parsed, sender, &found, start_ms, served_from);
-            if let Err(e) = std::thread::Builder::new().name("jade-deck".into()).spawn(work) {
-                let failure = Failure::new(Severity::Fault, "jade could not start a decoder thread", e.to_string());
-                drop(failed.send(Err(failure)).await);
-            }
-        });
+        let started = Instant::now();
+        // never parse a file from a user link in this process
+        if stream.public_only {
+            tokio::spawn(worker::run(stream, sender, found, start_ms, started));
+        } else {
+            tokio::spawn(run(stream, sender, found, start_ms, started));
+        }
         Deck {
             frames,
             packet: None,
@@ -252,6 +243,34 @@ impl Deck {
     }
 }
 
+/// Open `stream` and start decoding it in this process.
+pub async fn run(
+    stream: Stream,
+    sender: mpsc::Sender<Result<Sound, Failure>>,
+    stats: Arc<DeckStats>,
+    start_ms: u64,
+    started: Instant,
+) {
+    let (parsed, served_from) = match open_input(stream, start_ms).await {
+        Ok(opened) => opened,
+        Err(failure) => return drop(sender.send(Err(failure)).await),
+    };
+    let params = parsed.decoder.codec_params();
+    let _ = stats.opened.set(Opened {
+        codec: get_codec_registry().get_codec(params.codec).map_or("unknown", |codec| codec.short_name).to_string(),
+        sample_rate: params.sample_rate.unwrap_or(0),
+        open_ms: started.elapsed().as_millis() as u64,
+    });
+    // symphonia blocks for as long as the track plays, so it gets its own thread and not one of
+    // tokio's blocking ones
+    let failed = sender.clone();
+    let work = move || decode(parsed, sender, &stats, start_ms, served_from);
+    if let Err(e) = std::thread::Builder::new().name("jade-deck".into()).spawn(work) {
+        let failure = Failure::new(Severity::Fault, "jade could not start a decoder thread", e.to_string());
+        drop(failed.send(Err(failure)).await);
+    }
+}
+
 /// Open the stream and detect its format. HLS starts at the fragment containing `start_ms`, and the
 /// second value is where that fragment begins.
 async fn open_input(stream: Stream, start_ms: u64) -> Result<(Parsed, Option<u64>), Failure> {
@@ -300,10 +319,10 @@ async fn open_input(stream: Stream, start_ms: u64) -> Result<(Parsed, Option<u64
 }
 
 /// What's behind a link.
-#[derive(Debug)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct Probed {
     /// lavaplayer's name for the format.
-    pub container: &'static str,
+    pub container: String,
     pub title: Option<String>,
     pub artist: Option<String>,
     /// `None` for endless streams.
@@ -328,6 +347,10 @@ fn container_of(head: &[u8]) -> Option<&'static str> {
 
 /// Look at a link without playing it. Errors match lavaplayer's.
 pub async fn probe(stream: Stream) -> Result<Probed, Failure> {
+    if stream.public_only { worker::probe(stream).await } else { probe_here(stream).await }
+}
+
+pub async fn probe_here(stream: Stream) -> Result<Probed, Failure> {
     let unreachable = |cause: String| match cause {
         cause if cause.contains(NOT_PUBLIC) => {
             Failure::new(Severity::Common, "That address is not on the public internet", cause)
@@ -347,7 +370,7 @@ pub async fn probe(stream: Stream) -> Result<Probed, Failure> {
         let opened = match playable(Box::new(file)).await {
             Err(cause) if ffmpeg::may_read(container) => {
                 let length_ms = ffmpeg::probe(stream).await.map_err(|e| no_sound(format!("{cause}; {e}")))?;
-                return Ok(Probed { container, title: None, artist: None, length_ms });
+                return Ok(Probed { container: container.to_string(), title: None, artist: None, length_ms });
             }
             opened => opened.map_err(no_sound)?,
         };
@@ -369,7 +392,7 @@ pub async fn probe(stream: Stream) -> Result<Probed, Failure> {
         let frames = params.n_frames.filter(|frames| *frames > 0);
         let length = frames.zip(params.time_base).map(|(frames, base)| base.calc_time(frames));
         let length_ms = length.map(|time| time.seconds * 1000 + (time.frac * 1000.0) as u64);
-        Ok(Probed { container, title, artist, length_ms })
+        Ok(Probed { container: container.to_string(), title, artist, length_ms })
     };
     let timed_out = |_| Failure::new(Severity::Suspicious, "Connecting to the URL failed.", "timed out");
     tokio::time::timeout(OPEN_TIMEOUT, looking).await.map_err(timed_out)?
@@ -469,6 +492,10 @@ fn decode(
             Err(e) => break Some(broke(e)),
         };
         let spec = *decoded.spec();
+        if !SAMPLE_RATES.contains(&spec.rate) {
+            let cause = format!("a sample rate of {} Hz", spec.rate);
+            break Some(Failure::new(Severity::Common, "The stream is not something jade can play", cause));
+        }
         let mut samples = SampleBuffer::<f32>::new(decoded.capacity() as u64, spec);
         samples.copy_interleaved_ref(decoded);
 

@@ -582,7 +582,7 @@ impl Player {
             start_ms = playing.asked.elapsed().as_millis() as u64,
             resolve_ms = playing.resolve_ms,
             open_ms = opened.map(|opened| opened.open_ms),
-            codec = opened.map(|opened| opened.codec),
+            codec = opened.map(|opened| opened.codec.as_str()),
             hz = opened.map(|opened| opened.sample_rate),
             channels = playing.deck.as_ref().map(|deck| deck.stats.channels.load(Relaxed)),
             kbps = playing.kbps,

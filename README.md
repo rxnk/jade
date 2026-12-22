@@ -140,7 +140,8 @@ For Spotify, run a token service such as
 The other sources need no setup.
 
 jade has no TLS or rate limiting. Keep it on the same machine or private network as your bot.
-HTTP links to loopback, private and cloud metadata addresses are refused.
+HTTP links to loopback, private and cloud metadata addresses, or to the server itself, are
+refused. Linked files are decoded in a separate process, limited to 1 GB of memory on Linux.
 
 ## Limitations
 

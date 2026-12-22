@@ -18,6 +18,7 @@ use std::{
     time::{Duration, Instant},
 };
 
+use serde::{Deserialize, Serialize};
 use tokio::sync::Semaphore;
 
 use crate::track::{Track, TrackInfo};
@@ -31,7 +32,7 @@ pub const MIRROR_CACHE_LIMIT: usize = 5000;
 /// How many matches to try when YouTube won't play one, e.g. because of an age limit.
 const MATCHES_TRIED: usize = 3;
 
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub enum Severity {
     /// Expected: private video, dead link.
     Common,
@@ -51,7 +52,7 @@ impl Severity {
     }
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Failure {
     pub message: String,
     pub severity: Severity,
@@ -107,21 +108,29 @@ pub fn is_public(ip: IpAddr) -> bool {
             Some(inside) => is_public(IpAddr::V4(inside)),
             None => {
                 let [first, second, ..] = ip.segments();
-                let special = ip.is_unspecified() || ip.is_loopback() || ip.is_multicast();
-                // unique local, link local and NAT64 (which can reach IPv4)
-                !(special
-                    || first & 0xfe00 == 0xfc00
-                    || first & 0xffc0 == 0xfe80
-                    || (first == 0x64 && second == 0xff9b))
+                // Only 2000::/3 is handed out. Within it: protocol assignments with Teredo, documentation
+                // twice, and 6to4. Teredo and 6to4 can lead to an IPv4 address.
+                let set_aside = (first == 0x2001 && (second < 0x200 || second == 0xdb8)) || first == 0x2002;
+                first & 0xe000 == 0x2000 && !set_aside && !(first == 0x3fff && second < 0x1000)
             }
         },
     }
 }
 
+/// This machine's own addresses are public too, but reaching it that way would get past its firewall.
+/// Only an address of ours can be bound.
+fn is_ours(ip: IpAddr) -> bool {
+    std::net::UdpSocket::bind((ip, 0)).is_ok()
+}
+
+fn may_fetch(ip: IpAddr) -> bool {
+    is_public(ip) && !is_ours(ip)
+}
+
 /// Only catches literal private addresses. Host names are checked on lookup by `public_client`.
 pub fn names_public_host(url: &reqwest::Url) -> bool {
     let Some(host) = url.host_str().filter(|_| matches!(url.scheme(), "http" | "https")) else { return false };
-    host.trim_matches(['[', ']']).parse().map_or(true, is_public)
+    host.trim_matches(['[', ']']).parse().map_or(true, may_fetch)
 }
 
 /// DNS resolver that drops private addresses.
@@ -131,7 +140,7 @@ impl reqwest::dns::Resolve for PublicOnly {
     fn resolve(&self, name: reqwest::dns::Name) -> reqwest::dns::Resolving {
         Box::pin(async move {
             let found = tokio::net::lookup_host((name.as_str(), 0)).await?;
-            let public: Vec<SocketAddr> = found.filter(|address| is_public(address.ip())).collect();
+            let public: Vec<SocketAddr> = found.filter(|address| may_fetch(address.ip())).collect();
             if public.is_empty() {
                 return Err(NOT_PUBLIC.into());
             }
@@ -385,7 +394,7 @@ pub(crate) mod tests {
 
     #[test]
     fn only_addresses_on_the_public_internet_are_public() {
-        let public = ["8.8.8.8", "1.1.1.1", "2606:4700:4700::1111", "::ffff:8.8.8.8"];
+        let public = ["8.8.8.8", "1.1.1.1", "2606:4700:4700::1111", "2001:4860:4860::8888", "::ffff:8.8.8.8"];
         let private = [
             "127.0.0.1",
             "10.1.2.3",
@@ -407,6 +416,11 @@ pub(crate) mod tests {
             "::ffff:127.0.0.1",
             "::ffff:10.0.0.1",
             "64:ff9b::7f00:1",
+            "::7f00:1",
+            "fec0::1",
+            "2001::1",
+            "2001:db8::1",
+            "2002:7f00:1::1",
         ];
         for address in public {
             assert!(is_public(address.parse().unwrap()), "{address}");
@@ -414,6 +428,7 @@ pub(crate) mod tests {
         for address in private {
             assert!(!is_public(address.parse().unwrap()), "{address}");
         }
+        assert!(is_ours([127, 0, 0, 1].into()) && !is_ours([8, 8, 8, 8].into()));
         let names = |url: &str| names_public_host(&reqwest::Url::parse(url).unwrap());
         assert!(names("https://files.example/a.mp3") && names("http://8.8.8.8/a.mp3"));
         assert!(!names("http://127.0.0.1/a") && !names("http://[::1]/a") && !names("http://2130706433/a"));

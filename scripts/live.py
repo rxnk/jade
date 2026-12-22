@@ -1,6 +1,6 @@
 # Joins a voice channel and plays a song through jade, to check that it works for real.
 #
-#   pip install discord.py "wavelink @ git+https://github.com/atefcodes/Wavelink"
+#   pip install discord.py wavelink
 #   DISCORD_TOKEN=... GUILD_ID=... CHANNEL_ID=... JADE_PASSWORD=... python scripts/live.py
 
 import asyncio
@@ -24,7 +24,7 @@ async def on_ready():
     channel = guild.get_channel(int(os.environ["CHANNEL_ID"]))
     player = await channel.connect(cls=wavelink.Player)
 
-    tracks = await wavelink.Playable.search("never gonna give you up")
+    tracks = await wavelink.Playable.search("destroy lonely if looks could kill")
     await player.play(tracks[0])
 
     for _ in range(30):
