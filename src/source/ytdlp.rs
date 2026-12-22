@@ -159,7 +159,7 @@ pub(crate) mod tests {
     async fn runs_the_program_and_returns_its_stream() {
         let ytdlp = YtDlp::new(script("ok", &format!("cat {}", fixture())), None);
         assert!(
-            ytdlp.stream("https://www.youtube.com/watch?v=dQw4w9WgXcQ").await.unwrap().url.contains("videoplayback")
+            ytdlp.stream("https://www.youtube.com/watch?v=4NRXx6U8ABQ").await.unwrap().url.contains("videoplayback")
         );
     }
 

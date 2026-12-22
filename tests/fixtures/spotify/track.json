@@ -3,40 +3,40 @@
   "trackUnion": {
    "__typename": "Track",
    "duration": {
-    "totalMilliseconds": 213573
+    "totalMilliseconds": 200040
    },
-   "id": "4PTG3Z6ehGkBFwjybzWkR8",
+   "id": "0VjIjW4GlUZAMYd2vXMi3b",
    "mediaType": "AUDIO",
-   "name": "Never Gonna Give You Up",
+   "name": "Blinding Lights",
    "playability": {
     "playable": true,
     "reason": "PLAYABLE"
    },
    "trackNumber": 1,
-   "uri": "spotify:track:4PTG3Z6ehGkBFwjybzWkR8",
+   "uri": "spotify:track:0VjIjW4GlUZAMYd2vXMi3b",
    "albumOfTrack": {
-    "id": "6eUW0wxWtzkFdaEFsTJto6",
-    "name": "Whenever You Need Somebody",
+    "id": "4yP0hdKOZPNshxUOjY0cZj",
+    "name": "After Hours",
     "playability": {
      "playable": true
     },
     "type": "SINGLE",
-    "uri": "spotify:album:6eUW0wxWtzkFdaEFsTJto6",
+    "uri": "spotify:album:4yP0hdKOZPNshxUOjY0cZj",
     "coverArt": {
      "sources": [
       {
        "height": 300,
-       "url": "https://i.scdn.co/image/ab67616d00001e0215ebbedaacef61af244262a8",
+       "url": "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
        "width": 300
       },
       {
        "height": 64,
-       "url": "https://i.scdn.co/image/ab67616d0000485115ebbedaacef61af244262a8",
+       "url": "https://i.scdn.co/image/ab67616d000048518863bc11d2aa12b54f5aeb36",
        "width": 64
       },
       {
        "height": 640,
-       "url": "https://i.scdn.co/image/ab67616d0000b27315ebbedaacef61af244262a8",
+       "url": "https://i.scdn.co/image/ab67616d0000b2738863bc11d2aa12b54f5aeb36",
        "width": 640
       }
      ]
@@ -45,27 +45,27 @@
    "firstArtist": {
     "items": [
      {
-      "id": "0gxyHStUsqpMadRV0Di1Qt",
+      "id": "1Xyo4u8uXC1ZmMpatF05PJ",
       "profile": {
-       "name": "Rick Astley"
+       "name": "The Weeknd"
       },
-      "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt",
+      "uri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ",
       "visuals": {
        "avatarImage": {
         "sources": [
          {
           "height": 640,
-          "url": "https://i.scdn.co/image/ab6761610000e5eb854861dff9a24a1ed3dfdc7d",
+          "url": "https://i.scdn.co/image/ab6761610000e5eb89d3ba07127dd8c954bcb70f",
           "width": 640
          },
          {
           "height": 160,
-          "url": "https://i.scdn.co/image/ab6761610000f178854861dff9a24a1ed3dfdc7d",
+          "url": "https://i.scdn.co/image/ab6761610000f17889d3ba07127dd8c954bcb70f",
           "width": 160
          },
          {
           "height": 320,
-          "url": "https://i.scdn.co/image/ab67616100005174854861dff9a24a1ed3dfdc7d",
+          "url": "https://i.scdn.co/image/ab6761610000517489d3ba07127dd8c954bcb70f",
           "width": 320
          }
         ]

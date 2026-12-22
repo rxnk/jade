@@ -29,8 +29,39 @@ pub const AHEAD_LIMIT: usize = 8;
 /// A match this close in length counts as the same recording.
 pub const MIRROR_SLACK_MS: u64 = 15_000;
 pub const MIRROR_CACHE_LIMIT: usize = 5000;
+/// A music video with an intro is still the song, a ten hour loop isn't.
+const VIDEO_SLACK_MS: u64 = 60_000;
+/// In a title or channel name, these mean it's not the original recording.
+const OTHER_VERSIONS: [&str; 24] = [
+    "karaoke",
+    "instrumental",
+    "originally performed",
+    "in the style of",
+    "made famous by",
+    "tribute",
+    "cover",
+    "covers",
+    "parody",
+    "remix",
+    "mashup",
+    "sped up",
+    "speed up",
+    "slowed",
+    "reverb",
+    "nightcore",
+    "8d",
+    "bass boosted",
+    "low quality",
+    "clean",
+    "live",
+    "acoustic",
+    "reaction",
+    "kidz bop",
+];
 /// How many matches to try when YouTube won't play one, e.g. because of an age limit.
 const MATCHES_TRIED: usize = 3;
+/// How many results of each search to look at.
+const MATCHES_COMPARED: usize = 10;
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub enum Severity {
@@ -209,6 +240,39 @@ pub trait Source: Send + Sync {
     fn tidy(&self) {}
 }
 
+/// Lowercase words with a space around each, so that "live" isn't found in "Olive".
+fn words(name: &str) -> String {
+    let name = name.to_lowercase().replace(['\'', '’'], "");
+    let words: Vec<_> = name.split(|c: char| !c.is_alphanumeric()).filter(|word| !word.is_empty()).collect();
+    format!(" {} ", words.join(" "))
+}
+
+/// The part before any of `ends`, or everything when nothing is before them.
+fn before<'a>(name: &'a str, ends: &[&str]) -> &'a str {
+    let end = ends.iter().filter_map(|end| name.find(end)).min().unwrap_or(name.len());
+    if words(&name[..end]).trim().is_empty() { name } else { &name[..end] }
+}
+
+/// How well a search result fits the track. 0 is the song itself, higher is worse.
+fn misfit(wanted: &TrackInfo, found: &TrackInfo) -> u8 {
+    let (asked, result) =
+        (words(&format!("{} {}", wanted.title, wanted.author)), words(&format!("{} {}", found.title, found.author)));
+    let other = OTHER_VERSIONS.iter().map(|version| format!(" {version} "));
+    let other = other.into_iter().any(|version| result.contains(&version) && !asked.contains(&version));
+    let song = !other
+        && words(&found.title).contains(&words(before(&wanted.title, &["(", "[", " - "])))
+        && result.contains(&words(before(&wanted.author, &[",", "&", ";"])));
+    let off = if wanted.length == 0 { 0 } else { found.length.abs_diff(wanted.length) };
+    match (song, other) {
+        (true, _) if off <= MIRROR_SLACK_MS => 0,
+        (true, _) if off <= VIDEO_SLACK_MS => 1,
+        (_, false) if off <= MIRROR_SLACK_MS => 2,
+        (true, _) => 3,
+        (_, false) => 4,
+        _ => 5,
+    }
+}
+
 pub struct Sources {
     all: Vec<Arc<dyn Source>>,
     ahead: Arc<Semaphore>,
@@ -257,38 +321,42 @@ impl Sources {
         }
 
         // same order as LavaSrc: ISRC, YouTube Music, YouTube
-        let words = format!("{} {}", info.title, info.author);
+        let name = format!("{} {}", info.title, info.author);
         let isrc = info.isrc.as_deref().filter(|isrc| !isrc.is_empty());
         let queries = isrc
-            .map(|isrc| format!("ytsearch:\"{}\"", isrc.replace('-', "")))
+            .map(|isrc| (true, format!("ytsearch:\"{}\"", isrc.replace('-', ""))))
             .into_iter()
-            .chain([format!("ytmsearch:{words}"), format!("ytsearch:{words}")]);
+            .chain([(false, format!("ytmsearch:{name}")), (false, format!("ytsearch:{name}"))]);
 
         let started = std::time::Instant::now();
-        let mut first = None;
-        let mut close = None;
-        for query in queries {
-            let LoadResult::Search(mut tracks) = self.load(&query).await else { continue };
-            tracks.retain(|track| fits(&track.info));
-            let near = |track: &&Track| info.length == 0 || track.info.length.abs_diff(info.length) <= MIRROR_SLACK_MS;
-            close = tracks.iter().take(5).find(near).cloned();
-            if close.is_some() {
+        let mut best: Option<(u8, Track)> = None;
+        for (by_isrc, query) in queries {
+            let LoadResult::Search(tracks) = self.load(&query).await else { continue };
+            for track in tracks.into_iter().take(MATCHES_COMPARED) {
+                // a match that needs a match itself could loop forever
+                if !fits(&track.info) || !self.of(&track.info).is_ok_and(|source| !source.mirrored(&track.info)) {
+                    continue;
+                }
+                let near = info.length == 0 || track.info.length.abs_diff(info.length) <= MIRROR_SLACK_MS;
+                let misfit = if by_isrc && near { 0 } else { misfit(info, &track.info) };
+                if best.as_ref().is_none_or(|(least, _)| misfit < *least) {
+                    best = Some((misfit, track));
+                }
+            }
+            if best.as_ref().is_some_and(|(misfit, _)| *misfit == 0) {
                 break;
             }
-            first = first.or(tracks.into_iter().next());
         }
-        // a match that needs a match itself could loop forever
-        let near_length = close.is_some();
-        let found =
-            close.or(first).filter(|track| self.of(&track.info).is_ok_and(|source| !source.mirrored(&track.info)));
-        let Some(found) = found else {
-            return Err(Failure::new(Severity::Common, "No match was found for this track", words));
+        let Some((misfit, found)) = best else {
+            return Err(Failure::new(Severity::Common, "No match was found for this track", name));
         };
 
         tracing::info!(
             track = key,
             plays = %format_args!("{}:{}", found.info.source_name, found.info.identifier),
-            by = if !near_length { "first result" } else if isrc.is_some() { "isrc or name" } else { "name" },
+            title = found.info.title,
+            author = found.info.author,
+            misfit,
             length_off_ms = found.info.length.abs_diff(info.length),
             ms = started.elapsed().as_millis() as u64,
             "matched"
@@ -530,7 +598,13 @@ pub(crate) mod tests {
             let found = self.answers.iter().find(|(query, _)| *query == identifier);
             let tracks = found.map(|(_, tracks)| tracks.clone()).unwrap_or_default();
             let track = |(id, length): (&str, u64)| Track {
-                info: TrackInfo { identifier: id.into(), length, ..info("youtube") },
+                info: TrackInfo {
+                    identifier: id.into(),
+                    title: "Song".into(),
+                    author: "Band".into(),
+                    length,
+                    ..info("youtube")
+                },
                 details: vec![],
             };
             Box::pin(async move { Some(LoadResult::Search(tracks.into_iter().map(track).collect())) })
@@ -614,6 +688,34 @@ pub(crate) mod tests {
         let (sources, _) = mirroring(answers());
         let short = TrackInfo { length: 60_000, ..song(Some("X")) };
         assert_eq!(sources.stream(&short).await.unwrap().url, "video-with-intro");
+    }
+
+    #[test]
+    fn a_karaoke_version_is_not_the_song() {
+        let named = |title: &str, author: &str, seconds: u64| TrackInfo {
+            title: title.into(),
+            author: author.into(),
+            length: seconds * 1000,
+            ..info("youtube")
+        };
+        let song = named("Hotline Bling", "Drake", 267);
+        for (found, expected) in [
+            (named("Drake – Hotline Bling (Lyrics)", "Music Lyrics channel", 268), 0),
+            (named("Hotline Bling", "Drake - Topic", 267), 0),
+            (named("Drake - Hotline Bling", "Drake", 296), 1),
+            (named("Hotline Bling", "Carlos Zaur", 260), 2),
+            (named("Hotline Bling 10 hours", "Drake", 36_000), 3),
+            (named("One Dance", "Drake", 173), 4),
+            (named("Hotline Bling (By Drake)", "ZZang KARAOKE", 256), 5),
+            (named("Hotline Bling (sped up)", "Drake", 260), 5),
+        ] {
+            assert_eq!(misfit(&song, &found), expected, "{} by {}", found.title, found.author);
+        }
+        // asked for by name
+        let live = named("Hello (Live at the Royal Albert Hall)", "Adele", 300);
+        assert_eq!(misfit(&live, &named("Hello (Live)", "Adele", 300)), 0);
+        let several = named("Rich Flex", "Drake & 21 Savage", 239);
+        assert_eq!(misfit(&several, &named("Rich Flex", "Drake", 239)), 0);
     }
 
     #[tokio::test]

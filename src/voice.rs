@@ -9,7 +9,7 @@ use std::{
     num::NonZeroU64,
     sync::{
         Arc, Mutex, PoisonError, Weak,
-        atomic::{AtomicI64, Ordering::Relaxed},
+        atomic::{AtomicI32, AtomicI64, Ordering::Relaxed},
     },
 };
 
@@ -32,7 +32,8 @@ use crate::{
 /// Header of songbird's DCA format. After it, every packet follows its length.
 const HEADER: &str = r#"{"dca":{"version":1,"tool":{"name":"jade","version":"1"}},"opus":{"mode":"music","sample_rate":48000,"frame_size":960,"vbr":true,"channels":2}}"#;
 /// For audio we encode. Twice what YouTube serves, so the second encode isn't audible.
-const BITRATE: i32 = 256_000;
+pub const BITRATE: i32 = 256_000;
+pub const MAX_BITRATE: i32 = 384_000;
 /// The maximum. 7 would be 30% cheaper, but we rarely encode.
 const COMPLEXITY: i32 = 10;
 /// Keep encoding for 100 ms before going back to original packets. Decoders carry state over, so a
@@ -49,14 +50,14 @@ pub struct Voice {
 
 impl Voice {
     /// Needs a tokio runtime, songbird starts tasks here.
-    pub fn new(user_id: u64, guild_id: u64, player: Weak<Player>) -> Voice {
+    pub fn new(user_id: u64, guild_id: u64, player: Weak<Player>, bitrate: Arc<AtomicI32>) -> Voice {
         let config = config();
         let ping = config.ws_ping.clone();
         let mut driver = Driver::new(config);
         for event in [CoreEvent::DriverConnect, CoreEvent::DriverReconnect, CoreEvent::DriverDisconnect] {
             driver.add_global_event(event.into(), Watch(player.clone()));
         }
-        driver.play_only_input(input(move || player.upgrade().map(|player| player.take_sound())));
+        driver.play_only_input(input(move || player.upgrade().map(|player| player.take_sound()), bitrate));
         Voice { driver, user_id, guild_id, ping }
     }
 
@@ -131,8 +132,8 @@ impl EventHandler for Watch {
     }
 }
 
-fn input(next: impl FnMut() -> Option<Sound> + Send + Sync + 'static) -> Input {
-    let stream = AudioStream { input: Box::new(Reader::new(next)) as Box<dyn MediaSource> };
+fn input(next: impl FnMut() -> Option<Sound> + Send + Sync + 'static, bitrate: Arc<AtomicI32>) -> Input {
+    let stream = AudioStream { input: Box::new(Reader::new(next, bitrate)) as Box<dyn MediaSource> };
     Input::Live(LiveInput::Raw(stream), None)
 }
 
@@ -141,6 +142,7 @@ struct Reader<F> {
     next: F,
     /// The mutex is only there to make it `Sync`.
     encoder: Mutex<opus2::Encoder>,
+    bitrate: Arc<AtomicI32>,
     encoding: bool,
     /// How many original packets still get encoded.
     settling: u8,
@@ -152,12 +154,11 @@ struct Reader<F> {
 }
 
 impl<F: FnMut() -> Option<Sound>> Reader<F> {
-    fn new(next: F) -> Reader<F> {
+    fn new(next: F, bitrate: Arc<AtomicI32>) -> Reader<F> {
         // low delay, because the encoder's delay is how far audio shifts when switching to or from
         // original packets
         let mut encoder = opus2::Encoder::new(SAMPLE_RATE, opus2::Channels::Stereo, opus2::Application::LowDelay)
             .expect("libopus has an encoder for 48 kHz stereo");
-        let _ = encoder.set_bitrate(opus2::Bitrate::Bits(BITRATE));
         let _ = encoder.set_complexity(COMPLEXITY);
         let mut chunk = b"DCA1".to_vec();
         chunk.extend_from_slice(&(HEADER.len() as u32).to_le_bytes());
@@ -165,6 +166,7 @@ impl<F: FnMut() -> Option<Sound>> Reader<F> {
         Reader {
             next,
             encoder: Mutex::new(encoder),
+            bitrate,
             encoding: false,
             settling: 0,
             last: [0.0; FRAME_LEN],
@@ -177,6 +179,7 @@ impl<F: FnMut() -> Option<Sound>> Reader<F> {
         let encoder = self.encoder.get_mut().unwrap_or_else(PoisonError::into_inner);
         // no Opus frame is bigger
         let mut packet = vec![0; 1275];
+        let _ = encoder.set_bitrate(opus2::Bitrate::Bits(self.bitrate.load(Relaxed)));
         // The listener's decoder was following the original encoder. Start clean, warm up with the
         // previous frame, and don't predict from anything before this one
         if !self.encoding {
@@ -259,7 +262,11 @@ mod tests {
 
     /// Takes one packet per frame, like songbird's mixer.
     async fn parsed(next: impl FnMut() -> Option<Sound> + Send + Sync + 'static) -> Parsed {
-        let playable = input(next).make_playable_async(get_codec_registry(), get_probe()).await.unwrap();
+        parsed_at(next, Arc::new(AtomicI32::new(BITRATE))).await
+    }
+
+    async fn parsed_at(next: impl FnMut() -> Option<Sound> + Send + Sync + 'static, bitrate: Arc<AtomicI32>) -> Parsed {
+        let playable = input(next, bitrate).make_playable_async(get_codec_registry(), get_probe()).await.unwrap();
         let Input::Live(LiveInput::Parsed(parsed), _) = playable else { panic!("not parsed") };
         parsed
     }
@@ -299,6 +306,26 @@ mod tests {
         let power = |frame: &Frame| frame.iter().map(|sample| sample * sample).sum::<f32>() / FRAME_LEN as f32;
         assert!((power(&heard) / power(&tone()) - 1.0).abs() < 0.1, "{} of {}", power(&heard), power(&tone()));
         assert!(parsed.format.next_packet().is_err(), "more packets than sounds");
+    }
+
+    #[tokio::test]
+    async fn a_new_bitrate_counts_from_the_next_frame() {
+        // noise, because a tone needs few bits at any rate
+        let mut seed = 1u32;
+        let noise = move || {
+            let frame: Frame = std::array::from_fn(|_| {
+                seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                seed as f32 / u32::MAX as f32 - 0.5
+            });
+            Some((frame, None))
+        };
+        let bitrate = Arc::new(AtomicI32::new(BITRATE));
+        let mut parsed = parsed_at(noise, bitrate.clone()).await;
+        let mut kbps = || (0..50).map(|_| parsed.format.next_packet().unwrap().buf().len() * 8).sum::<usize>() / 1000;
+        let usual = kbps();
+        bitrate.store(MAX_BITRATE, Relaxed);
+        let raised = kbps();
+        assert!(usual.abs_diff(256) < 30 && raised.abs_diff(384) < 40, "{usual} then {raised}");
     }
 
     /// Decodes the output like a listener would, and gives the loudness of each 2.5 ms relative to the
@@ -371,7 +398,7 @@ mod tests {
 
     #[tokio::test]
     async fn a_voice_update_without_a_channel_does_not_connect() {
-        let mut voice = Voice::new(1, 7, Weak::new());
+        let mut voice = Voice::new(1, 7, Weak::new(), Arc::new(AtomicI32::new(BITRATE)));
         let update = VoiceJson { token: "t".into(), endpoint: "e".into(), session_id: "s".into(), channel_id: None };
         let failure = voice.connect(&update).await.unwrap_err();
         assert_eq!(failure.message, "The voice update is incomplete");

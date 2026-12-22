@@ -1177,7 +1177,7 @@ pub(crate) mod tests {
         use crate::source::{Source, tests::info, youtube::YouTube};
         let youtube = YouTube::new();
         let ids =
-            std::env::var("JADE_LIVE_IDS").unwrap_or_else(|_| "kJQP7kiw5Fk:282 dQw4w9WgXcQ:213 9bZkp7q19f0:253".into());
+            std::env::var("JADE_LIVE_IDS").unwrap_or_else(|_| "kJQP7kiw5Fk:282 4NRXx6U8ABQ:263 9bZkp7q19f0:253".into());
         for (id, seconds) in ids.split_whitespace().filter_map(|pair| pair.split_once(':')) {
             let length = seconds.parse::<u64>().unwrap() * 1000;
             let track = crate::track::TrackInfo { identifier: id.into(), ..info("youtube") };

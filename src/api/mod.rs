@@ -24,7 +24,12 @@ use axum::{
 use guard::Login;
 use subtle::ConstantTimeEq;
 
-use crate::{config::Config, metrics::Metrics, session::Sessions, source::Sources};
+use crate::{
+    config::Config,
+    metrics::Metrics,
+    session::Sessions,
+    source::{Sources, applemusic::AppleMusic},
+};
 
 /// Wavelink refuses to talk to anything that isn't 4.x
 pub const LAVALINK_VERSION: &str = "4.2.2";
@@ -34,16 +39,19 @@ pub struct AppState {
     pub started: Instant,
     pub sessions: Sessions,
     pub sources: Arc<Sources>,
+    /// Also one of `sources`, but it answers for covers too.
+    pub apple: Arc<AppleMusic>,
     pub metrics: Metrics,
 }
 
 impl AppState {
-    pub fn with_sources(config: Config, sources: Sources) -> AppState {
+    pub fn with_sources(config: Config, sources: Sources, apple: Arc<AppleMusic>) -> AppState {
         AppState {
             config,
             started: Instant::now(),
             sessions: Sessions::new(),
             sources: Arc::new(sources),
+            apple,
             metrics: Metrics::default(),
         }
     }
@@ -75,6 +83,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/v4/decodetrack", get(rest::decode_track))
         .route("/v4/decodetracks", post(rest::decode_tracks))
         .route("/v4/lyrics", get(rest::lyrics))
+        .route("/v4/motion", get(rest::motion))
         .route("/v4/sessions/{session}/players/{guild}/track/lyrics", get(rest::player_lyrics))
         .route("/v4/websocket", get(ws::websocket))
         .route("/v4/sessions/{session}", patch(rest::update_session))
@@ -129,7 +138,12 @@ pub(crate) mod tests {
 
     pub fn state() -> Arc<AppState> {
         let config = Config::from_env(|k| (k == "JADE_PASSWORD").then(|| "pw".to_string())).unwrap();
-        Arc::new(AppState::with_sources(config, Sources::new(vec![Arc::new(YouTube::new())])))
+        Arc::new(AppState::with_sources(config, Sources::new(vec![Arc::new(YouTube::new())]), apple()))
+    }
+
+    /// Nothing listens there.
+    pub fn apple() -> Arc<AppleMusic> {
+        Arc::new(AppleMusic::with_endpoints("http://127.0.0.1:1".into(), "http://127.0.0.1:1/".into()))
     }
 
     pub async fn call(request: Request<Body>) -> (StatusCode, String) {

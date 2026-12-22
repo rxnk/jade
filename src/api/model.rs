@@ -194,8 +194,9 @@ pub struct PlayerJson {
     pub state: StateJson,
     pub voice: VoiceJson,
     pub filters: Value,
-    /// Not in Lavalink: crossfade and the queued next track.
+    /// Not in Lavalink: crossfade, encoder bitrate and the queued next track.
     pub crossfade_ms: u64,
+    pub bitrate: i32,
     pub next_track: Option<TrackJson>,
 }
 
@@ -213,6 +214,8 @@ pub struct UpdatePlayer {
     pub voice: Option<VoiceJson>,
     /// Not in Lavalink. 0 to 15000.
     pub crossfade_ms: Option<u64>,
+    /// Not in Lavalink. Of the voice channel, in bit/s.
+    pub bitrate: Option<i32>,
     /// Not in Lavalink. Plays when the current track ends, `encoded: null` clears it.
     pub next_track: Option<UpdateTrack>,
 }
@@ -241,28 +244,28 @@ mod tests {
     use crate::track;
     use serde_json::json;
 
-    const RICK: &str = "QAAAjQIAJVJpY2sgQXN0bGV5IC0gTmV2ZXIgR29ubmEgR2l2ZSBZb3UgVXAADlJpY2tBc3RsZXlWRVZPAAAAAAADPCAAC2RRdzR3OVdnWGNRAAEAK2h0dHBzOi8vd3d3LnlvdXR1YmUuY29tL3dhdGNoP3Y9ZFF3NHc5V2dYY1EAB3lvdXR1YmUAAAAAAAAAAA==";
+    const YOUTUBE: &str = "QAAAlAIALVRoZSBXZWVrbmQgLSBCbGluZGluZyBMaWdodHMgKE9mZmljaWFsIFZpZGVvKQANVGhlV2Vla25kVkVWTwAAAAAABANYAAs0TlJYeDZVOEFCUQABACtodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PTROUlh4NlU4QUJRAAd5b3V0dWJlAAAAAAAAAAA=";
 
-    fn rick() -> TrackJson {
-        TrackJson::new(&track::decode(RICK).unwrap(), json!({"requester_id": 7}))
+    fn song() -> TrackJson {
+        TrackJson::new(&track::decode(YOUTUBE).unwrap(), json!({"requester_id": 7}))
     }
 
     #[test]
     fn track_json_has_lavalinks_shape() {
-        let t = track::decode(RICK).unwrap();
+        let t = track::decode(YOUTUBE).unwrap();
         assert_eq!(
-            serde_json::to_value(rick()).unwrap(),
+            serde_json::to_value(song()).unwrap(),
             json!({
                 "encoded": track::encode(&t),
                 "info": {
-                    "identifier": "dQw4w9WgXcQ",
+                    "identifier": "4NRXx6U8ABQ",
                     "isSeekable": true,
-                    "author": "RickAstleyVEVO",
-                    "length": 212000,
+                    "author": "TheWeekndVEVO",
+                    "length": 263000,
                     "isStream": false,
                     "position": 0,
-                    "title": "Rick Astley - Never Gonna Give You Up",
-                    "uri": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+                    "title": "The Weeknd - Blinding Lights (Official Video)",
+                    "uri": "https://www.youtube.com/watch?v=4NRXx6U8ABQ",
                     "artworkUrl": null,
                     "isrc": null,
                     "sourceName": "youtube"
@@ -278,14 +281,11 @@ mod tests {
         let shown =
             |encoded| serde_json::to_value(TrackJson::new(&track::decode(encoded).unwrap(), json!({}))).unwrap();
         // from a real Lavalink
-        let spotify = json!({"albumName": "Whenever You Need Somebody", "albumUrl": "https://open.spotify.com/album/6eUW0wxWtzkFdaEFsTJto6", "previewUrl": null, "isPreview": false, "artistUrl": "https://open.spotify.com/artist/0gxyHStUsqpMadRV0Di1Qt", "artistArtworkUrl": null, "isLocal": false});
+        let spotify = json!({"albumName": "After Hours", "albumUrl": "https://open.spotify.com/album/4yP0hdKOZPNshxUOjY0cZj", "previewUrl": null, "isPreview": false, "artistUrl": "https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ", "artistArtworkUrl": null, "isLocal": false});
         assert_eq!(shown(track::tests::SPOTIFY)["pluginInfo"], spotify);
         let apple = shown(track::tests::APPLE);
-        assert_eq!(apple["pluginInfo"]["albumName"], "Whenever You Need Somebody");
-        assert_eq!(
-            apple["pluginInfo"]["albumUrl"],
-            "https://music.apple.com/us/album/never-gonna-give-you-up/1559885420"
-        );
+        assert_eq!(apple["pluginInfo"]["albumName"], "After Hours");
+        assert_eq!(apple["pluginInfo"]["albumUrl"], "https://music.apple.com/us/album/blinding-lights/1499378108");
         assert_eq!(apple["pluginInfo"]["isPreview"], false);
         assert_eq!(apple["pluginInfo"].as_object().unwrap().len(), 6, "Apple Music tracks have no isLocal");
         assert_eq!(shown(track::tests::SOUNDCLOUD)["pluginInfo"], json!({}));
@@ -313,10 +313,10 @@ mod tests {
     #[test]
     fn load_response_shapes() {
         let v = |r: LoadResponse| serde_json::to_value(r).unwrap();
-        assert_eq!(v(LoadResponse::Track(rick()))["loadType"], "track");
-        assert_eq!(v(LoadResponse::Track(rick()))["data"]["info"]["identifier"], "dQw4w9WgXcQ");
-        assert_eq!(v(LoadResponse::Search(vec![rick()]))["loadType"], "search");
-        assert_eq!(v(LoadResponse::Search(vec![rick()]))["data"][0]["encoded"], rick().encoded);
+        assert_eq!(v(LoadResponse::Track(song()))["loadType"], "track");
+        assert_eq!(v(LoadResponse::Track(song()))["data"]["info"]["identifier"], "4NRXx6U8ABQ");
+        assert_eq!(v(LoadResponse::Search(vec![song()]))["loadType"], "search");
+        assert_eq!(v(LoadResponse::Search(vec![song()]))["data"][0]["encoded"], song().encoded);
         assert_eq!(v(LoadResponse::Empty(())), json!({"loadType": "empty", "data": null}));
         assert_eq!(
             v(LoadResponse::Playlist(PlaylistJson::new("mix".into(), -1, json!({}), vec![]))),
@@ -374,6 +374,7 @@ mod tests {
             voice: VoiceJson::default(),
             filters: json!({}),
             crossfade_ms: 0,
+            bitrate: 256_000,
             next_track: None,
         };
         assert_eq!(
@@ -384,7 +385,7 @@ mod tests {
                 "voice": {"token": "", "endpoint": "", "sessionId": "", "channelId": null},
                 "filters": {},
                 // ours
-                "crossfadeMs": 0, "nextTrack": null
+                "crossfadeMs": 0, "bitrate": 256000, "nextTrack": null
             })
         );
     }

@@ -1,117 +1,117 @@
 {
  "data": [
   {
-   "id": "1559885421",
+   "id": "1499378115",
    "type": "songs",
-   "href": "/v1/catalog/us/songs/1559885421",
+   "href": "/v1/catalog/us/songs/1499378115",
    "attributes": {
-    "albumName": "Whenever You Need Somebody",
-    "artistName": "Rick Astley",
+    "albumName": "After Hours",
+    "artistName": "The Weeknd",
     "artwork": {
-     "bgColor": "1e1a1a",
-     "height": 1500,
-     "textColor1": "f1e4d0",
-     "textColor2": "d3d9db",
-     "textColor3": "c7bbac",
-     "textColor4": "aeb3b5",
-     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ce/6d/5b/ce6d5b48-8c36-b990-3b9c-81862fadb459/0859381157694.jpg/{w}x{h}bb.jpg",
-     "width": 1500
+     "bgColor": "161211",
+     "height": 3000,
+     "textColor1": "b9dabe",
+     "textColor2": "b3c397",
+     "textColor3": "99b29c",
+     "textColor4": "939f7c",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6f/bc/e6/6fbce6c4-c38c-72d8-4fd0-66cfff32f679/20UMGIM12176.rgb.jpg/{w}x{h}bb.jpg",
+     "width": 3000
     },
-    "composerName": "Mike Stock, Matt Aitken & Pete Waterman",
+    "composerName": "Abel Tesfaye, Jason 'Daheala' Quenneville, Carlo \"Illangelo\" Montagnese & Adam Feeney",
     "discNumber": 1,
-    "durationInMillis": 213573,
+    "durationInMillis": 250057,
     "genreNames": [
-     "Pop",
+     "R&B/Soul",
      "Music"
     ],
     "hasLyrics": true,
-    "isAppleDigitalMaster": false,
-    "isrc": "GBARL9300135",
-    "name": "Never Gonna Give You Up",
+    "isAppleDigitalMaster": true,
+    "isrc": "USUG12000650",
+    "name": "Alone Again",
     "previews": [
      {
-      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/ff/3a/62ff3abe-bc6d-a7d0-31b0-71cbec9aaa24/mzaf_13802296211720217737.plus.aac.p.m4a"
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/79/7e/8e797e28-7625-fafe-46e3-4062d314e9a9/mzaf_18417046674295412325.plus.aac.p.m4a"
      }
     ],
-    "releaseDate": "1987-07-27",
+    "releaseDate": "2020-03-20",
     "trackNumber": 1,
-    "url": "https://music.apple.com/us/album/never-gonna-give-you-up/1559885420?i=1559885421"
+    "url": "https://music.apple.com/us/album/alone-again/1499378108?i=1499378115"
    }
   },
   {
-   "id": "1559885422",
+   "id": "1499378125",
    "type": "songs",
-   "href": "/v1/catalog/us/songs/1559885422",
+   "href": "/v1/catalog/us/songs/1499378125",
    "attributes": {
-    "albumName": "Whenever You Need Somebody",
-    "artistName": "Rick Astley",
+    "albumName": "After Hours",
+    "artistName": "The Weeknd",
     "artwork": {
-     "bgColor": "1e1a1a",
-     "height": 1500,
-     "textColor1": "f1e4d0",
-     "textColor2": "d3d9db",
-     "textColor3": "c7bbac",
-     "textColor4": "aeb3b5",
-     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ce/6d/5b/ce6d5b48-8c36-b990-3b9c-81862fadb459/0859381157694.jpg/{w}x{h}bb.jpg",
-     "width": 1500
+     "bgColor": "161211",
+     "height": 3000,
+     "textColor1": "b9dabe",
+     "textColor2": "b3c397",
+     "textColor3": "99b29c",
+     "textColor4": "939f7c",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6f/bc/e6/6fbce6c4-c38c-72d8-4fd0-66cfff32f679/20UMGIM12176.rgb.jpg/{w}x{h}bb.jpg",
+     "width": 3000
     },
-    "composerName": "Matt Aitken, Mike Stock & Pete Waterman",
+    "composerName": "Abel Tesfaye, Jason 'Daheala' Quenneville, Carlo \"Illangelo\" Montagnese & Eric Burton Frederic",
     "discNumber": 1,
-    "durationInMillis": 233667,
+    "durationInMillis": 239980,
     "genreNames": [
-     "Pop",
+     "R&B/Soul",
      "Music"
     ],
     "hasLyrics": true,
-    "isAppleDigitalMaster": false,
-    "isrc": "GBARL9300134",
-    "name": "Whenever You Need Somebody",
+    "isAppleDigitalMaster": true,
+    "isrc": "USUG12000651",
+    "name": "Too Late",
     "previews": [
      {
-      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/56/84/3356840c-31c4-f8d2-a319-6100be7eedb7/mzaf_13793768462914462062.plus.aac.p.m4a"
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7f/13/d5/7f13d537-0f70-38b4-ed4e-1fe3e4ea0fb3/mzaf_16807614535063756118.plus.aac.p.m4a"
      }
     ],
-    "releaseDate": "1987-10-31",
+    "releaseDate": "2020-03-20",
     "trackNumber": 2,
-    "url": "https://music.apple.com/us/album/whenever-you-need-somebody/1559885420?i=1559885422"
+    "url": "https://music.apple.com/us/album/too-late/1499378108?i=1499378125"
    }
   },
   {
-   "id": "1559885423",
+   "id": "1499378134",
    "type": "songs",
-   "href": "/v1/catalog/us/songs/1559885423",
+   "href": "/v1/catalog/us/songs/1499378134",
    "attributes": {
-    "albumName": "Whenever You Need Somebody",
-    "artistName": "Rick Astley",
+    "albumName": "After Hours",
+    "artistName": "The Weeknd",
     "artwork": {
-     "bgColor": "1e1a1a",
-     "height": 1500,
-     "textColor1": "f1e4d0",
-     "textColor2": "d3d9db",
-     "textColor3": "c7bbac",
-     "textColor4": "aeb3b5",
-     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ce/6d/5b/ce6d5b48-8c36-b990-3b9c-81862fadb459/0859381157694.jpg/{w}x{h}bb.jpg",
-     "width": 1500
+     "bgColor": "161211",
+     "height": 3000,
+     "textColor1": "b9dabe",
+     "textColor2": "b3c397",
+     "textColor3": "99b29c",
+     "textColor4": "939f7c",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6f/bc/e6/6fbce6c4-c38c-72d8-4fd0-66cfff32f679/20UMGIM12176.rgb.jpg/{w}x{h}bb.jpg",
+     "width": 3000
     },
-    "composerName": "Mike Stock, Matt Aitken & Pete Waterman",
+    "composerName": "Abel Tesfaye, Max Martin & Oscar Holter",
     "discNumber": 1,
-    "durationInMillis": 205533,
+    "durationInMillis": 211402,
     "genreNames": [
-     "Pop",
+     "R&B/Soul",
      "Music"
     ],
     "hasLyrics": true,
-    "isAppleDigitalMaster": false,
-    "isrc": "GBARL9300136",
-    "name": "Together Forever",
+    "isAppleDigitalMaster": true,
+    "isrc": "USUG12000652",
+    "name": "Hardest To Love",
     "previews": [
      {
-      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/92/52/bc9252ae-e831-7a9a-2f5a-07690de3179e/mzaf_16233335869278828955.plus.aac.p.m4a"
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/2d/b4/b62db44d-5083-9a69-c368-082c9c0661a5/mzaf_14187630576857049010.plus.aac.p.m4a"
      }
     ],
-    "releaseDate": "1987-11-13",
+    "releaseDate": "2020-03-20",
     "trackNumber": 3,
-    "url": "https://music.apple.com/us/album/together-forever/1559885420?i=1559885423"
+    "url": "https://music.apple.com/us/album/hardest-to-love/1499378108?i=1499378134"
    }
   }
  ]

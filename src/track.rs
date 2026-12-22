@@ -210,10 +210,9 @@ pub(crate) mod tests {
     use super::*;
     use base64::{Engine, engine::general_purpose::STANDARD};
 
-    /// From Lavalink 4.2.2 with LavaSrc 4.8.3, first result of an `spsearch:`.
-    pub const SPOTIFY: &str = "QAABdAMAF05ldmVyIEdvbm5hIEdpdmUgWW91IFVwAAtSaWNrIEFzdGxleQAAAAAAA0JFABY0UFRHM1o2ZWhHa0JGd2p5YnpXa1I4AAEANWh0dHBzOi8vb3Blbi5zcG90aWZ5LmNvbS90cmFjay80UFRHM1o2ZWhHa0JGd2p5YnpXa1I4AQBAaHR0cHM6Ly9pLnNjZG4uY28vaW1hZ2UvYWI2NzYxNmQwMDAwYjI3MzE1ZWJiZWRhYWNlZjYxYWYyNDQyNjJhOAEADEdCQVJMOTMwMDEzNQAHc3BvdGlmeQEAGldoZW5ldmVyIFlvdSBOZWVkIFNvbWVib2R5AQA1aHR0cHM6Ly9vcGVuLnNwb3RpZnkuY29tL2FsYnVtLzZlVVcwd3hXdHprRmRhRUZzVEp0bzYBADZodHRwczovL29wZW4uc3BvdGlmeS5jb20vYXJ0aXN0LzBneHlIU3RVc3FwTWFkUlYwRGkxUXQAAAAAAAAAAAAAAA==";
-    /// An Apple Music song link.
-    pub const APPLE: &str = "QAACeQMAF05ldmVyIEdvbm5hIEdpdmUgWW91IFVwAAtSaWNrIEFzdGxleQAAAAAAA0JFAAoxNTU5ODg1NDIxAAEAUGh0dHBzOi8vbXVzaWMuYXBwbGUuY29tL3VzL2FsYnVtL25ldmVyLWdvbm5hLWdpdmUteW91LXVwLzE1NTk4ODU0MjA/aT0xNTU5ODg1NDIxAQCEaHR0cHM6Ly9pczEtc3NsLm16c3RhdGljLmNvbS9pbWFnZS90aHVtYi9NdXNpYzEyNC92NC9jZS82ZC81Yi9jZTZkNWI0OC04YzM2LWI5OTAtM2I5Yy04MTg2MmZhZGI0NTkvMDg1OTM4MTE1NzY5NC5qcGcvMTUwMHgxNTAwYmIuanBnAQAMR0JBUkw5MzAwMTM1AAphcHBsZW11c2ljAQAaV2hlbmV2ZXIgWW91IE5lZWQgU29tZWJvZHkBAENodHRwczovL211c2ljLmFwcGxlLmNvbS91cy9hbGJ1bS9uZXZlci1nb25uYS1naXZlLXlvdS11cC8xNTU5ODg1NDIwAAEA12h0dHBzOi8vaXMxLXNzbC5tenN0YXRpYy5jb20vaW1hZ2UvdGh1bWIvQU1DQXJ0aXN0SW1hZ2VzMjExL3Y0LzY1LzFiL2EyLzY1MWJhMjI0LWYzYWEtZDNiYi0zNmRmLTY1YmM0YTFjMGE2ZC9hbWlfVTAwM2FpZGVudGl0eV9VMDAzYThiOGEwNGM5YTVjMGU1MzNkZDAyOTA2ZTgyZjA3YzBmLTIwMjYtMDktMjJUMDktMzAtMDkuMjQ5Wl9jcm9wcGVkLnBuZy82NjZ4NjY2YmIuanBnAAAAAAAAAAAAAA==";
+    /// Laid out like Lavalink 4.2.2 with LavaSrc 4.8.3 does it.
+    pub const SPOTIFY: &str = "QAABXAMAD0JsaW5kaW5nIExpZ2h0cwAKVGhlIFdlZWtuZAAAAAAAAw1oABYwVmpJalc0R2xVWkFNWWQydlhNaTNiAAEANWh0dHBzOi8vb3Blbi5zcG90aWZ5LmNvbS90cmFjay8wVmpJalc0R2xVWkFNWWQydlhNaTNiAQBAaHR0cHM6Ly9pLnNjZG4uY28vaW1hZ2UvYWI2NzYxNmQwMDAwYjI3Mzg4NjNiYzExZDJhYTEyYjU0ZjVhZWIzNgEADFVTVUcxMTkwNDIwNgAHc3BvdGlmeQEAC0FmdGVyIEhvdXJzAQA1aHR0cHM6Ly9vcGVuLnNwb3RpZnkuY29tL2FsYnVtLzR5UDBoZEtPWlBOc2h4VU9qWTBjWmoBADZodHRwczovL29wZW4uc3BvdGlmeS5jb20vYXJ0aXN0LzFYeW80dTh1WEMxWm1NcGF0RjA1UEoAAAAAAAAAAAAAAA==";
+    pub const APPLE: &str = "QAACTAMAD0JsaW5kaW5nIExpZ2h0cwAKVGhlIFdlZWtuZAAAAAAAAw1uAAoxNDk5Mzc4NjA3AAEASGh0dHBzOi8vbXVzaWMuYXBwbGUuY29tL3VzL2FsYnVtL2JsaW5kaW5nLWxpZ2h0cy8xNDk5Mzc4MTA4P2k9MTQ5OTM3ODYwNwEAh2h0dHBzOi8vaXMxLXNzbC5tenN0YXRpYy5jb20vaW1hZ2UvdGh1bWIvTXVzaWMxMjUvdjQvNmYvYmMvZTYvNmZiY2U2YzQtYzM4Yy03MmQ4LTRmZDAtNjZjZmZmMzJmNjc5LzIwVU1HSU0xMjE3Ni5yZ2IuanBnLzMwMDB4MzAwMGJiLmpwZwEADFVTVUcxMTkwNDIwNgAKYXBwbGVtdXNpYwEAC0FmdGVyIEhvdXJzAQA7aHR0cHM6Ly9tdXNpYy5hcHBsZS5jb20vdXMvYWxidW0vYmxpbmRpbmctbGlnaHRzLzE0OTkzNzgxMDgAAQDPaHR0cHM6Ly9pczEtc3NsLm16c3RhdGljLmNvbS9pbWFnZS90aHVtYi9BTUNBcnRpc3RJbWFnZXMyMTEvdjQvNWEvNTYvYTQvNWE1NmE0ZGYtZTliZi04Mzg4LTNiZDMtNzJmZGIxNTcwZDE4L2FtaS1pZGVudGl0eS03NzdhZDc5NmY5NDk3M2YwODFmM2U1NGU0YjgxZmNiMS0yMDI2LTA0LTE2VDIxLTQ5LTA2LjkzN1pfY3JvcHBlZC5wbmcvMzIzN3gzMjM3YmIuanBnAAAAAAAAAAAAAA==";
     /// First result of an `scsearch:`.
     pub const SOUNDCLOUD: &str = "QAABXwMAK0NoaWxsIFN0dWR5IEJlYXRzIC0gTG9maSBIaXAgSG9wIE1peCBbMjAxOF0ADW5pZ2VsZGVsdmllcm8AAAAAAG3gqABxQTpodHRwczovL2FwaS12Mi5zb3VuZGNsb3VkLmNvbS9tZWRpYS9zb3VuZGNsb3VkOnRyYWNrczo0MTc0NzQzNjAvNWE5ZGFhY2MtZTJjNi00YTc5LTlmMTAtYTYwYjA3YjcxYzAxL3N0cmVhbS9obHMAAQBMaHR0cHM6Ly9zb3VuZGNsb3VkLmNvbS9uaWdlbGRlbHZpZXJvL2NoaWxsLXN0dWR5LWJlYXRzLWxvZmktaGlwLWhvcC1taXgtMjAxOAEAP2h0dHBzOi8vaTEuc25kY2RuLmNvbS9hcnR3b3Jrcy0wMDAzMjE1MjQwMTYtancxMThmLW9yaWdpbmFsLmpwZwAACnNvdW5kY2xvdWQAAAAAAAAAAA==";
 
@@ -221,9 +220,9 @@ pub(crate) mod tests {
     fn lavasrc_fields_are_read_from_tracks_lavalink_made() {
         let track = decode(SPOTIFY).unwrap();
         let expected = Extra {
-            album_name: Some("Whenever You Need Somebody".into()),
-            album_url: Some("https://open.spotify.com/album/6eUW0wxWtzkFdaEFsTJto6".into()),
-            artist_url: Some("https://open.spotify.com/artist/0gxyHStUsqpMadRV0Di1Qt".into()),
+            album_name: Some("After Hours".into()),
+            album_url: Some("https://open.spotify.com/album/4yP0hdKOZPNshxUOjY0cZj".into()),
+            artist_url: Some("https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ".into()),
             artist_artwork_url: None,
             preview_url: None,
             is_preview: false,
@@ -253,8 +252,8 @@ pub(crate) mod tests {
         assert_eq!(Extra::read(&longer), None);
     }
 
-    /// The example from Lavalink's docs (version 2).
-    pub const RICK: &str = "QAAAjQIAJVJpY2sgQXN0bGV5IC0gTmV2ZXIgR29ubmEgR2l2ZSBZb3UgVXAADlJpY2tBc3RsZXlWRVZPAAAAAAADPCAAC2RRdzR3OVdnWGNRAAEAK2h0dHBzOi8vd3d3LnlvdXR1YmUuY29tL3dhdGNoP3Y9ZFF3NHc5V2dYY1EAB3lvdXR1YmUAAAAAAAAAAA==";
+    /// Version 2, like the example in Lavalink's docs.
+    pub const YOUTUBE: &str = "QAAAlAIALVRoZSBXZWVrbmQgLSBCbGluZGluZyBMaWdodHMgKE9mZmljaWFsIFZpZGVvKQANVGhlV2Vla25kVkVWTwAAAAAABANYAAs0TlJYeDZVOEFCUQABACtodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PTROUlh4NlU4QUJRAAd5b3V0dWJlAAAAAAAAAAA=";
 
     fn sample() -> Track {
         Track {
@@ -278,12 +277,12 @@ pub(crate) mod tests {
 
     #[test]
     fn decodes_lavalink_v2() {
-        let t = decode(RICK).unwrap();
-        assert_eq!(t.info.title, "Rick Astley - Never Gonna Give You Up");
-        assert_eq!(t.info.author, "RickAstleyVEVO");
-        assert_eq!(t.info.length, 212_000);
-        assert_eq!(t.info.identifier, "dQw4w9WgXcQ");
-        assert_eq!(t.info.uri.as_deref(), Some("https://www.youtube.com/watch?v=dQw4w9WgXcQ"));
+        let t = decode(YOUTUBE).unwrap();
+        assert_eq!(t.info.title, "The Weeknd - Blinding Lights (Official Video)");
+        assert_eq!(t.info.author, "TheWeekndVEVO");
+        assert_eq!(t.info.length, 263_000);
+        assert_eq!(t.info.identifier, "4NRXx6U8ABQ");
+        assert_eq!(t.info.uri.as_deref(), Some("https://www.youtube.com/watch?v=4NRXx6U8ABQ"));
         assert_eq!(t.info.source_name, "youtube");
         assert_eq!(t.info.position, 0);
         assert!(!t.info.is_stream && t.info.is_seekable);
@@ -308,8 +307,8 @@ pub(crate) mod tests {
 
     #[test]
     fn a_v2_track_is_rewritten_as_v3_like_lavalink_does() {
-        let again = decode(&encode(&decode(RICK).unwrap())).unwrap();
-        assert_eq!(again, decode(RICK).unwrap());
+        let again = decode(&encode(&decode(YOUTUBE).unwrap())).unwrap();
+        assert_eq!(again, decode(YOUTUBE).unwrap());
     }
 
     #[test]
@@ -330,15 +329,15 @@ pub(crate) mod tests {
 
     #[test]
     fn garbage_is_an_error_not_a_panic() {
-        for s in ["", "!!!", "QAAA", "AAAAAA==", "QAAAjQIAJVJpY2s="] {
+        for s in ["", "!!!", "QAAA", "AAAAAA==", "QAAAlAIALVRoZSBX"] {
             assert!(decode(s).is_err(), "{s:?} decoded");
         }
     }
 
     #[test]
     fn length_longer_than_body_is_an_error() {
-        let mut bytes = STANDARD.decode(RICK).unwrap();
-        bytes[3] = 0xFF; // claims 255 bytes of body, 141 follow
+        let mut bytes = STANDARD.decode(YOUTUBE).unwrap();
+        bytes[3] = 0xFF; // claims 255 bytes of body, 148 follow
         assert!(decode(&STANDARD.encode(&bytes)).is_err());
     }
 

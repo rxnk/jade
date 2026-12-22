@@ -89,14 +89,17 @@ async fn serve() {
             spotify.warm_up().await;
         }
     });
-    tokio::spawn(async move { apple.warm_up().await });
+    tokio::spawn({
+        let apple = apple.clone();
+        async move { apple.warm_up().await }
+    });
     tokio::spawn(async move { soundcloud.warm_up().await });
 
     let sources = source::Sources::new(sources);
     let stats_every = config.stats_interval.map_or("off".to_string(), |every| format!("{}s", every.as_secs()));
     tracing::info!(sources = %sources.names().join(" "), log_level = config.log_level, stats_every, "sources ready");
     let stats_interval = config.stats_interval;
-    let state = Arc::new(api::AppState::with_sources(config, sources));
+    let state = Arc::new(api::AppState::with_sources(config, sources, apple));
     metrics::watch(state.clone(), stats_interval);
     memory::watch(state.clone());
     let app = api::router(state).into_make_service_with_connect_info::<api::guard::Login>();

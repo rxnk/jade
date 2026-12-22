@@ -85,7 +85,10 @@ mod tests {
         let of = |source: &str, title: &str, author: &str| {
             query(&TrackInfo { title: title.into(), author: author.into(), ..info(source) })
         };
-        assert_eq!(of("youtube", "Rick Astley - Never Gonna (Official Video) [4K]", "x"), "Rick Astley - Never Gonna");
+        assert_eq!(
+            of("youtube", "The Weeknd - Blinding Lights (Official Video) [4K]", "x"),
+            "The Weeknd - Blinding Lights"
+        );
         assert_eq!(of("youtube", "Like A Virgin", "fakemink - Topic"), "fakemink Like A Virgin");
         assert_eq!(of("spotify", "A - B", "C"), "C A - B");
         assert_eq!(of("spotify", "(Intro)", "C"), "C (Intro)");

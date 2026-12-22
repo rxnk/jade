@@ -1,25 +1,25 @@
 {
  "data": [
   {
-   "id": "669771",
+   "id": "479756766",
    "type": "artists",
-   "href": "/v1/catalog/us/artists/669771",
+   "href": "/v1/catalog/us/artists/479756766",
    "attributes": {
     "artwork": {
-     "bgColor": "140d0c",
-     "height": 666,
-     "textColor1": "ffffff",
-     "textColor2": "e2a287",
-     "textColor3": "cfcece",
-     "textColor4": "b8846e",
-     "url": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/65/1b/a2/651ba224-f3aa-d3bb-36df-65bc4a1c0a6d/ami_U003aidentity_U003a8b8a04c9a5c0e533dd02906e82f07c0f-2026-09-22T09-30-09.249Z_cropped.png/{w}x{h}bb.jpg",
-     "width": 666
+     "bgColor": "efebf2",
+     "height": 3237,
+     "textColor1": "070504",
+     "textColor2": "1a140f",
+     "textColor3": "353334",
+     "textColor4": "443f3d",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/5a/56/a4/5a56a4df-e9bf-8388-3bd3-72fdb1570d18/ami-identity-777ad796f94973f081f3e54e4b81fcb1-2026-04-16T21-49-06.937Z_cropped.png/{w}x{h}bb.jpg",
+     "width": 3237
     },
     "genreNames": [
-     "Pop"
+     "R&B/Soul"
     ],
-    "name": "Rick Astley",
-    "url": "https://music.apple.com/us/artist/rick-astley/669771"
+    "name": "The Weeknd",
+    "url": "https://music.apple.com/us/artist/the-weeknd/479756766"
    }
   }
  ]

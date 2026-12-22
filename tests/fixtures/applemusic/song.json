@@ -1,61 +1,61 @@
 {
  "data": [
   {
-   "id": "1559885421",
+   "id": "1499378607",
    "type": "songs",
-   "href": "/v1/catalog/us/songs/1559885421",
+   "href": "/v1/catalog/us/songs/1499378607",
    "attributes": {
-    "albumName": "Whenever You Need Somebody",
-    "artistName": "Rick Astley",
-    "artistUrl": "https://music.apple.com/us/artist/rick-astley/669771",
+    "albumName": "After Hours",
+    "artistName": "The Weeknd",
+    "artistUrl": "https://music.apple.com/us/artist/the-weeknd/479756766",
     "artwork": {
-     "bgColor": "1e1a1a",
-     "height": 1500,
-     "textColor1": "f1e4d0",
-     "textColor2": "d3d9db",
-     "textColor3": "c7bbac",
-     "textColor4": "aeb3b5",
-     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ce/6d/5b/ce6d5b48-8c36-b990-3b9c-81862fadb459/0859381157694.jpg/{w}x{h}bb.jpg",
-     "width": 1500
+     "bgColor": "161211",
+     "height": 3000,
+     "textColor1": "b9dabe",
+     "textColor2": "b3c397",
+     "textColor3": "99b29c",
+     "textColor4": "939f7c",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6f/bc/e6/6fbce6c4-c38c-72d8-4fd0-66cfff32f679/20UMGIM12176.rgb.jpg/{w}x{h}bb.jpg",
+     "width": 3000
     },
-    "composerName": "Mike Stock, Matt Aitken & Pete Waterman",
+    "composerName": "Max Martin, Oscar Holter, Abel Tesfaye, Ahmad Balshe & Jason 'Daheala' Quenneville",
     "discNumber": 1,
-    "durationInMillis": 213573,
+    "durationInMillis": 200046,
     "genreNames": [
-     "Pop",
+     "R&B/Soul",
      "Music"
     ],
     "hasLyrics": true,
-    "isAppleDigitalMaster": false,
-    "isrc": "GBARL9300135",
-    "name": "Never Gonna Give You Up",
+    "isAppleDigitalMaster": true,
+    "isrc": "USUG11904206",
+    "name": "Blinding Lights",
     "previews": [
      {
-      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/ff/3a/62ff3abe-bc6d-a7d0-31b0-71cbec9aaa24/mzaf_13802296211720217737.plus.aac.p.m4a"
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/d6/60/19d660ff-e3a9-8377-15a3-ce4b28e89cac/mzaf_18422426156481158187.plus.aac.p.m4a"
      }
     ],
-    "releaseDate": "1987-07-27",
-    "trackNumber": 1,
-    "url": "https://music.apple.com/us/album/never-gonna-give-you-up/1559885420?i=1559885421"
+    "releaseDate": "2019-11-29",
+    "trackNumber": 9,
+    "url": "https://music.apple.com/us/album/blinding-lights/1499378108?i=1499378607"
    },
    "relationships": {
     "albums": {
-     "href": "/v1/catalog/us/songs/1559885421/albums",
+     "href": "/v1/catalog/us/songs/1499378607/albums",
      "data": [
       {
-       "id": "1559885420",
+       "id": "1499378108",
        "type": "albums",
-       "href": "/v1/catalog/us/albums/1559885420"
+       "href": "/v1/catalog/us/albums/1499378108"
       }
      ]
     },
     "artists": {
-     "href": "/v1/catalog/us/songs/1559885421/artists",
+     "href": "/v1/catalog/us/songs/1499378607/artists",
      "data": [
       {
-       "id": "669771",
+       "id": "479756766",
        "type": "artists",
-       "href": "/v1/catalog/us/artists/669771"
+       "href": "/v1/catalog/us/artists/479756766"
       }
      ]
     }

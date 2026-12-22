@@ -540,8 +540,8 @@ mod tests {
     #[test]
     fn spotify_identifiers_are_told_apart() {
         use Request::*;
-        let id = "4PTG3Z6ehGkBFwjybzWkR8";
-        assert_eq!(classify("spsearch: rick astley "), Some(Search("rick astley".into())));
+        let id = "0VjIjW4GlUZAMYd2vXMi3b";
+        assert_eq!(classify("spsearch: the weeknd "), Some(Search("the weeknd".into())));
         assert_eq!(classify("spsearch:  "), None);
         assert_eq!(classify(&format!("https://open.spotify.com/track/{id}?si=abc")), Some(Track(id.into())));
         assert_eq!(classify(&format!("https://open.spotify.com/intl-de/track/{id}")), Some(Track(id.into())));
@@ -552,12 +552,12 @@ mod tests {
         );
         assert_eq!(classify(&format!("https://open.spotify.com/artist/{id}/")), Some(Artist(id.into())));
         for other in [
-            "ytsearch:rick",
-            "https://open.spotify.com/show/4PTG3Z6ehGkBFwjybzWkR8",
+            "ytsearch:weeknd",
+            "https://open.spotify.com/show/0VjIjW4GlUZAMYd2vXMi3b",
             "https://open.spotify.com/track/",
             "https://open.spotify.com/track/bad id",
-            "https://example.com/track/4PTG3Z6ehGkBFwjybzWkR8",
-            "ftp://open.spotify.com/track/4PTG3Z6ehGkBFwjybzWkR8",
+            "https://example.com/track/0VjIjW4GlUZAMYd2vXMi3b",
+            "ftp://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b",
         ] {
             assert_eq!(classify(other), None, "{other}");
         }
@@ -565,7 +565,7 @@ mod tests {
 
     #[test]
     fn a_spotify_id_becomes_the_hex_id_the_metadata_service_wants() {
-        assert_eq!(hex_id("4PTG3Z6ehGkBFwjybzWkR8").as_deref(), Some("9eee45bc2afa4414a78eadd8bdde5b2e"));
+        assert_eq!(hex_id("0VjIjW4GlUZAMYd2vXMi3b").as_deref(), Some("1e6028dab84d4a17a1b3fb28ad51df5d"));
         assert_eq!(hex_id("0000000000000000000001").as_deref(), Some("00000000000000000000000000000001"));
         assert_eq!(hex_id("000000000000000000000Z").as_deref(), Some("0000000000000000000000000000003d"));
         assert_eq!(hex_id("not base62!"), None);
@@ -575,16 +575,16 @@ mod tests {
     #[tokio::test]
     async fn a_search_gives_the_tracks_lavalink_gives() {
         let (spotify, log) = web().await;
-        let LoadResult::Search(tracks) = spotify.load("spsearch:never gonna give you up").await.unwrap() else {
+        let LoadResult::Search(tracks) = spotify.load("spsearch:blinding lights").await.unwrap() else {
             panic!("not a search result")
         };
         assert_eq!(tracks.len(), 3);
-        // the exact string Lavalink made
+        // the same bytes Lavalink writes
         assert_eq!(track::encode(&tracks[0]), track::tests::SPOTIFY);
         assert!(tracks.iter().all(|t| t.info.source_name == "spotify" && t.info.is_seekable && !t.info.is_stream));
 
         let search = &asked(&log, "searchDesktop")[0];
-        assert_eq!(search["variables"]["searchTerm"], "never gonna give you up");
+        assert_eq!(search["variables"]["searchTerm"], "blinding lights");
         assert_eq!(search["variables"]["limit"], 10);
         assert_eq!(search["hash"], "fcad5a3e0d5af727fb76966f06971c19cfa2275e6ff7671196753e008611873c");
         assert_eq!(search["bearer"], "Bearer token-1");
@@ -594,45 +594,45 @@ mod tests {
     async fn a_track_link_is_one_track() {
         let (spotify, log) = web().await;
         let LoadResult::Track(found) =
-            spotify.load("https://open.spotify.com/track/4PTG3Z6ehGkBFwjybzWkR8").await.unwrap()
+            spotify.load("https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b").await.unwrap()
         else {
             panic!("not a track")
         };
-        assert_eq!(found.info.title, "Never Gonna Give You Up");
-        assert_eq!(found.info.author, "Rick Astley");
-        assert_eq!(found.info.length, 213_573);
-        assert_eq!(found.info.uri.as_deref(), Some("https://open.spotify.com/track/4PTG3Z6ehGkBFwjybzWkR8"));
+        assert_eq!(found.info.title, "Blinding Lights");
+        assert_eq!(found.info.author, "The Weeknd");
+        assert_eq!(found.info.length, 200_040);
+        assert_eq!(found.info.uri.as_deref(), Some("https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b"));
         assert_eq!(
             found.info.artwork_url.as_deref(),
-            Some("https://i.scdn.co/image/ab67616d0000b27315ebbedaacef61af244262a8")
+            Some("https://i.scdn.co/image/ab67616d0000b2738863bc11d2aa12b54f5aeb36")
         );
-        assert_eq!(found.info.isrc.as_deref(), Some("GBARL9300135"));
+        assert_eq!(found.info.isrc.as_deref(), Some("USUG11904206"));
         let extra = Extra::read(&found.details).unwrap();
-        assert_eq!(extra.album_name.as_deref(), Some("Whenever You Need Somebody"));
-        assert_eq!(extra.album_url.as_deref(), Some("https://open.spotify.com/album/6eUW0wxWtzkFdaEFsTJto6"));
-        assert_eq!(extra.artist_url.as_deref(), Some("https://open.spotify.com/artist/0gxyHStUsqpMadRV0Di1Qt"));
-        assert_eq!(asked(&log, "getTrack")[0]["variables"], json!({"uri": "spotify:track:4PTG3Z6ehGkBFwjybzWkR8"}));
+        assert_eq!(extra.album_name.as_deref(), Some("After Hours"));
+        assert_eq!(extra.album_url.as_deref(), Some("https://open.spotify.com/album/4yP0hdKOZPNshxUOjY0cZj"));
+        assert_eq!(extra.artist_url.as_deref(), Some("https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ"));
+        assert_eq!(asked(&log, "getTrack")[0]["variables"], json!({"uri": "spotify:track:0VjIjW4GlUZAMYd2vXMi3b"}));
     }
 
     #[tokio::test]
     async fn an_album_link_is_a_playlist_that_says_what_it_is() {
         let (spotify, _) = web().await;
         let LoadResult::Playlist { name, selected, tracks, plugin_info } =
-            spotify.load("https://open.spotify.com/album/6eUW0wxWtzkFdaEFsTJto6").await.unwrap()
+            spotify.load("https://open.spotify.com/album/4yP0hdKOZPNshxUOjY0cZj").await.unwrap()
         else {
             panic!("not a playlist")
         };
-        assert_eq!((name.as_str(), selected, tracks.len()), ("Whenever You Need Somebody", -1, 3));
+        assert_eq!((name.as_str(), selected, tracks.len()), ("After Hours", -1, 3));
         // same as Lavalink, except that the fixture is cut to 3 tracks
-        let lavalink = json!({"url": "https://open.spotify.com/album/6eUW0wxWtzkFdaEFsTJto6", "type": "album", "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27315ebbedaacef61af244262a8", "totalTracks": 3, "author": "Rick Astley"});
+        let lavalink = json!({"url": "https://open.spotify.com/album/4yP0hdKOZPNshxUOjY0cZj", "type": "album", "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2738863bc11d2aa12b54f5aeb36", "totalTracks": 3, "author": "The Weeknd"});
         assert_eq!(plugin_info, lavalink);
         assert_eq!(
             tracks[0].info.artwork_url.as_deref(),
-            Some("https://i.scdn.co/image/ab67616d0000b27315ebbedaacef61af244262a8")
+            Some("https://i.scdn.co/image/ab67616d0000b2738863bc11d2aa12b54f5aeb36")
         );
         let extra = Extra::read(&tracks[0].details).unwrap();
-        assert_eq!(extra.album_name.as_deref(), Some("Whenever You Need Somebody"));
-        assert_eq!(extra.album_url.as_deref(), Some("https://open.spotify.com/album/6eUW0wxWtzkFdaEFsTJto6"));
+        assert_eq!(extra.album_name.as_deref(), Some("After Hours"));
+        assert_eq!(extra.album_url.as_deref(), Some("https://open.spotify.com/album/4yP0hdKOZPNshxUOjY0cZj"));
         assert!(tracks.iter().all(|t| t.info.isrc.is_some()));
     }
 
@@ -661,23 +661,23 @@ mod tests {
     async fn an_artist_link_is_the_artists_top_tracks() {
         let (spotify, _) = web().await;
         let LoadResult::Playlist { name, tracks, plugin_info, .. } =
-            spotify.load("https://open.spotify.com/artist/0gxyHStUsqpMadRV0Di1Qt").await.unwrap()
+            spotify.load("https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ").await.unwrap()
         else {
             panic!("not a playlist")
         };
-        assert_eq!(name, "Rick Astley's Top Tracks");
+        assert_eq!(name, "The Weeknd's Top Tracks");
         assert_eq!(tracks.len(), 3);
-        assert_eq!(tracks[0].info.title, "Never Gonna Give You Up - 2022 Remaster");
+        assert_eq!(tracks[0].info.title, "Blinding Lights");
         assert_eq!(plugin_info["type"], "artist");
-        assert_eq!(plugin_info["author"], "Rick Astley");
-        assert_eq!(plugin_info["artworkUrl"], "https://i.scdn.co/image/ab6761610000e5eb854861dff9a24a1ed3dfdc7d");
+        assert_eq!(plugin_info["author"], "The Weeknd");
+        assert_eq!(plugin_info["artworkUrl"], "https://i.scdn.co/image/ab6761610000e5eb89d3ba07127dd8c954bcb70f");
     }
 
     #[tokio::test]
     async fn the_token_and_each_isrc_are_asked_for_once() {
         let (spotify, log) = web().await;
-        spotify.load("spsearch:never gonna give you up").await.unwrap();
-        spotify.load("spsearch:never gonna give you up").await.unwrap();
+        spotify.load("spsearch:blinding lights").await.unwrap();
+        spotify.load("spsearch:blinding lights").await.unwrap();
         assert_eq!(asked(&log, "token").len(), 1);
         assert_eq!(asked(&log, "searchDesktop").len(), 2);
         assert_eq!(asked(&log, "metadata").len(), 3, "one lookup for each of the three tracks, none repeated");

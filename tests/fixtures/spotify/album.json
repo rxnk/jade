@@ -3,7 +3,7 @@
   "albumUnion": {
    "__typename": "Album",
    "isPreRelease": false,
-   "name": "Whenever You Need Somebody",
+   "name": "After Hours",
    "playability": {
     "playable": true,
     "reason": "PLAYABLE"
@@ -17,23 +17,23 @@
         "items": [
          {
           "profile": {
-           "name": "Rick Astley"
+           "name": "The Weeknd"
           },
-          "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt"
+          "uri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ"
          }
         ]
        },
        "discNumber": 1,
        "duration": {
-        "totalMilliseconds": 213573
+        "totalMilliseconds": 250053
        },
-       "name": "Never Gonna Give You Up",
+       "name": "Alone Again",
        "playability": {
         "playable": true
        },
        "relinkingInformation": null,
        "trackNumber": 1,
-       "uri": "spotify:track:4PTG3Z6ehGkBFwjybzWkR8"
+       "uri": "spotify:track:6b5P51m8xx2XA6U7sdNZ5E"
       },
       "uid": "c20d5b537f76644036e8"
      },
@@ -43,23 +43,23 @@
         "items": [
          {
           "profile": {
-           "name": "Rick Astley"
+           "name": "The Weeknd"
           },
-          "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt"
+          "uri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ"
          }
         ]
        },
        "discNumber": 1,
        "duration": {
-        "totalMilliseconds": 233666
+        "totalMilliseconds": 239973
        },
-       "name": "Whenever You Need Somebody",
+       "name": "Too Late",
        "playability": {
         "playable": true
        },
        "relinkingInformation": null,
        "trackNumber": 2,
-       "uri": "spotify:track:3X4r1d2VDYjgPYjAEjbEM7"
+       "uri": "spotify:track:2K9Ovn1o2bTGqbsABGC6m3"
       },
       "uid": "4455e32339f013edc1e6"
      },
@@ -69,23 +69,23 @@
         "items": [
          {
           "profile": {
-           "name": "Rick Astley"
+           "name": "The Weeknd"
           },
-          "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt"
+          "uri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ"
          }
         ]
        },
        "discNumber": 1,
        "duration": {
-        "totalMilliseconds": 205533
+        "totalMilliseconds": 211400
        },
-       "name": "Together Forever",
+       "name": "Hardest To Love",
        "playability": {
         "playable": true
        },
        "relinkingInformation": null,
        "trackNumber": 3,
-       "uri": "spotify:track:00isIFJWVpXIQ8HkGICSQp"
+       "uri": "spotify:track:6kWxIqQDsKFYCJGbU4AjCX"
       },
       "uid": "3894e1344c388f33db92"
      }
@@ -93,31 +93,31 @@
     "totalCount": 3
    },
    "type": "SINGLE",
-   "uri": "spotify:album:6eUW0wxWtzkFdaEFsTJto6",
+   "uri": "spotify:album:4yP0hdKOZPNshxUOjY0cZj",
    "artists": {
     "items": [
      {
-      "id": "0gxyHStUsqpMadRV0Di1Qt",
+      "id": "1Xyo4u8uXC1ZmMpatF05PJ",
       "profile": {
-       "name": "Rick Astley"
+       "name": "The Weeknd"
       },
-      "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt",
+      "uri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ",
       "visuals": {
        "avatarImage": {
         "sources": [
          {
           "height": 640,
-          "url": "https://i.scdn.co/image/ab6761610000e5eb854861dff9a24a1ed3dfdc7d",
+          "url": "https://i.scdn.co/image/ab6761610000e5eb89d3ba07127dd8c954bcb70f",
           "width": 640
          },
          {
           "height": 160,
-          "url": "https://i.scdn.co/image/ab6761610000f178854861dff9a24a1ed3dfdc7d",
+          "url": "https://i.scdn.co/image/ab6761610000f17889d3ba07127dd8c954bcb70f",
           "width": 160
          },
          {
           "height": 320,
-          "url": "https://i.scdn.co/image/ab67616100005174854861dff9a24a1ed3dfdc7d",
+          "url": "https://i.scdn.co/image/ab6761610000517489d3ba07127dd8c954bcb70f",
           "width": 320
          }
         ]
@@ -131,17 +131,17 @@
     "sources": [
      {
       "height": 300,
-      "url": "https://i.scdn.co/image/ab67616d00001e0215ebbedaacef61af244262a8",
+      "url": "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
       "width": 300
      },
      {
       "height": 64,
-      "url": "https://i.scdn.co/image/ab67616d0000485115ebbedaacef61af244262a8",
+      "url": "https://i.scdn.co/image/ab67616d000048518863bc11d2aa12b54f5aeb36",
       "width": 64
      },
      {
       "height": 640,
-      "url": "https://i.scdn.co/image/ab67616d0000b27315ebbedaacef61af244262a8",
+      "url": "https://i.scdn.co/image/ab67616d0000b2738863bc11d2aa12b54f5aeb36",
       "width": 640
      }
     ]

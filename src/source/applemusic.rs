@@ -1,7 +1,4 @@
-//! Apple Music metadata from the catalog API. Audio comes from the matching YouTube video.
-//!
-//! The developer token is taken from Apple's web player, same as LavaSrc does. It lasts about ten
-//! weeks.
+//! Apple Music songs, albums, playlists and artists. The audio comes from YouTube.
 
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -15,13 +12,13 @@ use crate::{
 
 pub const SEARCH_LIMIT: usize = 25;
 pub const PAGE: usize = 300;
-/// Same as LavaSrc.
 pub const MAX_PAGES: usize = 6;
-/// Storefront for searches and links without a country.
 pub const COUNTRY: &str = "us";
 
 const WEB_PLAYER: &str = "https://music.apple.com";
 const API: &str = "https://api.music.apple.com/v1/catalog/";
+const WEB_API: &str = "https://amp-api.music.apple.com/v1/catalog/";
+const MOTION_WIDTH: u64 = 768;
 const USER_AGENT: &str =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36";
 
@@ -35,10 +32,10 @@ pub struct AppleMusic {
     http: reqwest::Client,
     web_player: String,
     api: String,
+    web_api: String,
     token: tokio::sync::Mutex<Option<Token>>,
 }
 
-/// Country and id.
 #[derive(Debug, PartialEq)]
 pub enum Request {
     Search(String),
@@ -48,7 +45,6 @@ pub enum Request {
     Artist(String, String),
 }
 
-/// `None` if it isn't an Apple Music link.
 pub fn classify(identifier: &str) -> Option<Request> {
     if let Some(text) = identifier.strip_prefix("amsearch:") {
         return Some(text.trim().to_string()).filter(|query| !query.is_empty()).map(Request::Search);
@@ -65,7 +61,6 @@ pub fn classify(identifier: &str) -> Option<Request> {
         }
         _ => COUNTRY.to_string(),
     };
-    // kind, optional name, id
     let (kind, id) = match segments[..] {
         [kind, id] | [kind, _, id] => (kind, id),
         _ => return None,
@@ -74,7 +69,7 @@ pub fn classify(identifier: &str) -> Option<Request> {
         !id.is_empty() && id.len() <= 64 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'.')
     };
     let id = Some(id).filter(|id| is_id(id))?.to_string();
-    // song links are album links with `?i=`
+    // /album/name/1?i=2 is song 2
     let song =
         url.query_pairs().find(|(key, _)| key == "i").map(|(_, value)| value.into_owned()).filter(|id| is_id(id));
     Some(match (kind, song) {
@@ -94,7 +89,6 @@ pub fn script_in(page: &str) -> Option<&str> {
     path.ends_with(".js").then_some(path)
 }
 
-/// The token, its origin, and how long it's still valid.
 pub fn token_in(script: &str) -> Option<(String, String, Duration)> {
     let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs();
     let is_token_byte = |c: char| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '.');
@@ -120,11 +114,10 @@ fn artwork(artwork: &Value) -> Option<String> {
 fn song(item: &Value) -> Option<Track> {
     let attributes = &item["attributes"];
     let url = text(&attributes["url"])?;
-    // for collaborations this isn't an artist page
+    // collaborations link to the iTunes store instead
     let artist_url = text(&attributes["artistUrl"]).filter(|url| !url.contains("/WebObjects/MZStore.woa/"));
     let extra = Extra {
         album_name: text(&attributes["albumName"]),
-        // drop the `?i=` to get the album
         album_url: url.split_once('?').map(|(album, _)| album.to_string()),
         artist_url,
         ..Extra::default()
@@ -147,6 +140,51 @@ fn song(item: &Value) -> Option<Track> {
     })
 }
 
+fn term(query: &str) -> String {
+    reqwest::Url::parse_with_params("http://x/", [("term", query)])
+        .map(|url| url.query().unwrap_or_default().replace('+', "%20"))
+        .unwrap_or_default()
+}
+
+fn plain(name: &str) -> String {
+    let bare = name.split(['(', '[']).next().filter(|bare| !bare.trim().is_empty()).unwrap_or(name);
+    bare.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
+}
+
+fn motion_in(found: &Value, title: &str, artist: &str) -> Option<String> {
+    let (title, artist) = (plain(title), plain(artist));
+    if title.is_empty() || artist.is_empty() {
+        return None;
+    }
+    let fits = |song: &&Value| {
+        let name = |key: &str| plain(song["attributes"][key].as_str().unwrap_or_default());
+        let by = name("artistName");
+        name("name") == title && !by.is_empty() && (by.contains(&artist) || artist.contains(&by))
+    };
+    found["results"]["songs"]["data"].as_array()?.iter().filter(fits).find_map(|song| {
+        let video = &song["relationships"]["albums"]["data"][0]["attributes"]["editorialVideo"];
+        text(&video["motionDetailSquare"]["video"]).or_else(|| text(&video["motionSquareVideo1x1"]["video"]))
+    })
+}
+
+fn motion_version(playlist: &str) -> Option<&str> {
+    let mut lines = playlist.lines().filter(|line| !line.is_empty());
+    let mut versions = Vec::new();
+    while let Some(line) = lines.next() {
+        let Some(about) = line.strip_prefix("#EXT-X-STREAM-INF:").filter(|about| about.contains("avc1")) else {
+            // browsers can't all play the HEVC ones
+            continue;
+        };
+        let number = |key: &str| {
+            let digits = about.split(key).nth(1)?.split(|c: char| !c.is_ascii_digit()).next()?;
+            digits.parse::<u64>().ok()
+        };
+        let width = number("RESOLUTION=")?;
+        versions.push(((width.abs_diff(MOTION_WIDTH), number(",BANDWIDTH=")), lines.next()?));
+    }
+    versions.into_iter().min_by_key(|(order, _)| *order).map(|(_, url)| url)
+}
+
 fn songs(list: &Value) -> Vec<Track> {
     list["data"].as_array().into_iter().flatten().filter_map(song).collect()
 }
@@ -157,7 +195,8 @@ fn unanswered(cause: impl ToString) -> Failure {
 
 impl AppleMusic {
     pub fn new() -> AppleMusic {
-        AppleMusic::with_endpoints(WEB_PLAYER.to_string(), API.to_string())
+        let apple = AppleMusic::with_endpoints(WEB_PLAYER.to_string(), API.to_string());
+        AppleMusic { web_api: WEB_API.to_string(), ..apple }
     }
 
     pub fn with_endpoints(web_player: String, api: String) -> AppleMusic {
@@ -167,14 +206,14 @@ impl AppleMusic {
             .timeout(Duration::from_secs(20))
             .build()
             .unwrap_or_default();
-        AppleMusic { http, web_player, api, token: tokio::sync::Mutex::new(None) }
+        AppleMusic { http, web_player, web_api: api.clone(), api, token: tokio::sync::Mutex::new(None) }
     }
 
     async fn page(&self, url: String) -> Result<String, Failure> {
         let response = self.http.get(&url).send().await.map_err(unanswered)?;
         let status = response.status();
         if !status.is_success() {
-            return Err(unanswered(format!("HTTP {status} for the web player")));
+            return Err(unanswered(format!("HTTP {status} for {url}")));
         }
         response.text().await.map_err(unanswered)
     }
@@ -185,7 +224,6 @@ impl AppleMusic {
         }
     }
 
-    /// Fetches a new one when it expired or `refused` is the one we have.
     async fn token(&self, refused: Option<&str>) -> Result<(String, String), Failure> {
         let mut held = self.token.lock().await;
         if let Some(token) = &*held
@@ -194,7 +232,6 @@ impl AppleMusic {
         {
             return Ok((token.bearer.clone(), token.origin.clone()));
         }
-        // a few MB, but only every ten weeks or after a restart
         let page = self.page(self.web_player.clone()).await?;
         let script = script_in(&page).ok_or_else(|| unanswered("the web player's page names no script"))?;
         let script = self.page(format!("{}{script}", self.web_player)).await?;
@@ -206,12 +243,15 @@ impl AppleMusic {
         Ok((bearer, origin))
     }
 
-    /// `None` on a 404.
     async fn get(&self, path: String) -> Result<Option<Value>, Failure> {
+        self.get_from(&self.api, path).await
+    }
+
+    async fn get_from(&self, api: &str, path: String) -> Result<Option<Value>, Failure> {
         let mut refused = None;
         loop {
             let (bearer, origin) = self.token(refused.as_deref()).await?;
-            let request = self.http.get(format!("{}{path}", self.api)).bearer_auth(&bearer);
+            let request = self.http.get(format!("{api}{path}")).bearer_auth(&bearer);
             let response = request.header("Origin", format!("https://{origin}")).send().await.map_err(unanswered)?;
             let status = response.status();
             if status == reqwest::StatusCode::UNAUTHORIZED && refused.is_none() {
@@ -229,7 +269,6 @@ impl AppleMusic {
         }
     }
 
-    /// `path` ends where the offset goes.
     async fn pages(&self, path: String, extend: &str) -> Result<Vec<Track>, Failure> {
         let mut tracks = Vec::new();
         let mut offset = 0;
@@ -245,12 +284,25 @@ impl AppleMusic {
         Ok(tracks)
     }
 
+    pub async fn motion(&self, title: &str, artist: &str) -> Result<Option<String>, Failure> {
+        let search = format!(
+            "{COUNTRY}/search?{}&types=songs&limit=10&include[songs]=albums&extend=editorialVideo",
+            term(&format!("{artist} {title}"))
+        );
+        let found = self.get_from(&self.web_api, search).await?;
+        let Some(video) = found.and_then(|found| motion_in(&found, title, artist)) else { return Ok(None) };
+        let join = |base: &str, url: &str| reqwest::Url::parse(base).and_then(|base| base.join(url)).ok();
+        let playlist = self.page(video.clone()).await?;
+        let Some(version) = motion_version(&playlist).and_then(|url| join(&video, url)) else { return Ok(None) };
+        let playlist = self.page(version.to_string()).await?;
+        let file = playlist.split("#EXT-X-MAP:URI=\"").nth(1).and_then(|rest| rest.split('"').next());
+        Ok(file.and_then(|file| join(version.as_str(), file)).map(String::from))
+    }
+
     async fn find(&self, request: Request) -> Result<LoadResult, Failure> {
         let (kind, about, tracks) = match request {
             Request::Search(query) => {
-                let term: String = reqwest::Url::parse_with_params("http://x/", [("term", &query)])
-                    .map(|url| url.query().unwrap_or_default().replace('+', "%20"))
-                    .unwrap_or_default();
+                let term = term(&query);
                 let found = self.get(format!("{COUNTRY}/search?{term}&limit={SEARCH_LIMIT}&extend=artistUrl")).await?;
                 let tracks = found.map(|found| songs(&found["results"]["songs"])).unwrap_or_default();
                 return Ok(if tracks.is_empty() { LoadResult::Empty } else { LoadResult::Search(tracks) });
@@ -348,14 +400,25 @@ mod tests {
         format!("eyJhbGciOiJFUzI1NiJ9.{}.c2lnbmF0dXJl", URL_SAFE_NO_PAD.encode(claims.to_string()))
     }
 
-    /// Every path asked, with the token and origin.
     type Log = Arc<Mutex<Vec<(String, String, String)>>>;
 
     fn asked(log: &Log, start: &str) -> Vec<String> {
         log.lock().unwrap().iter().map(|(path, _, _)| path.clone()).filter(|path| path.starts_with(start)).collect()
     }
 
-    /// Fake Apple: web player page, script and catalog.
+    const MOTION: &str = r#"#EXTM3U
+#EXT-X-I-FRAME-STREAM-INF:BANDWIDTH=1,CODECS="avc1.64001f",RESOLUTION=768x768,URI="frames.m3u8"
+
+#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=1,BANDWIDTH=900,CODECS="hvc1.2",RESOLUTION=768x768
+hevc.m3u8
+#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=1,BANDWIDTH=2500,CODECS="avc1.64001f",RESOLUTION=768x768
+768-heavy.m3u8
+#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=1,BANDWIDTH=1800,CODECS="avc1.64001f",RESOLUTION=768x768
+768.m3u8
+#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=1,BANDWIDTH=9000,CODECS="avc1.640033",RESOLUTION=2160x2160
+2160.m3u8
+"#;
+
     async fn web() -> (AppleMusic, Log) {
         let log = Log::default();
         let token = jwt(3600);
@@ -373,16 +436,28 @@ mod tests {
                     "/assets/index~abc123.js" => return (StatusCode::OK, format!(r#"const a="eyNotAToken",b={{t:"{token}"}};"#)),
                     _ if refuse => return (StatusCode::UNAUTHORIZED, String::new()),
                     p if p.starts_with("/v1/catalog/us/search?term=nothing") => return (StatusCode::OK, r#"{"results":{}}"#.to_string()),
+                    p if p.contains("editorialVideo") => {
+                        let video = |url: &str| json!({"data": [{"attributes": {"editorialVideo": {"motionDetailSquare": {"video": url}}}}]});
+                        let song = |name: &str, albums: Value| json!({"attributes": {"name": name, "artistName": "The Weeknd"}, "relationships": {"albums": albums}});
+                        let found = json!({"results": {"songs": {"data": [
+                            song("Another Song", video("http://127.0.0.1:1/wrong.m3u8")),
+                            song("Blinding Lights", json!({"data": [{"attributes": {}}]})),
+                            song("Blinding Lights (feat. X)", video(&format!("http://{}/motion/all.m3u8", header("host")))),
+                        ]}}});
+                        return (StatusCode::OK, found.to_string());
+                    }
+                    "/motion/all.m3u8" => return (StatusCode::OK, MOTION.to_string()),
+                    "/motion/768.m3u8" => return (StatusCode::OK, "#EXTM3U\n#EXT-X-MAP:URI=\"768-.mp4\",BYTERANGE=\"897@0\"\n#EXTINF:3.8,\n768-.mp4\n".to_string()),
                     p if p.starts_with("/v1/catalog/us/search?") => "search.json",
                     p if p.starts_with("/v1/catalog/us/songs/404") => return (StatusCode::NOT_FOUND, r#"{"errors":[{"status":"404"}]}"#.to_string()),
                     p if p.starts_with("/v1/catalog/us/songs/") || p.starts_with("/v1/catalog/de/songs/") => "song.json",
-                    p if p.starts_with("/v1/catalog/us/albums/1559885420/tracks") => "album-tracks.json",
-                    p if p.starts_with("/v1/catalog/us/albums/1559885420") => "album.json",
+                    p if p.starts_with("/v1/catalog/us/albums/1499378108/tracks") => "album-tracks.json",
+                    p if p.starts_with("/v1/catalog/us/albums/1499378108") => "album.json",
                     p if p.contains("/playlists/pl.x/tracks") && p.contains("offset=0") => "playlist-tracks.json",
                     p if p.contains("/playlists/pl.x/tracks") => "playlist-tracks-next.json",
                     p if p.starts_with("/v1/catalog/us/playlists/pl.x") => "playlist.json",
-                    p if p.starts_with("/v1/catalog/us/artists/669771/view/top-songs") => "artist-top.json",
-                    p if p.starts_with("/v1/catalog/us/artists/669771") => "artist.json",
+                    p if p.starts_with("/v1/catalog/us/artists/479756766/view/top-songs") => "artist-top.json",
+                    p if p.starts_with("/v1/catalog/us/artists/479756766") => "artist.json",
                     _ => return (StatusCode::NOT_FOUND, String::new()),
                 };
                 (StatusCode::OK, fixture(file))
@@ -399,28 +474,28 @@ mod tests {
     fn apple_music_identifiers_are_told_apart() {
         use Request::*;
         let us = || "us".to_string();
-        assert_eq!(classify("amsearch: rick astley "), Some(Search("rick astley".into())));
+        assert_eq!(classify("amsearch: the weeknd "), Some(Search("the weeknd".into())));
         assert_eq!(classify("amsearch:"), None);
         assert_eq!(
-            classify("https://music.apple.com/us/song/never-gonna-give-you-up/1559885421"),
-            Some(Song(us(), "1559885421".into()))
+            classify("https://music.apple.com/us/song/blinding-lights/1499378607"),
+            Some(Song(us(), "1499378607".into()))
         );
         assert_eq!(
-            classify("https://music.apple.com/de/album/never-gonna-give-you-up/1559885420?i=1559885421"),
-            Some(Song("de".into(), "1559885421".into()))
+            classify("https://music.apple.com/de/album/blinding-lights/1499378108?i=1499378607"),
+            Some(Song("de".into(), "1499378607".into()))
         );
         assert_eq!(
-            classify("https://music.apple.com/us/album/whenever-you-need-somebody/1559885420"),
-            Some(Album(us(), "1559885420".into()))
+            classify("https://music.apple.com/us/album/after-hours/1499378108"),
+            Some(Album(us(), "1499378108".into()))
         );
-        assert_eq!(classify("https://music.apple.com/album/1559885420"), Some(Album(us(), "1559885420".into())));
+        assert_eq!(classify("https://music.apple.com/album/1499378108"), Some(Album(us(), "1499378108".into())));
         assert_eq!(
             classify("https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb"),
             Some(Playlist(us(), "pl.f4d106fed2bd41149aaacabb233eb5eb".into()))
         );
         assert_eq!(
-            classify("https://www.music.apple.com/us/artist/rick-astley/669771"),
-            Some(Artist(us(), "669771".into()))
+            classify("https://www.music.apple.com/us/artist/the-weeknd/479756766"),
+            Some(Artist(us(), "479756766".into()))
         );
         for other in [
             "spsearch:x",
@@ -453,44 +528,53 @@ mod tests {
     #[tokio::test]
     async fn a_search_gives_the_songs_lavalink_gives() {
         let (apple, log) = web().await;
-        let LoadResult::Search(tracks) = apple.load("amsearch:never gonna give you up").await.unwrap() else {
+        let LoadResult::Search(tracks) = apple.load("amsearch:blinding lights").await.unwrap() else {
             panic!("not a search result")
         };
         assert_eq!(tracks.len(), 3);
-        // same as Lavalink's, plus the artist link that LavaSrc leaves out
         let lavalink = track::decode(track::tests::APPLE).unwrap();
         assert_eq!(tracks[0].info, lavalink.info);
         let (extra, theirs) = (Extra::read(&tracks[0].details).unwrap(), Extra::read(&lavalink.details).unwrap());
         assert_eq!((extra.album_name, extra.album_url), (theirs.album_name, theirs.album_url));
-        assert_eq!(extra.artist_url.as_deref(), Some("https://music.apple.com/us/artist/rick-astley/669771"));
+        assert_eq!(extra.artist_url.as_deref(), Some("https://music.apple.com/us/artist/the-weeknd/479756766"));
 
         let (path, bearer, origin) = log.lock().unwrap().last().cloned().unwrap();
-        assert_eq!(path, "/v1/catalog/us/search?term=never%20gonna%20give%20you%20up&limit=25&extend=artistUrl");
+        assert_eq!(path, "/v1/catalog/us/search?term=blinding%20lights&limit=25&extend=artistUrl");
         assert!(bearer.starts_with("Bearer eyJhbGciOiJFUzI1NiJ9."));
         assert_eq!(origin, "https://apple.com");
     }
 
     #[tokio::test]
+    async fn a_motion_cover_is_found_on_whichever_album_of_the_song_has_one() {
+        let (apple, _) = web().await;
+        let url = apple.motion("Blinding lights", "The Weeknd").await.unwrap().unwrap();
+        assert!(url.ends_with("/motion/768-.mp4"), "{url}");
+        assert_eq!(apple.motion("Blinding lights", "Someone Else").await.unwrap(), None);
+        assert_eq!(apple.motion("Save Your Tears", "The Weeknd").await.unwrap(), None);
+        assert_eq!(apple.motion("Blinding lights", "").await.unwrap(), None);
+    }
+
+    #[tokio::test]
     async fn a_song_link_is_one_track_in_the_links_country() {
         let (apple, log) = web().await;
-        let link = "https://music.apple.com/de/album/never-gonna-give-you-up/1559885420?i=1559885421";
+        let link = "https://music.apple.com/de/album/blinding-lights/1499378108?i=1499378607";
         let LoadResult::Track(song) = apple.load(link).await.unwrap() else { panic!("not a track") };
-        assert_eq!(song.info.identifier, "1559885421");
+        assert_eq!(song.info.identifier, "1499378607");
         assert_eq!(song.info.source_name, "applemusic");
-        assert_eq!(song.info.isrc.as_deref(), Some("GBARL9300135"));
-        assert_eq!(asked(&log, "/v1/"), ["/v1/catalog/de/songs/1559885421?extend=artistUrl"]);
+        assert_eq!(song.info.isrc.as_deref(), Some("USUG11904206"));
+        assert_eq!(asked(&log, "/v1/"), ["/v1/catalog/de/songs/1499378607?extend=artistUrl"]);
     }
 
     #[tokio::test]
     async fn an_album_link_is_a_playlist_that_says_what_it_is() {
         let (apple, _) = web().await;
-        let link = "https://music.apple.com/us/album/whenever-you-need-somebody/1559885420";
+        let link = "https://music.apple.com/us/album/after-hours/1499378108";
         let LoadResult::Playlist { name, selected, tracks, plugin_info } = apple.load(link).await.unwrap() else {
             panic!("not a playlist")
         };
-        assert_eq!((name.as_str(), selected, tracks.len()), ("Whenever You Need Somebody", -1, 3));
+        assert_eq!((name.as_str(), selected, tracks.len()), ("After Hours", -1, 3));
         assert_eq!(plugin_info["type"], "album");
-        assert_eq!(plugin_info["author"], "Rick Astley");
+        assert_eq!(plugin_info["author"], "The Weeknd");
         assert_eq!(plugin_info["totalTracks"], 3);
         assert!(plugin_info["url"].as_str().unwrap().starts_with("https://music.apple.com/us/album/"));
         assert!(plugin_info["artworkUrl"].as_str().unwrap().ends_with("bb.jpg"));
@@ -522,14 +606,14 @@ mod tests {
     async fn an_artist_link_is_the_artists_top_songs() {
         let (apple, _) = web().await;
         let LoadResult::Playlist { name, tracks, plugin_info, .. } =
-            apple.load("https://music.apple.com/us/artist/rick-astley/669771").await.unwrap()
+            apple.load("https://music.apple.com/us/artist/the-weeknd/479756766").await.unwrap()
         else {
             panic!("not a playlist")
         };
-        assert_eq!(name, "Rick Astley's Top Tracks");
+        assert_eq!(name, "The Weeknd's Top Tracks");
         assert_eq!(tracks.len(), 3);
         assert_eq!(plugin_info["type"], "artist");
-        assert_eq!(plugin_info["url"], "https://music.apple.com/us/artist/rick-astley/669771");
+        assert_eq!(plugin_info["url"], "https://music.apple.com/us/artist/the-weeknd/479756766");
     }
 
     #[tokio::test]

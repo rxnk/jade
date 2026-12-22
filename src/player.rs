@@ -1,7 +1,10 @@
 //! One guild's player.
 
 use std::{
-    sync::{Arc, Mutex, Weak, atomic::Ordering::Relaxed},
+    sync::{
+        Arc, Mutex, Weak,
+        atomic::{AtomicI32, Ordering::Relaxed},
+    },
     time::Duration,
 };
 
@@ -28,7 +31,7 @@ use crate::{
     session::{Outgoing, Session},
     source::{Failure, Sources, Stream},
     track::{Track, TrackInfo},
-    voice::Voice,
+    voice::{self, Voice},
 };
 
 const FRAME_MS: u64 = 20;
@@ -143,6 +146,8 @@ struct Inner {
     limiter: Limiter,
     destroyed: bool,
     crossfade_ms: u64,
+    /// Read by the encoder, on songbird's thread.
+    bitrate: Arc<AtomicI32>,
     /// Started by us when the current track ends.
     next: Option<Queued>,
     /// Like `serial`, for the next track.
@@ -266,6 +271,7 @@ impl Player {
             limiter: Limiter::default(),
             destroyed: false,
             crossfade_ms: 0,
+            bitrate: Arc::new(AtomicI32::new(voice::BITRATE)),
             next: None,
             next_serial: 0,
             fading: None,
@@ -349,6 +355,10 @@ impl Player {
     /// In ms, 0 turns it off.
     pub fn set_crossfade(&self, ms: u64) {
         lock(&self.inner).crossfade_ms = ms.min(MAX_CROSSFADE_MS);
+    }
+
+    pub fn set_bitrate(&self, bitrate: i32) {
+        lock(&self.inner).bitrate.store(bitrate.clamp(voice::BITRATE, voice::MAX_BITRATE), Relaxed);
     }
 
     /// The track to start when the current one ends. We start it ourselves, so it's gapless or
@@ -665,7 +675,8 @@ impl Player {
         inner.connected = false;
         inner.voice = voice.clone();
         let (user_id, guild_id, me) = (self.user_id, self.guild_id, self.me.clone());
-        let connection = inner.connection.get_or_insert_with(|| Voice::new(user_id, guild_id, me));
+        let bitrate = inner.bitrate.clone();
+        let connection = inner.connection.get_or_insert_with(|| Voice::new(user_id, guild_id, me, bitrate));
         if was_live {
             connection.leave();
         }
@@ -720,6 +731,7 @@ impl Player {
             voice: inner.voice.clone(),
             filters: inner.filters.clone(),
             crossfade_ms: inner.crossfade_ms,
+            bitrate: inner.bitrate.load(Relaxed),
             next_track: inner.next.as_ref().map(|next| TrackJson::new(&next.track, next.user_data.clone())),
         }
     }

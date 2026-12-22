@@ -1,117 +1,117 @@
 {
  "data": [
   {
-   "id": "1624945512",
+   "id": "1714908987",
    "type": "songs",
-   "href": "/v1/catalog/us/songs/1624945512",
+   "href": "/v1/catalog/us/songs/1714908987",
    "attributes": {
-    "albumName": "Whenever You Need Somebody (2022 Remaster)",
-    "artistName": "Rick Astley",
+    "albumName": "Trilogy",
+    "artistName": "The Weeknd",
     "artwork": {
-     "bgColor": "211d1c",
-     "height": 4000,
-     "textColor1": "f6ebee",
-     "textColor2": "dacde5",
-     "textColor3": "ccc2c4",
-     "textColor4": "b5aabd",
-     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/de/eb/63/deeb63c1-7bc0-9153-cfa3-fd9e4929aacf/4050538826562.jpg/{w}x{h}bb.jpg",
-     "width": 4000
-    },
-    "composerName": "Mike Stock, Matt Aitken & Pete Waterman",
-    "discNumber": 1,
-    "durationInMillis": 213560,
-    "genreNames": [
-     "Pop",
-     "Music"
-    ],
-    "hasLyrics": true,
-    "isAppleDigitalMaster": false,
-    "isrc": "GB5KW2202504",
-    "name": "Never Gonna Give You Up (2022 Remaster)",
-    "previews": [
-     {
-      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/df/d0/f4dfd0bf-357f-558c-07b3-7b59400fff62/mzaf_11202855818963280395.plus.aac.p.m4a"
-     }
-    ],
-    "releaseDate": "1987-01-01",
-    "trackNumber": 1,
-    "url": "https://music.apple.com/us/album/never-gonna-give-you-up-2022-remaster/1624945511?i=1624945512"
-   }
-  },
-  {
-   "id": "1559885423",
-   "type": "songs",
-   "href": "/v1/catalog/us/songs/1559885423",
-   "attributes": {
-    "albumName": "Whenever You Need Somebody",
-    "artistName": "Rick Astley",
-    "artwork": {
-     "bgColor": "1e1a1a",
+     "bgColor": "000000",
      "height": 1500,
-     "textColor1": "f1e4d0",
-     "textColor2": "d3d9db",
-     "textColor3": "c7bbac",
-     "textColor4": "aeb3b5",
-     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ce/6d/5b/ce6d5b48-8c36-b990-3b9c-81862fadb459/0859381157694.jpg/{w}x{h}bb.jpg",
+     "textColor1": "dbdbdc",
+     "textColor2": "c1c3c3",
+     "textColor3": "afafb0",
+     "textColor4": "9a9c9c",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/66/d5/13/66d513dd-3cb0-b86b-4d11-1fbab2e6a639/12UMGIM54989.rgb.jpg/{w}x{h}bb.jpg",
      "width": 1500
     },
-    "composerName": "Mike Stock, Matt Aitken & Pete Waterman",
+    "composerName": "The Weeknd, Illangelo, Doc McKinney & Rainer Millar Blanchaer",
     "discNumber": 1,
-    "durationInMillis": 205533,
+    "durationInMillis": 325305,
     "genreNames": [
-     "Pop",
+     "R&B/Soul",
      "Music"
     ],
     "hasLyrics": true,
-    "isAppleDigitalMaster": false,
-    "isrc": "GBARL9300136",
-    "name": "Together Forever",
+    "isAppleDigitalMaster": true,
+    "isrc": "USUM72104140",
+    "name": "Wicked Games",
     "previews": [
      {
-      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/92/52/bc9252ae-e831-7a9a-2f5a-07690de3179e/mzaf_16233335869278828955.plus.aac.p.m4a"
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f7/31/85/f7318523-d760-b7b4-a663-1c2c142b6335/mzaf_14329686155362176368.plus.aac.p.m4a"
      }
     ],
-    "releaseDate": "1987-11-13",
-    "trackNumber": 3,
-    "url": "https://music.apple.com/us/album/together-forever/1559885420?i=1559885423"
+    "releaseDate": "2011-03-21",
+    "trackNumber": 5,
+    "url": "https://music.apple.com/us/album/wicked-games/1714908584?i=1714908987"
    }
   },
   {
-   "id": "1751880108",
+   "id": "1499378597",
    "type": "songs",
-   "href": "/v1/catalog/us/songs/1751880108",
+   "href": "/v1/catalog/us/songs/1499378597",
    "attributes": {
-    "albumName": "Free (2024 Remaster)",
-    "artistName": "Rick Astley",
+    "albumName": "After Hours",
+    "artistName": "The Weeknd",
     "artwork": {
-     "bgColor": "110f0b",
-     "height": 4000,
-     "textColor1": "e5c881",
-     "textColor2": "dabe7b",
-     "textColor3": "bba369",
-     "textColor4": "b29b64",
-     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f1/f5/09/f1f50912-582b-7f8d-e95d-57f99007fa6e/4099964041835.jpg/{w}x{h}bb.jpg",
-     "width": 4000
+     "bgColor": "161211",
+     "height": 3000,
+     "textColor1": "b9dabe",
+     "textColor2": "b3c397",
+     "textColor3": "99b29c",
+     "textColor4": "939f7c",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6f/bc/e6/6fbce6c4-c38c-72d8-4fd0-66cfff32f679/20UMGIM12176.rgb.jpg/{w}x{h}bb.jpg",
+     "width": 3000
     },
-    "composerName": "Rick Astley & Rob Fisher",
+    "composerName": "Abel Tesfaye, Leland Wayne, Carlo \"Illangelo\" Montagnese & Andre Eric Proctor",
     "discNumber": 1,
-    "durationInMillis": 293560,
+    "durationInMillis": 198267,
     "genreNames": [
-     "Pop",
+     "R&B/Soul",
      "Music"
     ],
     "hasLyrics": true,
-    "isAppleDigitalMaster": false,
-    "isrc": "GB5KW2400414",
-    "name": "Cry for Help (2024 Remaster)",
+    "isAppleDigitalMaster": true,
+    "isrc": "USUG11904007",
+    "name": "Heartless",
     "previews": [
      {
-      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/63/4e/87/634e87be-9fd3-0496-fccf-93c6ae43b2c8/mzaf_13892899922671704050.plus.aac.p.m4a"
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/61/f8/7161f81f-f3b5-1a5a-1de3-186d7c84347b/mzaf_7357412783772919585.plus.aac.p.m4a"
      }
     ],
-    "releaseDate": "1991-01-20",
-    "trackNumber": 2,
-    "url": "https://music.apple.com/us/album/cry-for-help-2024-remaster/1751880098?i=1751880108"
+    "releaseDate": "2019-11-27",
+    "trackNumber": 7,
+    "url": "https://music.apple.com/us/album/heartless/1499378108?i=1499378597"
+   }
+  },
+  {
+   "id": "1440826383",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1440826383",
+   "attributes": {
+    "albumName": "Beauty Behind the Madness",
+    "artistName": "The Weeknd",
+    "artwork": {
+     "bgColor": "171817",
+     "height": 3000,
+     "textColor1": "f2efeb",
+     "textColor2": "d7d3cd",
+     "textColor3": "c6c4c0",
+     "textColor4": "b1aea9",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/40/cd/1a/40cd1a65-7948-eb96-74c6-1c4b3497456c/15UMGIM36513.rgb.jpg/{w}x{h}bb.jpg",
+     "width": 3000
+    },
+    "composerName": "The Weeknd, Ahmad Balshe, Emmanuel Nickerson & Illangelo",
+    "discNumber": 1,
+    "durationInMillis": 242291,
+    "genreNames": [
+     "R&B/Soul",
+     "Music"
+    ],
+    "hasLyrics": true,
+    "isAppleDigitalMaster": true,
+    "isrc": "USUG11500737",
+    "name": "The Hills",
+    "previews": [
+     {
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/c0/57/5ec057de-f005-6235-49e0-685995c9e016/mzaf_12436354896756929883.plus.aac.p.m4a"
+     }
+    ],
+    "releaseDate": "2015-05-27",
+    "trackNumber": 5,
+    "url": "https://music.apple.com/us/album/the-hills/1440826239?i=1440826383"
    }
   }
  ]

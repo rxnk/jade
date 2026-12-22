@@ -235,6 +235,25 @@ pub async fn player_lyrics(
     }
 }
 
+/// The looping video Apple Music has for some covers.
+pub async fn motion(
+    State(state): State<Arc<AppState>>,
+    uri: Uri,
+    Query(query): Query<HashMap<String, String>>,
+) -> Response {
+    let (Some(title), Some(artist)) = (query.get("title"), query.get("artist")) else {
+        return error(StatusCode::BAD_REQUEST, "Required parameters 'title' and 'artist' are not present.", uri.path());
+    };
+    match state.apple.motion(title, artist).await {
+        Ok(Some(url)) => Json(json!({"url": url})).into_response(),
+        Ok(None) => StatusCode::NO_CONTENT.into_response(),
+        Err(failure) => {
+            tracing::warn!(cause = failure.cause, "no answer about a motion cover");
+            error(StatusCode::BAD_GATEWAY, &failure.message, uri.path())
+        }
+    }
+}
+
 pub async fn update_player(
     State(state): State<Arc<AppState>>,
     uri: Uri,
@@ -306,6 +325,9 @@ pub async fn update_player(
     if let Some(ms) = update.crossfade_ms {
         player.set_crossfade(ms);
     }
+    if let Some(bitrate) = update.bitrate {
+        player.set_bitrate(bitrate);
+    }
     let loads = track.is_some();
     match track {
         Some(Some(track)) => {
@@ -350,7 +372,7 @@ mod tests {
 
     use crate::api::{
         AppState, router,
-        tests::{call, call_on, get, post},
+        tests::{apple, call, call_on, get, post},
     };
     use crate::{
         config::Config,
@@ -362,7 +384,7 @@ mod tests {
     use axum::{Router, body::Body, http::StatusCode};
     use serde_json::{Value, json};
 
-    const RICK: &str = "QAAAjQIAJVJpY2sgQXN0bGV5IC0gTmV2ZXIgR29ubmEgR2l2ZSBZb3UgVXAADlJpY2tBc3RsZXlWRVZPAAAAAAADPCAAC2RRdzR3OVdnWGNRAAEAK2h0dHBzOi8vd3d3LnlvdXR1YmUuY29tL3dhdGNoP3Y9ZFF3NHc5V2dYY1EAB3lvdXR1YmUAAAAAAAAAAA==";
+    const YOUTUBE: &str = "QAAAlAIALVRoZSBXZWVrbmQgLSBCbGluZGluZyBMaWdodHMgKE9mZmljaWFsIFZpZGVvKQANVGhlV2Vla25kVkVWTwAAAAAABANYAAs0TlJYeDZVOEFCUQABACtodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PTROUlh4NlU4QUJRAAd5b3V0dWJlAAAAAAAAAAA=";
 
     async fn json_of(request: axum::http::Request<axum::body::Body>) -> (StatusCode, Value) {
         let (status, body) = call(request).await;
@@ -404,9 +426,9 @@ mod tests {
 
     #[tokio::test]
     async fn decodetrack_returns_the_track() {
-        let (status, track) = json_of(get(&format!("/v4/decodetrack?encodedTrack={RICK}"), Some("pw"))).await;
+        let (status, track) = json_of(get(&format!("/v4/decodetrack?encodedTrack={YOUTUBE}"), Some("pw"))).await;
         assert_eq!(status, StatusCode::OK);
-        assert_eq!(track["info"]["identifier"], "dQw4w9WgXcQ");
+        assert_eq!(track["info"]["identifier"], "4NRXx6U8ABQ");
         assert_eq!(track["userData"], json!({}));
     }
 
@@ -424,10 +446,10 @@ mod tests {
 
     #[tokio::test]
     async fn decodetracks_returns_them_in_order() {
-        let (status, tracks) = json_of(post("/v4/decodetracks", Some("pw"), json!([RICK, RICK]))).await;
+        let (status, tracks) = json_of(post("/v4/decodetracks", Some("pw"), json!([YOUTUBE, YOUTUBE]))).await;
         assert_eq!(status, StatusCode::OK);
         assert_eq!(tracks.as_array().unwrap().len(), 2);
-        assert_eq!(tracks[1]["info"]["author"], "RickAstleyVEVO");
+        assert_eq!(tracks[1]["info"]["author"], "TheWeekndVEVO");
     }
 
     #[tokio::test]
@@ -448,7 +470,7 @@ mod tests {
 
     #[tokio::test]
     async fn decodetracks_rejects_a_bad_entry_or_body() {
-        for body in [json!([RICK, "nope"]), json!({"a": 1})] {
+        for body in [json!([YOUTUBE, "nope"]), json!({"a": 1})] {
             let (status, error) = json_of(post("/v4/decodetracks", Some("pw"), body)).await;
             assert_eq!(status, StatusCode::BAD_REQUEST);
             assert_eq!(error["path"], "/v4/decodetracks");
@@ -468,22 +490,22 @@ mod tests {
         let streamed = Arc::default();
         let fake = Fake { name, prefix: "fake:", result, stream: Ok(stream("u")), streamed: Arc::clone(&streamed) };
         let config = crate::config::Config::from_env(|k| (k == "JADE_PASSWORD").then(|| "pw".to_string())).unwrap();
-        (router(Arc::new(AppState::with_sources(config, Sources::new(vec![Arc::new(fake)])))), streamed)
+        (router(Arc::new(AppState::with_sources(config, Sources::new(vec![Arc::new(fake)]), apple()))), streamed)
     }
 
     #[tokio::test]
     async fn loadtracks_resolves_ahead_the_stream_of_the_track_most_likely_played() {
-        let rick = crate::track::decode(RICK).unwrap();
+        let song = crate::track::decode(YOUTUBE).unwrap();
         let playlist = LoadResult::Playlist {
             name: "mix".into(),
             selected: 0,
-            tracks: vec![rick.clone()],
+            tracks: vec![song.clone()],
             plugin_info: json!({}),
         };
         // a playlist shouldn't resolve anything
         let cases = [
-            (LoadResult::Search(vec![rick.clone(), rick.clone()]), 1),
-            (LoadResult::Track(rick.clone()), 1),
+            (LoadResult::Search(vec![song.clone(), song.clone()]), 1),
+            (LoadResult::Track(song.clone()), 1),
             (playlist, 0),
             (LoadResult::Empty, 0),
         ];
@@ -505,21 +527,21 @@ mod tests {
 
     #[tokio::test]
     async fn loadtracks_answers_in_lavalinks_five_shapes() {
-        let rick = crate::track::decode(RICK).unwrap();
+        let song = crate::track::decode(YOUTUBE).unwrap();
 
-        let track = load(LoadResult::Track(rick.clone())).await;
+        let track = load(LoadResult::Track(song.clone())).await;
         assert_eq!(
             (&track["loadType"], &track["data"]["info"]["identifier"]),
-            (&json!("track"), &json!("dQw4w9WgXcQ"))
+            (&json!("track"), &json!("4NRXx6U8ABQ"))
         );
 
-        let search = load(LoadResult::Search(vec![rick.clone(), rick.clone()])).await;
+        let search = load(LoadResult::Search(vec![song.clone(), song.clone()])).await;
         assert_eq!((&search["loadType"], search["data"].as_array().unwrap().len()), (&json!("search"), 2));
 
         let playlist = load(LoadResult::Playlist {
             name: "mix".into(),
             selected: 1,
-            tracks: vec![rick.clone(), rick],
+            tracks: vec![song.clone(), song],
             plugin_info: json!({}),
         })
         .await;
@@ -572,7 +594,7 @@ mod tests {
     /// The fake source never resolves a stream.
     fn with_session() -> (Router, Arc<Session>) {
         let config = Config::from_env(|k| (k == "JADE_PASSWORD").then(|| "pw".to_string())).unwrap();
-        let state = Arc::new(AppState::with_sources(config, Sources::new(vec![Arc::new(never(""))])));
+        let state = Arc::new(AppState::with_sources(config, Sources::new(vec![Arc::new(never(""))]), apple()));
         let session = state.sessions.create(1);
         session.attach();
         (router(state), session)
@@ -751,6 +773,16 @@ mod tests {
         let (_, player) = send(&router, "PATCH", &path, body).await;
         assert_eq!(player["nextTrack"]["encoded"], encoded());
         assert_eq!(player["nextTrack"]["userData"], json!({}));
+    }
+
+    #[tokio::test]
+    async fn the_bitrate_follows_the_channel_but_never_below_the_default() {
+        let (router, session) = with_session();
+        let path = format!("/v4/sessions/{}/players/7", session.id());
+        for (channel, used) in [(384_000, 384_000), (64_000, 256_000), (999_000, 384_000)] {
+            let (status, player) = send(&router, "PATCH", &path, json!({"bitrate": channel})).await;
+            assert_eq!((status, &player["bitrate"]), (StatusCode::OK, &json!(used)));
+        }
     }
 
     #[tokio::test]

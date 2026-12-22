@@ -7,7 +7,7 @@ Each line holds the UTC time, the level, the component, a message and `key=value
 ```
 07:14:13.917  INFO  rest       loaded  kind=search tracks=10 ms=553 identifier="scsearch:lofi beats"
 07:14:15.413  INFO  player     audio started  guild=7 start_ms=412 resolve_ms=238 open_ms=150 codec=opus hz=48000 channels=2 kbps=131 ping_ms=24 source=applemusic
-07:17:48.990  INFO  player     track ended  guild=7 reason=finished played=3:33 of=3:33 underrun_ms=0 decode_speed=212x title="Never Gonna Give You Up"
+07:17:48.990  INFO  player     track ended  guild=7 reason=finished played=3:20 of=3:20 underrun_ms=0 decode_speed=212x title="Blinding Lights"
 07:18:13.661  INFO  metrics    stats  players=3 playing=2 ping_ms=26 max_ping_ms=31 cpu=1.9% machine=0.8% busiest_core=4.7% cores=12 threads=22 memory=41.2MB frames_per_min=6000 nulled_per_min=0 encoded_per_min=0 uptime=2h03m
 ```
 

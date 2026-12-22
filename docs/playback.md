@@ -16,13 +16,14 @@ Changes are blended in over 100 ms. Some behave differently from Lavalink on pur
 
 ## Crossfade and gapless playback
 
-`PATCH /v4/sessions/{session}/players/{guild}` accepts two extra fields. Without them jade
+`PATCH /v4/sessions/{session}/players/{guild}` accepts three extra fields. Without them jade
 behaves as Lavalink does. `/v4/info` includes `"crossfade": true` so that clients can detect
 support.
 
 | Field | Description |
 |---|---|
 | `crossfadeMs` | 0 to 15000, default 0. Kept on the player. |
+| `bitrate` | Bitrate of the voice channel in bit/s. Audio jade encodes itself uses it, from 256000 (the default) to 384000. |
 | `nextTrack` | `{"encoded": "...", "userData": {...}}`, the track to start when the current one ends. `{"encoded": null}` clears it. |
 
 When a new `track` arrives while another is playing and `crossfadeMs` is above 0, the old
@@ -57,8 +58,8 @@ most YouTube audio, and so most Spotify and Apple Music tracks. jade encodes onl
 - players with filters on or a volume other than 100,
 - sources in another format, such as MP3, AAC or FLAC.
 
-Encoded audio is 256 kbps with the encoder at its highest effort. `encoded_per_min` in the
-stats line shows how many frames were encoded.
+Encoded audio is 256 kbps, or the `bitrate` of the player, with the encoder at its highest
+effort. `encoded_per_min` in the stats line shows how many frames were encoded.
 
 ## End time
 
@@ -75,3 +76,8 @@ there. A crossfade is placed so that it finishes at the end time.
 Both answer with the LavaLyrics object, or 204 when nothing was found. Lyrics come from
 [LRCLIB](https://lrclib.net), which receives the title and artist of the track. It is contacted
 only when one of these routes is called.
+
+## Motion covers
+
+`GET /v4/motion?title={title}&artist={artist}` returns `{"url": "..."}` with the looping square
+video Apple Music shows for some albums, an MP4, or 204 when there is none.

@@ -835,7 +835,7 @@ mod tests {
     #[tokio::test]
     async fn a_search_asks_innertube_once_and_then_answers_from_the_cache() {
         let (youtube, log) = innertube("search.json").await;
-        let LoadResult::Search(tracks) = youtube.load("ytsearch:never gonna give you up").await.unwrap() else {
+        let LoadResult::Search(tracks) = youtube.load("ytsearch:blinding lights").await.unwrap() else {
             panic!("not a search result")
         };
         assert!(tracks.len() >= 5);
@@ -843,11 +843,11 @@ mod tests {
             let log = log.lock().unwrap();
             let (route, body) = &log[0];
             assert_eq!(*route, "search");
-            assert_eq!(body["query"], "never gonna give you up");
+            assert_eq!(body["query"], "blinding lights");
             assert_eq!(body["context"]["client"]["clientName"], "ANDROID_VR");
             assert_eq!(body["params"], "EgIQAfABAQ==");
         }
-        assert_eq!(youtube.load("ytsearch:never gonna give you up").await, Some(LoadResult::Search(tracks)));
+        assert_eq!(youtube.load("ytsearch:blinding lights").await, Some(LoadResult::Search(tracks)));
         assert_eq!(log.lock().unwrap().len(), 1);
         youtube.load("ytsearch:something else").await;
         assert_eq!(log.lock().unwrap().len(), 2);
@@ -859,7 +859,7 @@ mod tests {
         let Some(LoadResult::Search(tracks)) = youtube.load("ytsearch:like a virgin fakemink").await else {
             panic!("not a search result")
         };
-        assert_eq!(tracks[0].info.identifier, "lYBUbBu4W08");
+        assert_eq!(tracks[0].info.identifier, "J7p4bzqLvCw");
         let asked = || log.lock().unwrap().iter().map(|(route, _)| *route).collect::<Vec<_>>();
         assert_eq!(asked(), ["search", "music"]);
         assert_eq!(log.lock().unwrap()[1].1["query"], "like a virgin fakemink");
@@ -870,10 +870,10 @@ mod tests {
     #[tokio::test]
     async fn a_music_search_goes_to_youtube_music() {
         let (youtube, log) = innertube("search.json").await;
-        let LoadResult::Search(tracks) = youtube.load("ytmsearch:rick").await.unwrap() else {
+        let LoadResult::Search(tracks) = youtube.load("ytmsearch:weeknd").await.unwrap() else {
             panic!("not a search result")
         };
-        assert_eq!(tracks[0].info.identifier, "lYBUbBu4W08");
+        assert_eq!(tracks[0].info.identifier, "J7p4bzqLvCw");
         let log = log.lock().unwrap();
         assert_eq!(log[0].0, "music");
         assert_eq!(log[0].1["context"]["client"]["clientName"], "WEB_REMIX");
@@ -882,13 +882,13 @@ mod tests {
     #[tokio::test]
     async fn a_video_link_is_one_track() {
         let (youtube, log) = innertube("search.json").await;
-        let LoadResult::Track(track) = youtube.load("https://youtu.be/dQw4w9WgXcQ").await.unwrap() else {
+        let LoadResult::Track(track) = youtube.load("https://youtu.be/4NRXx6U8ABQ").await.unwrap() else {
             panic!("not a track")
         };
         // the fake always answers with this video
         assert_eq!(track.info.identifier, "kJQP7kiw5Fk");
         let log = log.lock().unwrap();
-        assert_eq!(log[0].1["videoId"], "dQw4w9WgXcQ");
+        assert_eq!(log[0].1["videoId"], "4NRXx6U8ABQ");
         assert_eq!(log[0].1["context"]["client"]["clientName"], "VISIONOS");
     }
 
@@ -896,7 +896,7 @@ mod tests {
     async fn a_playlist_follows_continuations_up_to_the_page_limit() {
         // the fake never runs out of pages, so only the limit stops this
         let (youtube, log) = innertube("search.json").await;
-        let link = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLMC9KNkIncKtPzgY-5rmhvj7fax8fdxoj";
+        let link = "https://www.youtube.com/watch?v=4NRXx6U8ABQ&list=PLMC9KNkIncKtPzgY-5rmhvj7fax8fdxoj";
         let LoadResult::Playlist { name, selected, tracks, .. } = youtube.load(link).await.unwrap() else {
             panic!("not a playlist")
         };
@@ -922,28 +922,28 @@ mod tests {
     async fn a_mix_link_loads_the_mix_youtube_makes_for_that_video() {
         let (youtube, log) = innertube("search.json").await;
         for site in ["www", "music"] {
-            let link = format!("https://{site}.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ");
+            let link = format!("https://{site}.youtube.com/watch?v=4NRXx6U8ABQ&list=RD4NRXx6U8ABQ");
             let Some(LoadResult::Playlist { name, selected, tracks, .. }) = youtube.load(&link).await else {
                 panic!("{site}: not a playlist")
             };
-            assert!(name.starts_with("Mix - Rick Astley"), "{name}");
+            assert!(name.starts_with("Mix - The Weeknd"), "{name}");
             assert_eq!(tracks.len(), 25);
-            assert_eq!((selected, tracks[0].info.identifier.as_str()), (0, "dQw4w9WgXcQ"));
-            assert_eq!((tracks[0].info.author.as_str(), tracks[0].info.is_stream), ("Rick Astley", false));
+            assert_eq!((selected, tracks[0].info.identifier.as_str()), (0, "4NRXx6U8ABQ"));
+            assert_eq!((tracks[0].info.author.as_str(), tracks[0].info.is_stream), ("The Weeknd", false));
             assert!(tracks.iter().all(|track| track.info.length > 60_000 && track.info.length < 3_600_000));
         }
         let log = log.lock().unwrap();
         let (route, body) = &log[0];
         assert_eq!(
             (*route, &body["videoId"], &body["playlistId"]),
-            ("next", &json!("dQw4w9WgXcQ"), &json!("RDdQw4w9WgXcQ"))
+            ("next", &json!("4NRXx6U8ABQ"), &json!("RD4NRXx6U8ABQ"))
         );
     }
 
     #[tokio::test]
     async fn a_video_youtube_makes_no_mix_for_is_loaded_alone() {
         let (youtube, _) = innertube("search.json").await;
-        let link = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDxxxxxxxxxxx";
+        let link = "https://www.youtube.com/watch?v=4NRXx6U8ABQ&list=RDxxxxxxxxxxx";
         assert!(matches!(youtube.load(link).await, Some(LoadResult::Track(_))));
     }
 
@@ -1397,9 +1397,9 @@ mod tests {
         let tracks = parse_search(&fixture("search.json")).unwrap();
         assert!(tracks.len() >= 5, "{} tracks", tracks.len());
         well_formed(&tracks);
-        assert!(tracks[0].info.title.contains("Never Gonna Give You Up"));
-        assert_eq!(tracks[0].info.author, "Rick Astley");
-        assert_eq!(tracks[0].info.length, 214_000);
+        assert!(tracks[0].info.title.contains("Blinding Lights"));
+        assert_eq!(tracks[0].info.author, "The Weeknd");
+        assert_eq!(tracks[0].info.length, 263_000);
     }
 
     #[test]
@@ -1408,8 +1408,8 @@ mod tests {
         assert!(tracks.len() >= 5, "{} tracks", tracks.len());
         well_formed(&tracks);
         let first = &tracks[0].info;
-        assert_eq!((first.title.as_str(), first.author.as_str()), ("Never Gonna Give You Up", "Rick Astley"));
-        assert_eq!((first.identifier.as_str(), first.length), ("lYBUbBu4W08", 214_000));
+        assert_eq!((first.title.as_str(), first.author.as_str()), ("Blinding Lights", "The Weeknd"));
+        assert_eq!((first.identifier.as_str(), first.length), ("J7p4bzqLvCw", 202_000));
     }
 
     #[test]
@@ -1507,25 +1507,25 @@ mod tests {
         let video = |id: &str| Some(Video(id.to_string()));
         assert_eq!(classify("ytsearch:lo fi"), Some(Search("lo fi".into())));
         assert_eq!(classify("ytmsearch:lo fi"), Some(MusicSearch("lo fi".into())));
-        assert_eq!(classify("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), video("dQw4w9WgXcQ"));
-        assert_eq!(classify("https://youtube.com/watch?v=dQw4w9WgXcQ&t=10s"), video("dQw4w9WgXcQ"));
-        assert_eq!(classify("https://m.youtube.com/watch?v=dQw4w9WgXcQ"), video("dQw4w9WgXcQ"));
-        assert_eq!(classify("https://music.youtube.com/watch?v=dQw4w9WgXcQ"), video("dQw4w9WgXcQ"));
-        assert_eq!(classify("https://youtu.be/dQw4w9WgXcQ?si=abc"), video("dQw4w9WgXcQ"));
-        assert_eq!(classify("https://www.youtube.com/shorts/dQw4w9WgXcQ"), video("dQw4w9WgXcQ"));
-        assert_eq!(classify("https://www.youtube.com/live/dQw4w9WgXcQ"), video("dQw4w9WgXcQ"));
-        assert_eq!(classify("https://www.youtube.com/embed/dQw4w9WgXcQ"), video("dQw4w9WgXcQ"));
+        assert_eq!(classify("https://www.youtube.com/watch?v=4NRXx6U8ABQ"), video("4NRXx6U8ABQ"));
+        assert_eq!(classify("https://youtube.com/watch?v=4NRXx6U8ABQ&t=10s"), video("4NRXx6U8ABQ"));
+        assert_eq!(classify("https://m.youtube.com/watch?v=4NRXx6U8ABQ"), video("4NRXx6U8ABQ"));
+        assert_eq!(classify("https://music.youtube.com/watch?v=4NRXx6U8ABQ"), video("4NRXx6U8ABQ"));
+        assert_eq!(classify("https://youtu.be/4NRXx6U8ABQ?si=abc"), video("4NRXx6U8ABQ"));
+        assert_eq!(classify("https://www.youtube.com/shorts/4NRXx6U8ABQ"), video("4NRXx6U8ABQ"));
+        assert_eq!(classify("https://www.youtube.com/live/4NRXx6U8ABQ"), video("4NRXx6U8ABQ"));
+        assert_eq!(classify("https://www.youtube.com/embed/4NRXx6U8ABQ"), video("4NRXx6U8ABQ"));
         assert_eq!(
             classify("https://www.youtube.com/playlist?list=PLabc123"),
             Some(Playlist { id: "PLabc123".into(), selected: None })
         );
         assert_eq!(
-            classify("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLabc123"),
-            Some(Playlist { id: "PLabc123".into(), selected: Some("dQw4w9WgXcQ".into()) })
+            classify("https://www.youtube.com/watch?v=4NRXx6U8ABQ&list=PLabc123"),
+            Some(Playlist { id: "PLabc123".into(), selected: Some("4NRXx6U8ABQ".into()) })
         );
         assert_eq!(
-            classify("https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=RDAMVMdQw4w9WgXcQ"),
-            Some(Mix { id: "RDAMVMdQw4w9WgXcQ".into(), video: "dQw4w9WgXcQ".into() })
+            classify("https://music.youtube.com/watch?v=4NRXx6U8ABQ&list=RDAMVM4NRXx6U8ABQ"),
+            Some(Mix { id: "RDAMVM4NRXx6U8ABQ".into(), video: "4NRXx6U8ABQ".into() })
         );
     }
 
@@ -1534,11 +1534,11 @@ mod tests {
         for other in [
             "lo fi",
             "scsearch:lo fi",
-            "https://example.com/watch?v=dQw4w9WgXcQ",
-            "https://notyoutube.com/watch?v=dQw4w9WgXcQ",
+            "https://example.com/watch?v=4NRXx6U8ABQ",
+            "https://notyoutube.com/watch?v=4NRXx6U8ABQ",
             "https://www.youtube.com/watch",
             "https://www.youtube.com/watch?v=short",
-            "https://www.youtube.com/watch?v=dQw4w9WgXcQ/../x",
+            "https://www.youtube.com/watch?v=4NRXx6U8ABQ/../x",
             "https://www.youtube.com/@channel",
             "https://youtu.be/",
             "",

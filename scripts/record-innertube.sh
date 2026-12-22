@@ -17,10 +17,10 @@ post() { # url, body, extra curl args...
   curl -sS --compressed -X POST "$url" -H 'Content-Type: application/json' "$@" -d "$body"
 }
 
-post "$API/search?prettyPrint=false" "{\"context\":$VR,\"query\":\"never gonna give you up\",\"params\":\"EgIQAfABAQ==\"}" \
+post "$API/search?prettyPrint=false" "{\"context\":$VR,\"query\":\"blinding lights\",\"params\":\"EgIQAfABAQ==\"}" \
   -A "$VR_UA" > "$out/search.json"
 post "https://music.youtube.com/youtubei/v1/search?prettyPrint=false" \
-  "{\"context\":$REMIX,\"query\":\"never gonna give you up\",\"params\":\"Eg-KAQwIARAAGAAgACgAMABqChADEAQQCRAFEAo=\"}" \
+  "{\"context\":$REMIX,\"query\":\"blinding lights\",\"params\":\"Eg-KAQwIARAAGAAgACgAMABqChADEAQQCRAFEAo=\"}" \
   -H 'Referer: music.youtube.com' > "$out/music-search.json"
 post "$API/browse?prettyPrint=false" "{\"context\":$VR,\"browseId\":\"VL${PLAYLIST:-PLMC9KNkIncKtPzgY-5rmhvj7fax8fdxoj}\"}" \
   -A "$VR_UA" > "$out/playlist.json"
@@ -28,7 +28,7 @@ post "$API/browse?prettyPrint=false" "{\"context\":$VR,\"browseId\":\"VL${PLAYLI
 token=$(python3 -c 'import json,re,sys; print(re.search(r"\"continuation\":\"([^\"]+)\"", open(sys.argv[1]).read()).group(1))' "$out/playlist.json")
 post "$API/browse?prettyPrint=false" "{\"context\":$VR,\"continuation\":\"$token\"}" -A "$VR_UA" > "$out/playlist-next.json"
 # The player response holds stream URLs that carry this machine's IP address: blank it.
-post "$API/player?prettyPrint=false" "{\"context\":$VR,\"videoId\":\"dQw4w9WgXcQ\",\"contentCheckOk\":true,\"racyCheckOk\":true}" \
+post "$API/player?prettyPrint=false" "{\"context\":$VR,\"videoId\":\"4NRXx6U8ABQ\",\"contentCheckOk\":true,\"racyCheckOk\":true}" \
   -A "$VR_UA" | sed -E 's/([?&]|\\u0026)ip=[0-9a-fA-F.:%]+/\1ip=0.0.0.0/g' > "$out/player.json"
 
 # Swap the visitor token YouTube gave us for a dummy.

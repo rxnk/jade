@@ -3,39 +3,39 @@
   "singleColumnWatchNextResults": {
    "playlist": {
     "playlist": {
-     "title": "Mix - Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
-     "playlistId": "RDdQw4w9WgXcQ",
+     "title": "Mix - The Weeknd - Blinding Lights (Official Video)",
+     "playlistId": "RD4NRXx6U8ABQ",
      "currentIndex": 0,
      "isInfinite": true,
      "contents": [
       {
        "playlistPanelVideoRenderer": {
-        "videoId": "dQw4w9WgXcQ",
+        "videoId": "4NRXx6U8ABQ",
         "title": {
          "runs": [
           {
-           "text": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)"
+           "text": "The Weeknd - Blinding Lights (Official Video)"
           }
          ]
         },
         "longBylineText": {
          "runs": [
           {
-           "text": "Rick Astley"
+           "text": "The Weeknd"
           }
          ]
         },
         "shortBylineText": {
          "runs": [
           {
-           "text": "Rick Astley"
+           "text": "The Weeknd"
           }
          ]
         },
         "lengthText": {
          "runs": [
           {
-           "text": "3:34"
+           "text": "4:23"
           }
          ]
         },
@@ -146,25 +146,25 @@
       },
       {
        "playlistPanelVideoRenderer": {
-        "videoId": "yPYZpwSpKmA",
+        "videoId": "XXYlFuWEuKI",
         "title": {
          "runs": [
           {
-           "text": "Rick Astley - Together Forever (Official Video) [4K Remaster]"
+           "text": "The Weeknd - Save Your Tears (Official Music Video)"
           }
          ]
         },
         "longBylineText": {
          "runs": [
           {
-           "text": "Rick Astley"
+           "text": "The Weeknd"
           }
          ]
         },
         "shortBylineText": {
          "runs": [
           {
-           "text": "Rick Astley"
+           "text": "The Weeknd"
           }
          ]
         },
