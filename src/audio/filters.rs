@@ -2,10 +2,11 @@
 //!
 //! Same settings and defaults, but not always the same maths. lavadsp's karaoke disappears on a
 //! mono speaker, its rotation mutes one ear and its tremolo flips the wave, so those are done
-//! differently here.
+//! differently here. `pluginFilters` adds three of jade's own: tone, muffle and reverb.
 
-use std::f64::consts::{FRAC_1_SQRT_2, FRAC_PI_2, SQRT_2, TAU};
+use std::f64::consts::{FRAC_1_SQRT_2, FRAC_PI_2, TAU};
 
+use realfft::{RealFftPlanner, num_complex::Complex};
 use rubato::{
     Resampler, SincFixedOut, SincInterpolationParameters, SincInterpolationType, WindowFunction, calculate_cutoff,
 };
@@ -15,7 +16,7 @@ use serde_json::Value;
 use super::{FRAME_LEN, Frame, SAMPLE_RATE};
 
 /// In the order of `/v4/info`.
-pub const NAMES: [&str; 10] = [
+pub const NAMES: [&str; 13] = [
     "volume",
     "equalizer",
     "karaoke",
@@ -26,6 +27,9 @@ pub const NAMES: [&str; 10] = [
     "rotation",
     "channelMix",
     "lowPass",
+    "tone",
+    "muffle",
+    "reverb",
 ];
 
 const RATE: f64 = SAMPLE_RATE as f64;
@@ -59,6 +63,20 @@ pub struct Filters {
     channel_mix: Option<ChannelMix>,
     #[serde(deserialize_with = "unless_empty")]
     low_pass: Option<LowPass>,
+    #[serde(deserialize_with = "unless_empty")]
+    plugin_filters: Option<Extras>,
+}
+
+/// Where Lavalink has clients put filters it doesn't have itself.
+#[derive(Debug, Clone, Default, PartialEq, Deserialize)]
+#[serde(default)]
+struct Extras {
+    #[serde(deserialize_with = "unless_empty")]
+    tone: Option<Tone>,
+    #[serde(deserialize_with = "unless_empty")]
+    muffle: Option<Muffle>,
+    #[serde(deserialize_with = "unless_empty")]
+    reverb: Option<Reverb>,
 }
 
 /// `{}` means the filter isn't set, even though its defaults would be audible.
@@ -99,6 +117,9 @@ settings!(Wobble { frequency: 2.0, depth: 0.5 });
 settings!(Rotation { rotation_hz: 0.0 });
 settings!(LowPass { smoothing: 20.0 });
 settings!(ChannelMix { left_to_left: 1.0, left_to_right: 0.0, right_to_left: 0.0, right_to_right: 1.0 });
+settings!(Tone { bass: 0.0, treble: 0.0 });
+settings!(Muffle { cutoff: 500.0 });
+settings!(Reverb { mix: 0.25, seconds: 2.0, damping: 6000.0 });
 settings!(Distortion {
     sin_offset: 0.0,
     sin_scale: 1.0,
@@ -158,13 +179,18 @@ impl Chain {
         }
         before.extend(filters.equalizer.as_deref().and_then(equalizer));
         before.extend(filters.karaoke.as_ref().map(karaoke));
+        let extras = filters.plugin_filters.clone().unwrap_or_default();
+        before.extend(extras.tone.filter(|tone| *tone != Tone::default()).as_ref().map(tone));
         let timescale = filters.timescale.as_ref().map(Timescale::bounded).filter(|factors| *factors != [1.0; 3]);
         after.extend(filters.tremolo.as_ref().filter(|tremolo| tremolo.depth > 0.0).map(tremolo));
         after.extend(filters.vibrato.as_ref().filter(|vibrato| vibrato.depth > 0.0).map(vibrato));
         after.extend(filters.distortion.as_ref().filter(|set| **set != Distortion::default()).map(distortion));
+        after.extend(extras.muffle.as_ref().map(muffle));
         after.extend(filters.rotation.as_ref().filter(|rotation| rotation.rotation_hz != 0.0).map(rotation));
         after.extend(filters.channel_mix.as_ref().filter(|mix| **mix != ChannelMix::default()).map(channel_mix));
         after.extend(filters.low_pass.as_ref().filter(|low_pass| low_pass.smoothing > 1.0).map(low_pass));
+        // last, so the room itself is neither slowed down nor spun around
+        after.extend(extras.reverb.filter(|reverb| reverb.mix > 0.0).as_ref().map(reverb));
         Chain { before, timescale: timescale.map(Stretcher::new), after, ready: Vec::new() }
     }
 
@@ -245,6 +271,21 @@ impl Biquad {
         Biquad::new([(1.0 - cos) / 2.0, 1.0 - cos, (1.0 - cos) / 2.0], [1.0 + alpha, -2.0 * cos, 1.0 - alpha])
     }
 
+    /// Raises everything below `hz`, or above it if `top`, by `gain` dB.
+    fn shelf(hz: f64, gain: f64, top: bool) -> Biquad {
+        const SLOPE: f64 = 0.8;
+        let (sin, cos) = (TAU * hz / RATE).sin_cos();
+        // a high shelf is a low one mirrored
+        let side = if top { -1.0 } else { 1.0 };
+        let (a, cos) = (10f64.powf(gain / 40.0), cos * side);
+        let bend = sin * a.sqrt() * ((a + 1.0 / a) * (1.0 / SLOPE - 1.0) + 2.0).sqrt();
+        let (up, down) = (a + 1.0, a - 1.0);
+        Biquad::new(
+            [a * (up - down * cos + bend), side * 2.0 * a * (down - up * cos), a * (up - down * cos - bend)],
+            [up + down * cos + bend, side * -2.0 * (down + up * cos), up + down * cos - bend],
+        )
+    }
+
     fn run(&mut self, x: f64) -> f64 {
         let y = self.b[0] * x + self.held[0];
         self.held[0] = self.b[1] * x - self.a[0] * y + self.held[1];
@@ -298,44 +339,169 @@ fn equalizer(bands: &[Band]) -> Option<Effect> {
     }))
 }
 
-/// The two sets of coefficients end up 90 degrees apart from 20 Hz to 20 kHz, with flat loudness.
-struct AllPass([(f64, [f64; 2], [f64; 2]); 4]);
-/// Coefficients by Olli Niemitalo. The first one needs an extra sample of delay.
-const QUARTER: ([f64; 4], [f64; 4]) = (
-    [0.6923878, 0.9360654322959, 0.9882295226860, 0.9987488452737],
-    [0.4021921162426, 0.8561710882420, 0.9722909545651, 0.9952884791278],
-);
+/// Bass and treble shelves. What a shelf adds is bent softly near full scale: a loud kick gets less
+/// of the boost and a little warmth, instead of making the limiter pull the whole track down.
+fn tone(set: &Tone) -> Effect {
+    const BASS_HZ: f64 = 105.0;
+    const TREBLE_HZ: f64 = 6500.0;
+    const MOST: f64 = 0.8;
+    let (bass, treble) = (set.bass.clamp(-24.0, 15.0), set.treble.clamp(-24.0, 15.0));
+    let mut shelves = [[Biquad::shelf(BASS_HZ, bass, false), Biquad::shelf(TREBLE_HZ, treble, true)]; 2];
+    let room = 10f64.powf(-0.5 * bass.max(treble).max(0.0) / 20.0);
+    Box::new(move |mut pair| {
+        for (sample, shelves) in pair.iter_mut().zip(&mut shelves) {
+            let x = f64::from(*sample);
+            let added: f64 = shelves.iter_mut().map(|shelf| MOST * ((shelf.run(x) - x) / MOST).tanh()).sum();
+            *sample = ((x + added) * room) as f32;
+        }
+        pair
+    })
+}
 
-impl AllPass {
-    fn new(taps: [f64; 4]) -> AllPass {
-        AllPass(taps.map(|tap| (tap * tap, [0.0; 2], [0.0; 2])))
+/// Heard through a wall: steep low-pass, mostly mono, and a trace of the rest past the door.
+fn muffle(set: &Muffle) -> Effect {
+    const WIDTH: f64 = 0.35;
+    const LEAK: f64 = 0.03;
+    let mut wall = [[Biquad::low_pass(set.cutoff.clamp(60.0, 18_000.0)); 2]; 2];
+    Box::new(move |[l, r]| {
+        let (l, r) = (f64::from(l), f64::from(r));
+        let (mid, side) = ((l + r) / 2.0, (l - r) / 2.0 * WIDTH);
+        let through = |wall: &mut [Biquad; 2], x: f64| wall.iter_mut().fold(x, |x, filter| filter.run(x)) + x * LEAK;
+        let [left, right] = &mut wall;
+        [through(left, mid + side) as f32, through(right, mid - side) as f32]
+    })
+}
+
+/// A delay line that always holds the last `len` values.
+struct Delay(Vec<f32>, usize);
+
+impl Delay {
+    fn new(len: f64) -> Delay {
+        Delay(vec![0.0; (len as usize).max(1)], 0)
     }
 
-    fn run(&mut self, x: f64) -> f64 {
-        self.0.iter_mut().fold(x, |x, (tap, xs, ys)| {
-            let y = *tap * (x + ys[1]) - xs[1];
-            (*xs, *ys) = ([x, xs[0]], [y, ys[0]]);
-            y
-        })
+    /// The oldest value, replaced by the newest.
+    fn swap(&mut self, x: f32) -> f32 {
+        let old = std::mem::replace(&mut self.0[self.1], x);
+        self.1 = (self.1 + 1) % self.0.len();
+        old
+    }
+
+    /// `back` samples ago.
+    fn at(&self, back: f32) -> f32 {
+        let (whole, part) = (back as usize, back.fract());
+        let sample = |back: usize| self.0[(self.1 + self.0.len() - back) % self.0.len()];
+        sample(whole) + (sample(whole + 1) - sample(whole)) * part
+    }
+
+    /// Schroeder all-pass, smears a click into a burst.
+    fn smear(&mut self, x: f32, amount: f32) -> f32 {
+        let old = self.0[self.1];
+        let kept = x - old * amount;
+        self.swap(kept);
+        old + kept * amount
     }
 }
 
-/// Removes the centre (vocals) and puts the bass back. Plain L-R leaves the two sides inverted,
-/// which cancels out in mono, so they're set 90 degrees apart instead.
+/// Eight delay lines that feed each other. Their lengths drift slowly, or the tail would ring like
+/// metal. Shorter reverbs are also smaller rooms.
+fn reverb(set: &Reverb) -> Effect {
+    /// Samples, all prime so that echoes don't pile up.
+    const LINES: [f64; 8] = [1427.0, 1783.0, 1973.0, 2099.0, 2557.0, 2879.0, 3251.0, 3803.0];
+    const SMEARS: [(f64, f32); 4] = [(155.0, 0.75), (116.0, 0.75), (413.0, 0.625), (302.0, 0.625)];
+    const DRIFT: f32 = 9.0;
+    /// Bass in the room only makes mud.
+    const FLOOR_HZ: f64 = 110.0;
+
+    let part = |hz: f64| (1.0 - (-TAU * hz / RATE).exp()) as f32;
+    let seconds = set.seconds.clamp(0.2, 10.0);
+    let size = (seconds / 2.0).clamp(0.35, 1.2);
+    let (wet, dry) = (set.mix.clamp(0.0, 1.0) * FRAC_PI_2).sin_cos();
+    let (floor, damping) = (part(FLOOR_HZ), part(set.damping.clamp(500.0, 20_000.0)));
+    // down 60 dB after `seconds`
+    let fades = LINES.map(|line| 10f64.powf(-3.0 * line * size / RATE / seconds) as f32);
+    // as loud as what went in
+    let kept = fades.iter().map(|fade| fade * fade).sum::<f32>() / 8.0;
+    let level = wet as f32 * ((1.0 - kept) * 1.6).sqrt();
+
+    let mut lines = LINES.map(|line| Delay::new(line * size + f64::from(DRIFT) + 2.0));
+    let mut smears: [[Delay; 4]; 2] =
+        [0.0, 23.0].map(|more| SMEARS.map(|(line, _)| Delay::new((line + more) * size.min(1.0))));
+    let mut ahead = [0; 2].map(|_| Delay::new(0.018 * RATE * size));
+    let (mut lows, mut dull, mut turn) = ([0.0f32; 2], [0.0f32; 8], 0.0f64);
+    Box::new(move |pair| {
+        let fed: Pair = std::array::from_fn(|channel| {
+            lows[channel] += (pair[channel] - lows[channel]) * floor;
+            let x = ahead[channel].swap(pair[channel] - lows[channel]);
+            smears[channel].iter_mut().zip(SMEARS).fold(x, |x, (smear, (_, amount))| smear.smear(x, amount))
+        });
+        turn = (turn + 0.7 / RATE).fract();
+        let (sin, cos) = (turn * TAU).sin_cos();
+        let drift = [sin, cos, -sin, -cos].map(|x| (x as f32 + 1.0) / 2.0 * DRIFT);
+        for (n, line) in lines.iter().enumerate() {
+            let heard = line.at((LINES[n] * size) as f32 + drift[n % 4]);
+            dull[n] += (heard - dull[n]) * damping;
+        }
+        let back: [f32; 8] = std::array::from_fn(|n| dull[n] * fades[n]);
+        let shared = back.iter().sum::<f32>() / 4.0;
+        for (n, line) in lines.iter_mut().enumerate() {
+            line.swap(fed[n % 2] + back[n] - shared);
+        }
+        let ear = |n: usize| (dull[n] - dull[n + 2] + dull[n + 4] - dull[n + 6]) / 2.0;
+        std::array::from_fn(|channel| pair[channel] * dry as f32 + ear(channel) * level)
+    })
+}
+
+/// Takes out what both sides share (vocals) and keeps the bass. Done per frequency, so instruments
+/// on the sides stay in stereo and nothing cancels out in mono. 85 ms late.
 fn karaoke(set: &Karaoke) -> Effect {
+    const SIZE: usize = 4096;
+    const HOP: usize = SIZE / 4;
     let (level, mono) = (set.level.clamp(0.0, 1.0), set.mono_level.clamp(0.0, 1.0));
-    let bass = Biquad::low_pass((set.filter_band - set.filter_width / 2.0).clamp(20.0, 1000.0));
-    let mut bass = [bass; 2];
-    let (mut middle, mut left, mut right) = (AllPass::new(QUARTER.0), AllPass::new(QUARTER.0), AllPass::new(QUARTER.1));
-    let mut late = [0.0; 2];
-    Box::new(move |[l, r]| {
-        let (l, r) = (f64::from(l), f64::from(r));
-        let (mid, side) = ((l + r) / 2.0, (l - r) / 2.0 * (1.0 + level));
-        let low = bass.iter_mut().fold(mid, |x, filter| filter.run(x)) * mono * level;
-        let right = right.run(side);
-        let now = [middle.run(mid * (1.0 - level) + low), left.run(side)];
-        let [mid, left] = std::mem::replace(&mut late, now);
-        [(mid + left) as f32, (mid - right) as f32]
+    let width = set.filter_width.max(1.0);
+    // how much of the middle goes at each frequency
+    let taken: Vec<f32> = (0..=SIZE / 2)
+        .map(|bin| {
+            let above = ((bin as f64 * RATE / SIZE as f64 - set.filter_band) / width + 0.5).clamp(0.0, 1.0);
+            (level * (1.0 - mono * (1.0 - above))) as f32
+        })
+        .collect();
+    let mut planner = RealFftPlanner::<f32>::new();
+    let (forward, inverse) = (planner.plan_fft_forward(SIZE), planner.plan_fft_inverse(SIZE));
+    let window: Vec<f32> = (0..SIZE).map(|n| (n as f64 / SIZE as f64 * TAU / 2.0).sin() as f32).collect();
+    let mut spectra = [0; 2].map(|_| forward.make_output_vec());
+    let mut wave = forward.make_input_vec();
+    let mut heard = [[0.0f32; 2]; SIZE];
+    let mut ready = [[0.0f32; 2]; SIZE];
+    let mut at = 0;
+    Box::new(move |pair| {
+        let out = std::mem::take(&mut ready[at]);
+        heard[at] = pair;
+        at = (at + 1) % SIZE;
+        if at % HOP != 0 {
+            return out;
+        }
+        for (channel, spectrum) in spectra.iter_mut().enumerate() {
+            for (n, x) in wave.iter_mut().enumerate() {
+                *x = heard[(at + n) % SIZE][channel] * window[n];
+            }
+            // only fails if the lengths don't match
+            let _ = forward.process(&mut wave, spectrum);
+        }
+        let [left, right] = &mut spectra;
+        for ((l, r), taken) in left.iter_mut().zip(right.iter_mut()).zip(&taken) {
+            // the largest shared part that leaves the two sides unrelated
+            let (sum, apart) = (*l + *r, (*l - *r).norm());
+            let middle: Complex<f32> = sum * (0.5 * (1.0 - apart / (sum.norm() + 1e-9)).max(0.0) * taken);
+            (*l, *r) = (*l - middle, *r - middle);
+        }
+        for (channel, spectrum) in spectra.iter_mut().enumerate() {
+            let _ = inverse.process(spectrum, &mut wave);
+            for (n, x) in wave.iter().enumerate() {
+                ready[(at + n) % SIZE][channel] += x * window[n] / (2 * SIZE) as f32;
+            }
+        }
+        out
     })
 }
 
@@ -397,16 +563,32 @@ fn distortion(set: &Distortion) -> Effect {
     })
 }
 
-/// Pans around without ever muting an ear, at constant overall loudness.
+/// Circles the head the way ears tell direction: the far ear hears it later, quieter and duller, and
+/// it's duller behind you. Bass stays put.
 fn rotation(set: &Rotation) -> Effect {
-    /// How far it pans, and how much each ear hears of the other side.
-    const REACH: f64 = 0.85;
+    /// How much each ear hears of the other side, or one half of the song would leave with it.
     const SHARED: f32 = 0.25;
-    let mut wave = sine(set.rotation_hz.clamp(-100.0, 100.0));
-    Box::new(move |[l, r]| {
-        let (right, left) = ((0.5 + 0.5 * REACH * wave()) * FRAC_PI_2).sin_cos();
-        let near = |own: f32, other: f32| own * (1.0 - SHARED) + other * SHARED;
-        [near(l, r) * (left * SQRT_2) as f32, near(r, l) * (right * SQRT_2) as f32]
+    /// 0.66 ms, once around half a head.
+    const HEAD: f32 = 32.0;
+    let mut turn = 0.0f64;
+    let step = set.rotation_hz.clamp(-100.0, 100.0) / RATE;
+    let mut bass = [Biquad::low_pass(140.0); 2];
+    let mut held = [0; 2].map(|_| Delay::new(f64::from(HEAD) + 4.0));
+    let (mut dull, soft) = ([0.0f32; 2], (1.0 - (-TAU * 1400.0 / RATE).exp()) as f32);
+    Box::new(move |pair| {
+        let (side, front) = (turn * TAU).sin_cos();
+        turn = (turn + step).rem_euclid(1.0);
+        std::array::from_fn(|ear| {
+            let low = bass[ear].run(f64::from(pair[ear])) as f32;
+            held[ear].swap(pair[ear] * (1.0 - SHARED) + pair[1 - ear] * SHARED - low);
+            // 1 right next to this ear, 0 on the far side
+            let near = 0.5 + 0.5 * if ear == 0 { -side } else { side } as f32;
+            let x = held[ear].at(1.0 + (1.0 - near) * HEAD);
+            dull[ear] += (x - dull[ear]) * soft;
+            let bright = (0.15 + 0.85 * near) * (0.85 + 0.15 * front as f32);
+            // both ears together stay as loud
+            low + (dull[ear] + (x - dull[ear]) * bright) * (0.15 + 1.7 * near).sqrt()
+        })
     })
 }
 
@@ -653,6 +835,9 @@ mod tests {
             json!({"rotation": {"rotationHz": 0.2}}),
             json!({"channelMix": {"leftToRight": 0.5}}),
             json!({"lowPass": {"smoothing": 20}}),
+            json!({"pluginFilters": {"tone": {"treble": 3}}}),
+            json!({"pluginFilters": {"muffle": {"cutoff": 500}}}),
+            json!({"pluginFilters": {"reverb": {"mix": 0.3}}}),
         ] {
             assert!(!idle(one.clone()), "{one}");
         }
@@ -661,7 +846,9 @@ mod tests {
         }
         // way out of range, but it shouldn't blow up
         let wild = json!({"timescale": {"speed": 1e300, "pitch": -1}, "volume": -5, "vibrato": {"frequency": 1e9, "depth": 9},
-            "tremolo": {"depth": 9}, "distortion": {"tanScale": 1e300}, "karaoke": {"filterWidth": -1e9}});
+            "tremolo": {"depth": 9}, "distortion": {"tanScale": 1e300}, "karaoke": {"filterWidth": -1e9},
+            "rotation": {"rotationHz": 1e300}, "pluginFilters": {"tone": {"bass": 1e9, "treble": -1e9},
+            "muffle": {"cutoff": -1}, "reverb": {"mix": 9, "seconds": -4, "damping": 1e300}}});
         through(wild, &sound(0.5, tone(440.0, 0.5)));
     }
 
@@ -714,21 +901,102 @@ mod tests {
             let left_only = move |t: f64| [((t * hz * TAU).sin() * 0.5) as f32, 0.0];
             let guitar = through(set.clone(), &sound(2.0, left_only));
             let size = sine_in(middle(&one_speaker(&guitar)), hz).0;
-            assert!(size > 0.25, "{hz} Hz: {size}");
+            assert!(size > 0.24, "{hz} Hz: {size}");
         }
+        // a voice over a guitar in stereo: the guitar is still in stereo, the voice is not there
+        let both = |t: f64| {
+            let (voice, guitar) = ((t * 1000.0 * TAU).sin() * 0.4, (t * 1500.0 * TAU).sin() * 0.2);
+            [(voice + guitar) as f32, (voice - guitar) as f32]
+        };
+        let out = through(set, &sound(2.0, both));
+        let (left, right) = (channel(&out, 0), channel(&out, 1));
+        assert!(sine_in(middle(&left), 1000.0).0 < 0.01 && sine_in(middle(&left), 1500.0).0 > 0.19);
+        let apart: Vec<f64> = left.iter().zip(&right).map(|(l, r)| l - r).collect();
+        assert!(sine_in(middle(&apart), 1500.0).0 > 0.38);
     }
 
     #[test]
     fn rotation_goes_round_and_leaves_no_ear_empty() {
-        let out = through(json!({"rotation": {"rotationHz": 0.5}}), &sound(4.0, tone(440.0, 0.5)));
+        let set = json!({"rotation": {"rotationHz": 0.5}});
+        let out = through(set.clone(), &sound(4.0, tone(600.0, 0.5)));
         let (left, right) = (channel(&out, 0), channel(&out, 1));
         let sides = left.chunks(4800).zip(right.chunks(4800)).map(|(l, r)| (power(l), power(r)));
         let (mut most, mut least) = (0.0f64, f64::MAX);
         for (l, r) in sides {
-            assert!(((l + r) / 0.25 - 1.0).abs() < 0.05, "both together stay as loud: {}", l + r);
+            assert!(((l + r) / 0.25 - 1.0).abs() < 0.25, "both together stay as loud: {}", l + r);
             (most, least) = (most.max(l / r), least.min(l / r));
         }
-        assert!(most > 20.0 && least < 0.05 && least > 0.005, "{least} to {most}");
+        assert!(most > 7.0 && least < 0.15 && least > 0.005, "{least} to {most}");
+        // bass does not move
+        let out = through(set, &sound(4.0, tone(45.0, 0.5)));
+        for (l, r) in channel(&out, 0).chunks(9600).zip(channel(&out, 1).chunks(9600)) {
+            assert!((0.7..1.4).contains(&(power(l) / power(r))), "{}", power(l) / power(r));
+        }
+    }
+
+    fn loudness(pairs: &[Pair]) -> f64 {
+        10.0 * power(&pairs.iter().flatten().map(|x| f64::from(*x)).collect::<Vec<_>>()).log10()
+    }
+
+    /// The same noise every time, different in each ear.
+    fn noise(seconds: f64) -> Vec<Frame> {
+        let mut state = 1u32;
+        let mut frames = sound(seconds, |_| [0.0; 2]);
+        for x in frames.iter_mut().flatten() {
+            state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            *x = (f64::from(state) / f64::from(u32::MAX) - 0.5) as f32 * 0.4;
+        }
+        frames
+    }
+
+    #[test]
+    fn a_bass_boost_lifts_quiet_bass_and_spares_loud_kicks() {
+        let set = json!({"pluginFilters": {"tone": {"bass": 9.0}}});
+        let gain = |hz: f64, size: f64| {
+            let out = channel(&through(set.clone(), &sound(1.0, tone(hz, size))), 0);
+            20.0 * (sine_in(middle(&out), hz).0 / size).log10()
+        };
+        let (rest, quiet, loud) = (gain(3000.0, 0.1), gain(50.0, 0.05), gain(50.0, 0.8));
+        assert!((8.0..=9.5).contains(&(quiet - rest)), "{quiet} over {rest}");
+        assert!((3.0..=7.0).contains(&(loud - rest)), "{loud} over {rest}");
+        // little enough that the limiter doesn't have to turn the whole track down
+        let kick = through(set, &sound(1.0, tone(50.0, 0.8)));
+        let peak = middle(&channel(&kick, 0)).iter().fold(0.0f64, |peak, x| peak.max(x.abs()));
+        assert!(peak < 1.15, "{peak}");
+    }
+
+    #[test]
+    fn through_the_wall_only_bass_is_left() {
+        let size = |hz: f64| {
+            let set = json!({"pluginFilters": {"muffle": {"cutoff": 500}}});
+            sine_in(middle(&channel(&through(set, &sound(1.0, tone(hz, 0.5))), 0)), hz).0
+        };
+        assert!(size(80.0) > 0.45 && size(3000.0) < 0.02, "{} {}", size(80.0), size(3000.0));
+    }
+
+    #[test]
+    fn a_reverb_is_as_loud_as_the_track_and_dies_away_in_time() {
+        for seconds in [0.9, 2.6] {
+            let wet = json!({"pluginFilters": {"reverb": {"mix": 1.0, "seconds": seconds, "damping": 20000}}});
+            let input = noise(4.0);
+            let before: Vec<Pair> = input.iter().flat_map(|frame| frame.as_chunks::<2>().0.to_vec()).collect();
+            let after = through(wet.clone(), &input);
+            let change = loudness(&after[RATE as usize * 3..]) - loudness(&before);
+            assert!(change.abs() < 2.5, "{seconds} s: {change} dB");
+
+            // a burst, then silence
+            let mut burst = noise(0.5);
+            burst.extend(sound(3.5, |_| [0.0; 2]));
+            let out = through(wet, &burst);
+            let at = |second: f64| loudness(&out[(second * RATE) as usize..][..4800]);
+            let fall = (at(0.7) - at(0.7 + seconds / 2.0)) * 2.0;
+            assert!((45.0..=80.0).contains(&fall), "{seconds} s: {fall} dB");
+            // the two ears hear different echoes
+            let tail = &out[(0.6 * RATE) as usize..][..24_000];
+            let (l, r) = (channel(tail, 0), channel(tail, 1));
+            let same: f64 = l.iter().zip(&r).map(|(l, r)| l * r).sum::<f64>() / l.len() as f64;
+            assert!((same / (power(&l) * power(&r)).sqrt()).abs() < 0.3);
+        }
     }
 
     #[test]
@@ -775,6 +1043,9 @@ mod tests {
             json!({"timescale": {"speed": 0.85, "pitch": 0.9}}),
             json!({"timescale": {"speed": 1.2}}),
             json!({"rotation": {"rotationHz": 0.2}}),
+            json!({"pluginFilters": {"tone": {"bass": 6}}}),
+            json!({"pluginFilters": {"muffle": {"cutoff": 500}}}),
+            json!({"pluginFilters": {"reverb": {"mix": 0.3}}}),
         ] {
             let started = std::time::Instant::now();
             through(set.clone(), &music);

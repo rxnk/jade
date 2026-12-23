@@ -156,13 +156,16 @@ fn motion_in(found: &Value, title: &str, artist: &str) -> Option<String> {
     if title.is_empty() || artist.is_empty() {
         return None;
     }
-    let fits = |song: &&Value| {
-        let name = |key: &str| plain(song["attributes"][key].as_str().unwrap_or_default());
-        let by = name("artistName");
-        name("name") == title && !by.is_empty() && (by.contains(&artist) || artist.contains(&by))
-    };
-    found["results"]["songs"]["data"].as_array()?.iter().filter(fits).find_map(|song| {
-        let video = &song["relationships"]["albums"]["data"][0]["attributes"]["editorialVideo"];
+    let name = |item: &Value, key: &str| plain(item["attributes"][key].as_str().unwrap_or_default());
+    let same = |a: &str, b: &str| !a.is_empty() && !b.is_empty() && (a.contains(b) || b.contains(a));
+    found["results"]["songs"]["data"].as_array()?.iter().find_map(|song| {
+        let by = name(song, "artistName");
+        let album = &song["relationships"]["albums"]["data"][0];
+        // DJ mixes and compilations have the song too, but the cover is someone else's
+        if name(song, "name") != title || !same(&by, &artist) || !same(&by, &name(album, "artistName")) {
+            return None;
+        }
+        let video = &album["attributes"]["editorialVideo"];
         text(&video["motionDetailSquare"]["video"]).or_else(|| text(&video["motionSquareVideo1x1"]["video"]))
     })
 }
@@ -437,12 +440,13 @@ hevc.m3u8
                     _ if refuse => return (StatusCode::UNAUTHORIZED, String::new()),
                     p if p.starts_with("/v1/catalog/us/search?term=nothing") => return (StatusCode::OK, r#"{"results":{}}"#.to_string()),
                     p if p.contains("editorialVideo") => {
-                        let video = |url: &str| json!({"data": [{"attributes": {"editorialVideo": {"motionDetailSquare": {"video": url}}}}]});
+                        let video = |by: &str, url: &str| json!({"data": [{"attributes": {"artistName": by, "editorialVideo": {"motionDetailSquare": {"video": url}}}}]});
                         let song = |name: &str, albums: Value| json!({"attributes": {"name": name, "artistName": "The Weeknd"}, "relationships": {"albums": albums}});
                         let found = json!({"results": {"songs": {"data": [
-                            song("Another Song", video("http://127.0.0.1:1/wrong.m3u8")),
+                            song("Another Song", video("The Weeknd", "http://127.0.0.1:1/wrong.m3u8")),
+                            song("Blinding Lights (Mixed)", video("Some DJ", "http://127.0.0.1:1/dj-mix.m3u8")),
                             song("Blinding Lights", json!({"data": [{"attributes": {}}]})),
-                            song("Blinding Lights (feat. X)", video(&format!("http://{}/motion/all.m3u8", header("host")))),
+                            song("Blinding Lights (feat. X)", video("The Weeknd", &format!("http://{}/motion/all.m3u8", header("host")))),
                         ]}}});
                         return (StatusCode::OK, found.to_string());
                     }
@@ -545,7 +549,7 @@ hevc.m3u8
     }
 
     #[tokio::test]
-    async fn a_motion_cover_is_found_on_whichever_album_of_the_song_has_one() {
+    async fn a_motion_cover_is_found_on_whichever_album_by_the_artist_has_one() {
         let (apple, _) = web().await;
         let url = apple.motion("Blinding lights", "The Weeknd").await.unwrap().unwrap();
         assert!(url.ends_with("/motion/768-.mp4"), "{url}");

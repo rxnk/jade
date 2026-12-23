@@ -1605,6 +1605,7 @@ dependencies = [
  "libc",
  "opus2",
  "rand 0.10.5",
+ "realfft",
  "reqwest",
  "rubato",
  "serde",

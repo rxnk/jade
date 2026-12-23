@@ -399,7 +399,7 @@ mod tests {
         assert_eq!(info["version"], version);
         assert_eq!((&info["version"]["major"], &info["version"]["minor"]), (&json!(4), &json!(2)));
         assert_eq!(info["sourceManagers"], json!(["youtube"]));
-        assert_eq!(info["filters"].as_array().unwrap().len(), 10);
+        assert_eq!(info["filters"].as_array().unwrap().len(), 13);
         assert_eq!(info["plugins"], json!([]));
         assert_eq!(info["crossfade"], true);
         for key in ["buildTime", "git", "jvm", "lavaplayer"] {

@@ -74,7 +74,7 @@ only offered encrypted are played the same way.
 
 ## Playback
 
-- All ten Lavalink filters, with a limiter so that a bass boost does not clip.
+- All ten Lavalink filters plus bass and treble shelves, reverb and a through-the-wall muffle, with a limiter so that a boost does not clip.
 - Crossfade that finds where the sound of a track really ends, and gapless queues.
 - Seeking without a break in the audio, and `endTime`.
 - Lyrics with timestamps, in the format of the LavaLyrics plugin.

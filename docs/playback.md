@@ -9,10 +9,24 @@ Changes are blended in over 100 ms. Some behave differently from Lavalink on pur
 | Filter | Difference |
 |---|---|
 | `equalizer` | The track is lowered by half of the largest boost, in decibels. A limiter handles any peak still above full scale. |
-| `karaoke` | Bass is kept, and the result does not cancel out on a mono speaker. |
-| `rotation` | Neither ear goes fully silent. |
+| `karaoke` | Works per frequency: what both sides share is removed above `filterBand`, and instruments on the sides stay in stereo. It does not cancel out on a mono speaker. The track is heard 85 ms later. |
+| `rotation` | Circles the head: the far ear hears the track later, quieter and duller, and bass stays in the middle. |
 | `timescale` | Factors are held between 0.25 and 4. Equal `speed` and `pitch`, as in nightcore, only resamples the track. |
 | any | A filter sent as `{}` is off. |
+
+Three more go in `pluginFilters`:
+
+| Filter | Fields | Effect |
+|---|---|---|
+| `tone` | `bass`, `treble` in decibels, default 0 | Shelves below 105 Hz and above 6.5 kHz. Loud kicks get less of the boost, so the limiter leaves the rest of the track alone. |
+| `muffle` | `cutoff` in Hz, default 500 | The track through a wall: only what is below the cutoff, mostly mono. |
+| `reverb` | `mix` 0 to 1, default 0.25; `seconds`, default 2; `damping` in Hz, default 6000 | A room. Shorter reverbs are smaller rooms. |
+
+A club bathroom, for example:
+
+```json
+{"volume": 0.75, "pluginFilters": {"tone": {"bass": 5}, "muffle": {"cutoff": 420}, "reverb": {"mix": 0.4, "seconds": 1.1, "damping": 3500}}}
+```
 
 ## Crossfade and gapless playback
 
